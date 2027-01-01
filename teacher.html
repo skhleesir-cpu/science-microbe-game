@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>教師頁 · 五年級科學科細菌與病毒</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=LXGW+Marker+Gothic&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07272b;--bg2:#0b3a3e;--panel:#0e454a;--panel2:#123f45;--ink:#f4fbf7;--muted:#bfe3d8;--amber:#ffc857;--amber2:#ff9f43;--teal:#2ee6a8;--pink:#ff6b9d;--line:rgba(255,255,255,.16);--card:#0d3d42;--shadow:0 18px 40px rgba(0,0,0,.35)}
+@media (prefers-color-scheme:light){:root{--bg:#e8f4ef;--bg2:#d7ece4;--panel:#ffffff;--panel2:#f2faf6;--ink:#12333a;--muted:#40666b;--line:rgba(18,51,58,.16);--card:#ffffff;--shadow:0 14px 32px rgba(18,51,58,.16)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
+h1{font-family:"LXGW Marker Gothic","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(26px,5vw,40px);margin:6px 0 4px}
+h2{font-family:"LXGW Marker Gothic","Noto Sans TC",sans-serif;font-weight:400;font-size:clamp(20px,3.6vw,28px);margin:0 0 8px}
+h3{margin:16px 0 8px}
+.muted{color:var(--muted);line-height:1.7}
+.hidden{display:none!important}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 16px;font-weight:700}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3a2400;border:none}
+button.on{border-color:var(--amber);box-shadow:0 0 0 2px rgba(255,200,87,.45)}
+input,select{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 12px}
+input[type=number]{width:92px}input[type=password]{width:min(280px,80vw)}input[type=search]{width:min(220px,70vw)}
+label{display:grid;gap:6px;font-weight:700}
+.form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.save-status{background:rgba(46,230,168,.12);border:1px solid rgba(46,230,168,.45);border-radius:14px;padding:12px 16px;line-height:1.7;margin:12px 0}
+.warn{background:rgba(255,200,87,.14);border:1px solid rgba(255,200,87,.6);border-radius:14px;padding:12px 16px;line-height:1.7;margin:12px 0}
+a{color:var(--teal);font-weight:700}
+.t-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.t-row.notplayed{opacity:.62}
+.t-id{font-size:18px;min-width:70px}
+.t-meta{flex:1 1 220px;color:var(--muted);line-height:1.55}
+.t-score{font-size:18px;color:var(--amber);white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;background:rgba(46,230,168,.18);color:var(--teal);border:1px solid rgba(46,230,168,.4)}
+.tag.grey{background:rgba(127,127,127,.18);color:var(--muted);border-color:var(--line)}
+.tag.pink{background:rgba(255,107,157,.16);color:var(--pink);border-color:rgba(255,107,157,.4)}
+.tag.amber{background:rgba(255,200,87,.18);color:var(--amber);border-color:rgba(255,200,87,.45)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.chart{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0;font-weight:700}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:6px}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.cmp th{color:var(--muted)}
+@media(max-width:640px){table.cmp{font-size:13.5px}table.cmp th,table.cmp td{padding:7px 5px}section.panel{padding:16px 14px}}
+.rules-box{margin-top:18px;border:1px dashed rgba(255,200,87,.55);border-radius:16px;padding:14px 16px}
+.rules-box summary{cursor:pointer;font-weight:900;font-size:17px;min-height:32px}
+.rules-box pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="muted" style="margin:0">五年級科學科 · 顯微鏡下的微生物</p>
+<h1>教師頁：細菌與病毒</h1>
+<p class="muted">查看全級進度、已玩／未玩名單、班別進度追蹤與逐次紀錄，並匯出 Excel（CSV）。學生遊戲頁與本頁分開，學生不會看到本頁內容；所有紀錄須老師登入後才可讀取。</p>
+<p><a id="backLink" href="index.html">← 返回學生遊戲頁</a></p>
+
+<section class="panel" id="loginPanel">
+<h2>老師登入</h2>
+<div class="form-row">
+<label>老師電郵
+<input type="text" value="skh_teacher@skh.com" readonly aria-label="老師電郵"></label>
+<label>密碼
+<input id="teacherPw" type="password" autocomplete="current-password" placeholder="輸入老師密碼" aria-label="老師密碼"></label>
+<button class="primary" id="loginBtn">老師登入</button>
+</div>
+<p class="muted" id="loginMsg" aria-live="polite"></p>
+</section>
+
+<div id="tools" class="hidden">
+<section class="panel">
+<h2>學生紀錄</h2>
+<div class="row">
+<button class="primary" id="refreshBtn">重新整理紀錄</button>
+<button id="exportRosterBtn">匯出全級名單 CSV（Excel）</button>
+<button id="exportSessionsBtn">匯出逐次紀錄 CSV（Excel）</button>
+<button id="logoutBtn">登出</button>
+</div>
+<p class="muted" id="msg" aria-live="polite"></p>
+<div class="warn hidden" id="rulesWarn"></div>
+
+<h3>各班人數（用於已玩／未玩名單與參與率）</h3>
+<div class="form-row" id="sizeRow">
+<label>5A 人數<input type="number" id="size5A" min="0" max="50" inputmode="numeric" placeholder="例如 26"></label>
+<label>5B 人數<input type="number" id="size5B" min="0" max="50" inputmode="numeric" placeholder="例如 25"></label>
+<label>5C 人數<input type="number" id="size5C" min="0" max="50" inputmode="numeric" placeholder="例如 24"></label>
+<label>5D 人數<input type="number" id="size5D" min="0" max="50" inputmode="numeric" placeholder="例如 25"></label>
+<button class="primary" id="saveSizesBtn">儲存各班人數</button>
+</div>
+<p class="muted" id="sizeMsg" aria-live="polite">人數會同步儲存至雲端，下次登入自動載入。未設定人數的班別，只顯示已有存檔的學生。</p>
+
+<div class="form-row">
+<label>班別篩選
+<select id="classFilter" aria-label="班別篩選">
+<option value="ALL">全部班別</option><option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option>
+</select></label>
+<label>搜尋學生（例如 5B30）
+<input type="search" id="searchInput" placeholder="5B30" aria-label="搜尋學生"></label>
+</div>
+<p class="save-status" id="stats" aria-live="polite">已登入，正在載入紀錄……</p>
+
+<h3>班別進度追蹤</h3>
+<div class="row" id="rangeRow" role="group" aria-label="追蹤時段">
+<button data-range="7">最近 7 日</button>
+<button data-range="14" class="on">最近 14 日</button>
+<button data-range="30">最近 30 日</button>
+<button data-range="0">全部</button>
+</div>
+<p class="muted" style="margin:4px 0">每日遊玩人數（不同學生）</p>
+<div class="legend" id="legend1"></div>
+<svg class="chart" id="chartPlayers" viewBox="0 0 720 220" role="img" aria-label="每日遊玩人數趨勢圖"></svg>
+<p class="muted" style="margin:14px 0 4px">每日平均分數（完成一站或首領戰後的分數）</p>
+<svg class="chart" id="chartScore" viewBox="0 0 720 220" role="img" aria-label="每日平均分數趨勢圖"></svg>
+<div id="cmpTable"></div>
+<p class="muted">逐次紀錄由本版本開始收集：學生完成一站（包括重玩）或完成首領戰（勝或負）時，會自動記錄時間、用時、答對題數與完成後分數。之前的遊玩不會補回逐次紀錄，但存檔進度仍會顯示在名單。</p>
+
+<div class="tabs" role="tablist">
+<button id="tabOverview" class="on" role="tab">學生總覽</button>
+<button id="tabSessions" role="tab">逐次紀錄</button>
+</div>
+<div id="overview"></div>
+<div id="sessions" class="hidden"></div>
+</section>
+</div>
+
+<section class="panel hidden" id="rulesPanel">
+<details class="rules-box" id="rulesBox">
+<summary>老師專用：Firestore 規則（完整複製貼上）</summary>
+<p class="muted">以下為最新完整規則（已加強驗證：學號與班別必須相符、經驗值必須與答對題數相符、探索站須順序完成）。請先開啟 <a href="https://console.firebase.google.com/project/science-microbe-game/firestore/rules" target="_blank" rel="noopener">Firebase Console 的 Firestore 規則頁</a>，刪去舊規則，貼上以下完整規則，再按「發佈」。發佈前，遊戲存檔、排行榜與逐次紀錄照常以現行規則運作；發佈後驗證更嚴密，學生無須做任何事。</p>
+<pre id="rulesText">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email == 'skh_teacher@skh.com';
+    }
+
+    function validPlayer(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['version', 'studentId', 'classId', 'number',
+          'charId', 'charName', 'rank', 'level', 'xp', 'cleared',
+          'stationsCleared', 'inProgressStation', 'inProgressCorrect',
+          'bossWins', 'score', 'updatedAtMs', 'updatedAt'])
+        && d.studentId == id
+        && id.matches('5[A-D][0-9][0-9]')
+        && d.classId in ['5A', '5B', '5C', '5D']
+        && d.number is int && d.number >= 1 && d.number <= 50
+        && id == d.classId + (d.number < 10
+             ? '0' + string(d.number) : string(d.number))
+        && (d.charId == null || d.charId in ['micro', 'doctor', 'food'])
+        && d.charName is string && d.charName.size() <= 20
+        && d.rank in ['E', 'D', 'C', 'B', 'A', 'S']
+        && d.level is int && d.level >= 1 && d.level <= 6
+        && d.xp is int && d.xp >= 0 && d.xp <= 50
+        && d.cleared is list && d.cleared.size() == 5
+        && d.cleared[0] is bool && d.cleared[1] is bool
+        && d.cleared[2] is bool && d.cleared[3] is bool
+        && d.cleared[4] is bool
+        && d.stationsCleared is int
+        && d.stationsCleared >= 0 && d.stationsCleared <= 5
+        && d.inProgressStation is int
+        && d.inProgressStation >= -1 && d.inProgressStation <= 4
+        && d.inProgressCorrect is int
+        && d.inProgressCorrect >= 0 && d.inProgressCorrect <= 8
+        && d.bossWins is int && d.bossWins >= 0 && d.bossWins <= 999
+        && d.score is int && d.score >= 0 && d.score <= 10000
+        && d.updatedAtMs is int
+        && d.updatedAtMs <= request.time.toMillis() + 604800000
+        && d.updatedAtMs >= request.time.toMillis() - 604800000
+        // 分數必須與進度一致，不能任意填寫
+        && d.score == d.xp * 10 + (d.bossWins > 0 ? 300 : 0)
+        && d.stationsCleared ==
+             (d.cleared[0] ? 1 : 0) + (d.cleared[1] ? 1 : 0)
+           + (d.cleared[2] ? 1 : 0) + (d.cleared[3] ? 1 : 0)
+           + (d.cleared[4] ? 1 : 0)
+        // 探索站須順序完成
+        && (!d.cleared[1] || d.cleared[0])
+        && (!d.cleared[2] || d.cleared[1])
+        && (!d.cleared[3] || d.cleared[2])
+        && (!d.cleared[4] || d.cleared[3])
+        // 經驗值必須與進行中答對題數完全相符
+        && d.xp == d.stationsCleared * 10 + (d.inProgressStation < 0 ? 0
+             : d.inProgressCorrect == 0 ? 0
+             : d.inProgressCorrect == 1 ? 1
+             : d.inProgressCorrect == 2 ? 3
+             : d.inProgressCorrect == 3 ? 4
+             : d.inProgressCorrect == 4 ? 5
+             : d.inProgressCorrect == 5 ? 6
+             : d.inProgressCorrect == 6 ? 8
+             : d.inProgressCorrect == 7 ? 9 : 10)
+        && (d.inProgressStation < 0 || d.cleared[d.inProgressStation] == false)
+        && d.level == d.stationsCleared + 1
+        && ((d.stationsCleared == 0 && d.rank == 'E')
+         || (d.stationsCleared == 1 && d.rank == 'D')
+         || (d.stationsCleared == 2 && d.rank == 'C')
+         || (d.stationsCleared == 3 && d.rank == 'B')
+         || (d.stationsCleared == 4 && d.rank == 'A')
+         || (d.stationsCleared == 5 && d.rank == 'S'))
+        && ((d.charId == null && d.charName == '未選擇')
+         || (d.charId == 'micro' && d.charName == '微生物學家')
+         || (d.charId == 'doctor' && d.charName == '醫生研究員')
+         || (d.charId == 'food' && d.charName == '食物科學家'));
+    }
+
+
+    function validSession() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['_id', 'studentId', 'classId', 'number',
+          'type', 'station', 'result', 'firstClear', 'mode', 'charName',
+          'correct', 'durationSec', 'scoreAfter', 'stationsClearedAfter',
+          'bossWinsAfter', 'createdAtMs', 'createdAt'])
+        && d.studentId is string
+        && d.studentId.matches('5[A-D][0-9][0-9]')
+        && d.classId in ['5A', '5B', '5C', '5D']
+        && d.number is int && d.number >= 1 && d.number <= 50
+        && d.studentId == d.classId + (d.number < 10
+             ? '0' + string(d.number) : string(d.number))
+        && d.type in ['station', 'boss']
+        && d.station is int && d.station >= -1 && d.station <= 4
+        && d.result in ['clear', 'win', 'lose']
+        && d.firstClear is bool
+        && d.mode in ['single', 'coop', 'station']
+        // 類型、站、結果、模式必須互相配合
+        && ((d.type == 'station' && d.station >= 0 && d.station <= 4
+              && d.result == 'clear' && d.mode == 'station'
+              && d.correct == 9)
+         || (d.type == 'boss' && d.station == -1
+              && d.result in ['win', 'lose']
+              && d.mode in ['single', 'coop']))
+        && d.charName is string && d.charName.size() <= 20
+        && d.correct is int && d.correct >= 0 && d.correct <= 60
+        && d.durationSec is int
+        && d.durationSec >= 0 && d.durationSec <= 7200
+        && d.scoreAfter is int
+        && d.scoreAfter >= 0 && d.scoreAfter <= 10000
+        && d.stationsClearedAfter is int
+        && d.stationsClearedAfter >= 0 && d.stationsClearedAfter <= 5
+        && d.bossWinsAfter is int
+        && d.bossWinsAfter >= 0 && d.bossWinsAfter <= 999
+        && d.createdAtMs is int
+        && d.createdAtMs <= request.time.toMillis() + 604800000
+        && d.createdAtMs >= request.time.toMillis() - 604800000;
+    }
+
+    // 學生存檔：可按班別學號讀取自己一份；只有老師可列出全部或刪除
+    match /saves/{studentId} {
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create, update: if validPlayer(studentId);
+      allow delete: if isTeacher();
+    }
+
+    // 排行榜：公開讀取；學生只可寫入格式正確的紀錄
+    match /leaderboard/{studentId} {
+      allow read: if true;
+      allow create, update: if validPlayer(studentId);
+      allow delete: if isTeacher();
+    }
+
+
+    // 逐次紀錄：學生完成一站或首領戰時自動寫入；只有老師可讀取或刪除
+    match /sessions/{sessionId} {
+      allow create, update: if validSession();
+      allow get, list, delete: if isTeacher();
+    }
+
+    // 老師設定（各班人數）：只有老師可讀寫
+    match /settings/{docId} {
+      allow read, write: if isTeacher();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}</pre>
+<div class="row"><button id="copyRulesBtn">複製完整規則</button><span class="muted" id="copyMsg" aria-live="polite"></span></div>
+</details>
+</section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s===undefined||s===null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function pad2(n){return (n<10?"0":"")+n}
+var CLASSES=["5A","5B","5C","5D"];
+var CLASS_COLORS={"5A":"#2ee6a8","5B":"#ffc857","5C":"#ff6b9d","5D":"#6cb8ff"};
+var STATION_NAMES=["第 1 站","第 2 站","第 3 站","第 4 站","第 5 站"];
+
+/* 返回遊戲頁：由遊戲頁進入時用瀏覽器返回（避免跳出 artifact 路由）；
+   直接開啟本頁時，assets/ 內上一層是遊戲頁，部署為根目錄 teacher.html 時同層是 index.html */
+$("backLink").addEventListener("click",function(e){
+ if(history.length>1){e.preventDefault();history.back()}
+});
+if(/\/assets\/teacher\.html$/.test(location.pathname))$("backLink").href="index.html";
+
+var fbDb=null,fbAuth=null;
+var FIREBASE_CONFIG={
+ apiKey:"AIzaSyDRLnlihHreQZXhTFeFH1PmHKXK1icoLD8",
+ authDomain:"science-microbe-game.firebaseapp.com",
+ projectId:"science-microbe-game",
+ storageBucket:"science-microbe-game.firebasestorage.app",
+ messagingSenderId:"713914227868",
+ appId:"1:713914227868:web:d97fc30e976fe78aaba159",
+ measurementId:"G-V8Q80H8DWV"
+};
+try{
+ if(window.firebase&&firebase.initializeApp){
+  firebase.initializeApp(FIREBASE_CONFIG);
+  fbDb=firebase.firestore();
+  fbAuth=firebase.auth();
+  if(fbAuth&&firebase.auth.Auth&&firebase.auth.Auth.Persistence){
+   fbAuth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(function(){});
+  }
+ }
+}catch(e){fbDb=null;fbAuth=null}
+
+var saves=[],sessions=[],classSizes={"5A":0,"5B":0,"5C":0,"5D":0};
+var sessionsOk=true,sizesOk=true,rangeDays=14,activeTab="overview";
+
+function say(t){$("msg").textContent=t}
+function withTimeout(p,ms){
+ return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},ms)})]);
+}
+function fmtTime(ms){var d=ms?new Date(ms):null;return d&&!isNaN(d.getTime())?d.toLocaleString("zh-HK"):"—"}
+function fmtDur(sec){
+ sec=Math.max(0,Math.round(sec||0));
+ if(sec<60)return sec+" 秒";
+ return Math.floor(sec/60)+" 分 "+pad2(sec%60)+" 秒";
+}
+function sessionLabel(s){
+ if(s.type==="boss")return "首領戰"+(s.mode==="coop"?"（2 人合作）":"")+" · "+(s.result==="win"?"勝利":"落敗");
+ return (STATION_NAMES[s.station]||"探索站")+" · 完成"+(s.firstClear?"（首次）":"（重玩）");
+}
+function sessionsOf(id){return sessions.filter(function(s){return s.studentId===id})}
+function totalTimeOf(id){return sessionsOf(id).reduce(function(a,s){return a+(s.durationSec||0)},0)}
+
+function loadAll(){
+ if(!fbDb){say("雲端尚未連接，未能載入紀錄。請檢查網絡後重新整理。");return}
+ say("正在載入學生紀錄……");
+ var jobs=[
+  withTimeout(fbDb.collection("saves").limit(500).get(),12000).then(function(snap){
+   saves=[];snap.forEach(function(d){saves.push(d.data())});
+   saves.sort(function(a,b){return String(a.classId).localeCompare(String(b.classId))||(a.number||0)-(b.number||0)});
+   return true;
+  }).catch(function(){return false}),
+  withTimeout(fbDb.collection("sessions").orderBy("createdAtMs","desc").limit(1000).get(),12000).then(function(snap){
+   sessions=[];snap.forEach(function(d){sessions.push(d.data())});
+   sessionsOk=true;return true;
+  }).catch(function(){sessions=[];sessionsOk=false;return false}),
+  withTimeout(fbDb.collection("settings").doc("classSizes").get(),12000).then(function(doc){
+   if(doc.exists){
+    var d=doc.data();
+    CLASSES.forEach(function(c){classSizes[c]=Math.max(0,Math.min(50,parseInt(d[c],10)||0))});
+   }
+   sizesOk=true;return true;
+  }).catch(function(){sizesOk=false;return false})
+ ];
+ Promise.all(jobs).then(function(res){
+  CLASSES.forEach(function(c){$("size"+c).value=classSizes[c]||""});
+  var warn=$("rulesWarn");
+  if(!res[0]){
+   say("未能載入學生存檔：可能尚未貼上 Firestore 規則，或老師帳戶未建立。");
+  }else say("");
+  if(!sessionsOk||!sizesOk){
+   warn.classList.remove("hidden");
+   warn.innerHTML="<strong>逐次紀錄／各班人數同步尚未生效。</strong>請按本頁下方「Firestore 規則」貼上完整新規則並發佈，然後按「重新整理紀錄」。學生存檔與排行榜不受影響。";
+  }else warn.classList.add("hidden");
+  renderAll();
+ });
+}
+
+function playedCount(c){return saves.filter(function(r){return r.classId===c}).length}
+function renderFilterOptions(){
+ var sel=$("classFilter"),cur=sel.value;
+ sel.innerHTML='<option value="ALL">全部班別（已玩 '+saves.length+' 人）</option>'+CLASSES.map(function(c){
+  return '<option value="'+c+'">'+c+'（已玩 '+playedCount(c)+(classSizes[c]?"/"+classSizes[c]:"")+' 人）</option>';
+ }).join("");
+ sel.value=cur;
+}
+function visibleClasses(){
+ var f=$("classFilter").value;
+ return f==="ALL"?CLASSES.slice():[f];
+}
+function searchId(){
+ var v=$("searchInput").value.trim().toUpperCase();
+ var m=v.match(/^5([A-D])(\d{1,2})$/);
+ if(!m)return null;
+ var n=parseInt(m[2],10);
+ return n>=1&&n<=50?"5"+m[1]+pad2(n):null;
+}
+function searchInvalid(){
+ var v=$("searchInput").value.trim();
+ return v!==""&&!searchId();
+}
+
+function renderStats(){
+ var vis=visibleClasses();
+ var rows=saves.filter(function(r){return vis.indexOf(r.classId)>=0});
+ var sizeTotal=vis.reduce(function(a,c){return a+(classSizes[c]||0)},0);
+ var allStations=rows.filter(function(r){return (r.stationsCleared||0)>=5}).length;
+ var bossDone=rows.filter(function(r){return (r.bossWins||0)>0}).length;
+ var sessCount=sessions.filter(function(s){return vis.indexOf(s.classId)>=0}).length;
+ $("stats").textContent="目前顯示："+($("classFilter").value==="ALL"?"全級":$("classFilter").value)+
+  "，已玩 "+rows.length+" 人"+(sizeTotal?"／共 "+sizeTotal+" 人（參與率 "+Math.round(rows.length/sizeTotal*100)+"%）":"（尚未設定人數）")+
+  "；完成五站 "+allStations+" 人，打敗首領 "+bossDone+" 人；逐次紀錄 "+sessCount+" 次。";
+}
+
+/* ---------- 班別進度追蹤 ---------- */
+function dayKey(ms){var d=new Date(ms);return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+function trackerData(){
+ var now=Date.now();
+ var startDay=new Date(now);startDay.setHours(0,0,0,0);
+ var from=rangeDays?startDay.getTime()-(rangeDays-1)*86400000:0;
+ var inRange=sessions.filter(function(s){return (s.createdAtMs||0)>=from});
+ var days=[];
+ if(rangeDays){
+  for(var i=rangeDays-1;i>=0;i--)days.push(dayKey(now-i*86400000));
+ }else{
+  var seen={};
+  inRange.forEach(function(s){seen[dayKey(s.createdAtMs)]=1});
+  days=Object.keys(seen).sort();
+ }
+ return {from:from,inRange:inRange,days:days};
+}
+function drawChart(svgId,days,series,maxY,unit){
+ var svg=$(svgId),W=720,H=220,L=44,R=14,T=14,B=34;
+ if(!days.length){
+  svg.innerHTML='<text x="360" y="110" text-anchor="middle" fill="currentColor" font-size="16">暫時尚無逐次紀錄</text>';
+  return;
+ }
+ var iw=W-L-R,ih=H-T-B;
+ function X(i){return days.length===1?L+iw/2:L+iw*i/(days.length-1)}
+ function Y(v){return T+ih-(maxY?ih*v/maxY:0)}
+ var h="";
+ for(var g=0;g<=4;g++){
+  var gv=maxY*g/4,gy=Y(gv);
+  h+='<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="rgba(127,127,127,.35)" stroke-width="1"/>';
+  h+='<text x="'+(L-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="12" fill="currentColor">'+Math.round(gv)+'</text>';
+ }
+ var step=Math.max(1,Math.ceil(days.length/7));
+ days.forEach(function(d,i){
+  if(i%step!==0&&i!==days.length-1)return;
+  h+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="currentColor">'+d.slice(5)+'</text>';
+ });
+ series.forEach(function(s){
+  var pts=s.values.map(function(v,i){return v===null?null:X(i)+","+Y(v)}).filter(Boolean);
+  if(pts.length>1)h+='<polyline fill="none" stroke="'+s.color+'" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/>';
+  s.values.forEach(function(v,i){
+   if(v===null)return;
+   h+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="'+s.color+'"><title>'+esc(s.label)+" "+days[i]+"："+v+unit+"</title></circle>";
+  });
+ });
+ svg.innerHTML=h;
+}
+function renderTracker(){
+ var td=trackerData();
+ $("legend1").innerHTML=CLASSES.map(function(c){
+  return '<span><i style="background:'+CLASS_COLORS[c]+'"></i>'+c+'</span>';
+ }).join("");
+ var playerSeries=[],scoreSeries=[],maxP=1,maxS=100;
+ CLASSES.forEach(function(c){
+  var pv=[],sv=[];
+  td.days.forEach(function(d){
+   var daySess=td.inRange.filter(function(s){return s.classId===c&&dayKey(s.createdAtMs)===d});
+   var ids={};daySess.forEach(function(s){ids[s.studentId]=1});
+   var n=Object.keys(ids).length;
+   pv.push(n);if(n>maxP)maxP=n;
+   if(daySess.length){
+    var avg=Math.round(daySess.reduce(function(a,s){return a+(s.scoreAfter||0)},0)/daySess.length);
+    sv.push(avg);if(avg>maxS)maxS=avg;
+   }else sv.push(null);
+  });
+  playerSeries.push({label:c,color:CLASS_COLORS[c],values:pv});
+  scoreSeries.push({label:c,color:CLASS_COLORS[c],values:sv});
+ });
+ drawChart("chartPlayers",td.days,playerSeries,maxP," 人");
+ drawChart("chartScore",td.days,scoreSeries,Math.ceil(maxS/100)*100," 分");
+
+ var now=Date.now(),weekAgo=now-7*86400000;
+ var stats=CLASSES.map(function(c){
+  var played=playedCount(c),size=classSizes[c]||0;
+  var classSess=sessions.filter(function(s){return s.classId===c});
+  var rangeSess=td.inRange.filter(function(s){return s.classId===c});
+  var weekIds={};
+  classSess.forEach(function(s){if((s.createdAtMs||0)>=weekAgo)weekIds[s.studentId]=1});
+  var avg=rangeSess.length?Math.round(rangeSess.reduce(function(a,s){return a+(s.scoreAfter||0)},0)/rangeSess.length):null;
+  var fiveDone=saves.filter(function(r){return r.classId===c&&(r.stationsCleared||0)>=5}).length;
+  var bossDone=saves.filter(function(r){return r.classId===c&&(r.bossWins||0)>0}).length;
+  return {c:c,played:played,size:size,part:size?played/size:null,
+   sess:rangeSess.length,avg:avg,week:Object.keys(weekIds).length,
+   fiveDone:fiveDone,bossDone:bossDone};
+ });
+ var parts=stats.filter(function(s){return s.part!==null}).map(function(s){return s.part});
+ var bestPart=parts.length?Math.max.apply(null,parts):null;
+ var rows=stats.map(function(s){
+  var lagging=(s.part!==null&&bestPart!==null&&bestPart-s.part>=0.15)||(s.week===0&&stats.some(function(x){return x.week>0})&&s.played>0);
+  return "<tr><td><strong>"+s.c+"</strong>"+(lagging?' <span class="tag pink">進度落後</span>':"")+"</td>"+
+   "<td>"+s.played+(s.size?"/"+s.size+"（"+Math.round(s.part*100)+"%）":"（未設人數）")+"</td>"+
+   "<td>"+s.sess+" 次</td><td>"+(s.avg===null?"—":s.avg+" 分")+"</td>"+
+   "<td>"+s.fiveDone+" 人</td><td>"+s.bossDone+" 人</td><td>"+s.week+" 人</td></tr>";
+ }).join("");
+ $("cmpTable").innerHTML='<table class="cmp"><thead><tr><th>班別</th><th>參與（已玩／人數）</th><th>時段內紀錄</th><th>平均分數</th><th>完成五站</th><th>打敗首領</th><th>最近 7 日遊玩</th></tr></thead><tbody>'+rows+"</tbody></table>";
+}
+
+/* ---------- 學生總覽（名單） ---------- */
+function playedRow(r){
+ var ss=sessionsOf(r.studentId);
+ return '<div class="t-row"><strong class="t-id">'+esc(r.studentId)+'</strong>'+
+  '<span class="tag">已玩</span>'+
+  '<span class="t-meta">'+esc(r.charName||"未選擇")+' · 職級 '+esc(r.rank||"E")+' · 等級 '+(r.level||1)+
+  ' · 已完成 '+(r.stationsCleared||0)+'/5 站'+(r.inProgressStation>=0?"（第 "+(r.inProgressStation+1)+" 站進行中，答對 "+(r.inProgressCorrect||0)+"/8）":"")+
+  ' · 首領勝場 '+(r.bossWins||0)+' 場<br>逐次紀錄 '+ss.length+' 次 · 總遊玩時間 '+fmtDur(totalTimeOf(r.studentId))+
+  ' · 最後更新：'+esc(fmtTime(r.updatedAtMs))+'</span>'+
+  '<strong class="t-score">'+(r.score||0)+' 分</strong>'+
+  '<button data-del="'+esc(r.studentId)+'">刪除存檔</button></div>';
+}
+function renderOverview(){
+ if(searchInvalid()){
+  $("overview").innerHTML='<p class="muted">搜尋格式不正確：請輸入班別加學號（學號 1–50），例如 5B30。</p>';
+  return;
+ }
+ var vis=visibleClasses(),sid=searchId();
+ var byId={};saves.forEach(function(r){byId[r.studentId]=r});
+ var h="";
+ vis.forEach(function(c){
+  var size=classSizes[c]||0;
+  var classSaves=saves.filter(function(r){return r.classId===c});
+  h+="<h3>"+c+"（已玩 "+classSaves.length+(size?"/"+size:"")+" 人）</h3>";
+  if(sid){
+   if(sid.slice(0,2)===c){
+    h+=byId[sid]?playedRow(byId[sid]):'<div class="t-row notplayed"><strong class="t-id">'+sid+'</strong><span class="tag grey">未玩</span><span class="t-meta">尚無存檔。</span></div>';
+   }
+   return;
+  }
+  if(size>0){
+   for(var n=1;n<=size;n++){
+    var id=c+pad2(n);
+    h+=byId[id]?playedRow(byId[id]):'<div class="t-row notplayed"><strong class="t-id">'+id+'</strong><span class="tag grey">未玩</span><span class="t-meta">尚無存檔。</span></div>';
+   }
+   var beyond=classSaves.filter(function(r){return (r.number||0)>size});
+   if(beyond.length){
+    h+='<p class="muted">以下學生學號超出已設定人數（'+size+'），請核對人數設定：</p>'+beyond.map(playedRow).join("");
+   }
+  }else{
+   h+='<p class="muted">尚未設定 '+c+' 人數，只顯示已有存檔的學生；設定人數後會列出未玩名單。</p>';
+   h+=classSaves.length?classSaves.map(playedRow).join(""):'<p class="muted">暫時尚無學生存檔。</p>';
+  }
+ });
+ if(sid&&vis.indexOf(sid.slice(0,2))<0)h='<p class="muted">搜尋的學生不在目前篩選班別內，請把班別篩選改為「全部班別」或 '+sid.slice(0,2)+'。</p>';
+ $("overview").innerHTML=h;
+ Array.prototype.forEach.call($("overview").querySelectorAll("[data-del]"),function(b){
+  b.onclick=function(){
+   var id=b.dataset.del;
+   if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="請再按一次確認刪除 "+id;return}
+   b.disabled=true;b.textContent="正在刪除……";
+   Promise.all([
+    fbDb.collection("saves").doc(id).delete(),
+    fbDb.collection("leaderboard").doc(id).delete()
+   ]).then(function(){say("已刪除 "+id+" 的存檔（逐次紀錄保留）。");loadAll()})
+    .catch(function(){b.disabled=false;b.dataset.arm="";b.textContent="刪除存檔";say("刪除失敗，請檢查 Firestore 規則。")});
+  };
+ });
+}
+
+/* ---------- 逐次紀錄 ---------- */
+function renderSessions(){
+ if(searchInvalid()){
+  $("sessions").innerHTML='<p class="muted">搜尋格式不正確：請輸入班別加學號（學號 1–50），例如 5B30。</p>';
+  return;
+ }
+ var vis=visibleClasses(),sid=searchId();
+ var rows=sessions.filter(function(s){
+  return vis.indexOf(s.classId)>=0&&(!sid||s.studentId===sid);
+ });
+ if(!sessionsOk){
+  $("sessions").innerHTML='<p class="muted">逐次紀錄尚未生效：請貼上本頁下方完整 Firestore 規則並發佈，再按「重新整理紀錄」。</p>';
+  return;
+ }
+ if(!rows.length){
+  $("sessions").innerHTML='<p class="muted">暫時尚無逐次紀錄。學生完成一站或首領戰後，紀錄會出現在這裏。</p>';
+  return;
+ }
+ var shown=rows.slice(0,200);
+ $("sessions").innerHTML='<p class="muted">共 '+rows.length+' 次紀錄'+(rows.length>shown.length?"，顯示最近 "+shown.length+" 次（完整紀錄可匯出 CSV）":"")+'。</p>'+
+  (sessions.length>=1000?'<p class="warn">逐次紀錄已達 1000 次載入上限，本頁與匯出只包括最近 1000 次；較早紀錄仍保存在雲端。</p>':"")+
+  shown.map(function(s){
+   return '<div class="t-row"><strong class="t-id">'+esc(s.studentId)+'</strong>'+
+    '<span class="tag '+(s.type==="boss"?"pink":"amber")+'">'+esc(sessionLabel(s))+'</span>'+
+    '<span class="t-meta">'+esc(fmtTime(s.createdAtMs))+' · '+esc(s.charName||"")+
+    ' · 答對 '+(s.correct||0)+' 題 · 用時 '+fmtDur(s.durationSec)+
+    ' · 完成後已完成 '+(s.stationsClearedAfter||0)+'/5 站</span>'+
+    '<strong class="t-score">'+(s.scoreAfter||0)+' 分</strong></div>';
+  }).join("");
+}
+
+function renderAll(){
+ renderFilterOptions();renderStats();renderTracker();renderOverview();renderSessions();
+}
+
+/* ---------- 匯出 CSV（Excel） ---------- */
+function downloadCsv(name,lines){
+ function cell(v){
+  var t=String(v===undefined||v===null?"":v);
+  if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+  return '"'+t.replace(/"/g,'""')+'"';
+ }
+ var blob=new Blob(["\ufeff"+lines.map(function(r){return r.map(cell).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+function exportRoster(){
+ var byId={};saves.forEach(function(r){byId[r.studentId]=r});
+ var lines=[["學生","班別","學號","狀態","職業","職級","等級","經驗","已完成站數","進行中站","進行中答對","首領勝場","分數","逐次紀錄次數","總遊玩時間（分鐘）","最後更新"]];
+ var count=0;
+ CLASSES.forEach(function(c){
+  var size=classSizes[c]||0;
+  var nums={};
+  for(var n=1;n<=size;n++)nums[n]=1;
+  saves.forEach(function(r){if(r.classId===c)nums[r.number]=1});
+  Object.keys(nums).map(Number).sort(function(a,b){return a-b}).forEach(function(num){
+   var id=c+pad2(num),r=byId[id];count++;
+   if(r){
+    lines.push([id,c,num,"已玩",r.charName,r.rank,r.level,r.xp,r.stationsCleared,
+     r.inProgressStation>=0?r.inProgressStation+1:"",r.inProgressCorrect||0,r.bossWins||0,r.score||0,
+     sessionsOf(id).length,Math.round(totalTimeOf(id)/60*10)/10,
+     r.updatedAtMs?new Date(r.updatedAtMs).toLocaleString("zh-HK"):""]);
+   }else{
+    lines.push([id,c,num,"未玩","","","","","","","","","",0,0,""]);
+   }
+  });
+ });
+ if(count===0){say("尚無名單可匯出：請先設定各班人數，或等學生開始遊玩。");return}
+ downloadCsv("細菌與病毒-全級名單.csv",lines);
+ say("已匯出全級名單（"+count+" 人，包括未玩學生；CSV，可用 Excel 開啟）。");
+}
+function exportSessions(){
+ if(!sessions.length){say("尚無逐次紀錄可匯出。");return}
+ var lines=[["時間","學生","班別","學號","類型","站","結果","首次完成","模式","職業","答對題數","用時（秒）","完成後分數","完成後已完成站數","完成後首領勝場"]];
+ sessions.slice().sort(function(a,b){return (a.createdAtMs||0)-(b.createdAtMs||0)}).forEach(function(s){
+  lines.push([s.createdAtMs?new Date(s.createdAtMs).toLocaleString("zh-HK"):"",s.studentId,s.classId,s.number,
+   s.type==="boss"?"首領戰":"探索站",s.type==="boss"?"":(s.station+1),
+   s.result==="clear"?"完成":s.result==="win"?"勝利":"落敗",
+   s.firstClear?"是":"否",s.mode==="coop"?"2 人合作":s.mode==="single"?"單人":"—",
+   s.charName,s.correct||0,s.durationSec||0,s.scoreAfter||0,s.stationsClearedAfter||0,s.bossWinsAfter||0]);
+ });
+ downloadCsv("細菌與病毒-逐次紀錄.csv",lines);
+ say("已匯出 "+sessions.length+" 次逐次紀錄（CSV，可用 Excel 開啟）。");
+}
+
+/* ---------- 事件 ---------- */
+$("loginBtn").onclick=function(){
+ if(!fbAuth){$("loginMsg").textContent="雲端尚未連接，未能登入。請檢查網絡。";return}
+ var pw=$("teacherPw").value;
+ if(!pw){$("loginMsg").textContent="請輸入老師密碼。";$("teacherPw").focus();return}
+ $("loginMsg").textContent="正在登入……";
+ fbAuth.signInWithEmailAndPassword("skh_teacher@skh.com",pw)
+  .then(function(){$("teacherPw").value="";$("loginMsg").textContent=""})
+  .catch(function(){$("loginMsg").textContent="登入失敗：請檢查密碼，並確認 Firebase Authentication 已開啟「電郵/密碼」及已建立老師帳戶。"});
+};
+$("teacherPw").addEventListener("keydown",function(e){if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=function(){if(fbAuth)fbAuth.signOut().catch(function(){})};
+$("refreshBtn").onclick=loadAll;
+$("exportRosterBtn").onclick=exportRoster;
+$("exportSessionsBtn").onclick=exportSessions;
+$("classFilter").onchange=renderAll;
+$("searchInput").addEventListener("input",function(){renderOverview();renderSessions()});
+Array.prototype.forEach.call($("rangeRow").querySelectorAll("[data-range]"),function(b){
+ b.onclick=function(){
+  rangeDays=parseInt(b.dataset.range,10);
+  Array.prototype.forEach.call($("rangeRow").querySelectorAll("[data-range]"),function(x){x.classList.toggle("on",x===b)});
+  renderTracker();
+ };
+});
+function setTab(tab){
+ activeTab=tab;
+ $("tabOverview").classList.toggle("on",tab==="overview");
+ $("tabSessions").classList.toggle("on",tab==="sessions");
+ $("overview").classList.toggle("hidden",tab!=="overview");
+ $("sessions").classList.toggle("hidden",tab!=="sessions");
+}
+$("tabOverview").onclick=function(){setTab("overview")};
+$("tabSessions").onclick=function(){setTab("sessions")};
+$("saveSizesBtn").onclick=function(){
+ var vals={},bad=false;
+ CLASSES.forEach(function(c){
+  var v=$("size"+c).value.trim();
+  var n=v===""?0:parseInt(v,10);
+  if(isNaN(n)||n<0||n>50)bad=true;
+  vals[c]=n;
+ });
+ if(bad){$("sizeMsg").textContent="人數須為 0–50 的整數（留空即未設定）。";return}
+ if(!fbDb){$("sizeMsg").textContent="雲端尚未連接，未能儲存人數。";return}
+ $("saveSizesBtn").disabled=true;
+ $("sizeMsg").textContent="正在儲存各班人數……";
+ var payload=Object.assign({},vals,{updatedAtMs:Date.now()});
+ fbDb.collection("settings").doc("classSizes").set(payload)
+  .then(function(){
+   classSizes=vals;sizesOk=true;$("saveSizesBtn").disabled=false;
+   $("sizeMsg").textContent="已儲存各班人數並同步至雲端。";
+   renderAll();
+  })
+  .catch(function(){
+   $("saveSizesBtn").disabled=false;
+   $("sizeMsg").textContent="儲存失敗：請先貼上本頁下方完整 Firestore 規則並發佈，再試一次。";
+  });
+};
+$("copyRulesBtn").onclick=function(){
+ var text=$("rulesText").textContent;
+ function done(){$("copyMsg").textContent="已複製完整規則，前往 Firebase Console 貼上並發佈。"}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(function(){$("copyMsg").textContent="未能自動複製，請長按規則文字以手動複製。"});
+ }else $("copyMsg").textContent="未能自動複製，請長按規則文字以手動複製。";
+};
+if(fbAuth){
+ fbAuth.onAuthStateChanged(function(user){
+  var isTeacher=!!(user&&user.email==="skh_teacher@skh.com");
+  $("loginPanel").classList.toggle("hidden",isTeacher);
+  $("tools").classList.toggle("hidden",!isTeacher);
+  $("rulesPanel").classList.toggle("hidden",!isTeacher);
+  if(isTeacher)loadAll();
+ });
+}else{
+ $("loginMsg").textContent="雲端尚未連接，請檢查網絡後重新整理本頁。";
+}
+</script>
+</body>
+</html>
