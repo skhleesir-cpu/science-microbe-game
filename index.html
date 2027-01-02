@@ -105,7 +105,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--amber)}
 .focus-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6b9d,var(--amber),var(--teal));transition:width .08s linear}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .chip.sel{border-color:var(--amber);background:rgba(255,200,87,.2)}
-/* 第 2 站分類準備：卡牌放置欄（上）＋拖放池（下） */
+/* 第 2 站分類準備：卡牌放置欄（上）＋拖放池（下）；題目／任務提示用機戰對話框 */
 .cls-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cls-step{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
 .cls-step b{color:var(--amber);margin-right:6px}
@@ -123,6 +123,8 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--amber)}
 .cls-slots{flex:1;display:flex;flex-direction:column;gap:8px}
 .cls-empty{margin:auto;width:100%;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;padding:16px 6px;font-size:13px}
 .cls-pool{border:2px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--panel2);margin:12px 0}
+#stationPanel[data-phase="classify"] .cls-pool{margin-bottom:92px}
+#stationPanel[data-phase="classify"] .srw-q{font-size:clamp(17px,4.6vw,21px)}
 .cls-pool-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:17px;font-weight:900;margin-bottom:10px}
 .cls-pool-head span{color:var(--amber);font-size:14px}
 .cls-pool-cards{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;align-items:center}
@@ -857,7 +859,7 @@ body.side-mode{overscroll-behavior:none}
  body.side-mode .side-moves{flex-direction:row;max-width:none;margin-bottom:6px}
  body.side-mode .side-moves .act-btn.move{background:rgba(3,25,28,.82);color:#fff;
   border-color:rgba(190,255,240,.55);min-height:46px;padding:6px 12px}
- body.side-mode .side-moves .act-btn.move.sel{background:rgba(255,200,87,.9);color:#3a2400;border-color:var(--amber)}
+ body.side-mode .side-moves .act-btn.move.sel{border-color:#fff}
  body.side-mode .joy{width:96px;height:96px}
  body.side-mode .act-btn.fire-btn{width:84px;height:84px;min-width:84px}
  body.side-mode .act-btn.ult-btn,body.side-mode .act-btn.jump-btn{width:54px;height:54px;min-width:54px;font-size:14px}
@@ -880,7 +882,7 @@ body.shooter-rotated.side-mode .act-controls.side-controls .fire-cluster{pointer
 body.shooter-rotated.side-mode .side-moves{flex-direction:row;max-width:none;margin-bottom:6px}
 body.shooter-rotated.side-mode .side-moves .act-btn.move{background:rgba(3,25,28,.82);color:#fff;
  border-color:rgba(190,255,240,.55);min-height:46px;padding:6px 12px}
-body.shooter-rotated.side-mode .side-moves .act-btn.move.sel{background:rgba(255,200,87,.9);color:#3a2400;border-color:var(--amber)}
+body.shooter-rotated.side-mode .side-moves .act-btn.move.sel{border-color:#fff}
 body.shooter-rotated.side-mode .joy{width:96px;height:96px}
 body.shooter-rotated.side-mode .joy-knob{width:46px;height:46px}
 body.shooter-rotated.side-mode .act-btn.fire-btn{width:84px;height:84px;min-width:84px;font-size:19px}
@@ -1160,6 +1162,12 @@ body.game-mode:has(.puzzle-canvas) .hud{display:none}
 .micro-quiz button{min-width:92px;font-size:16px}
 .micro-quiz button.correct{background:#14532d;color:#d1fae5;border-color:#22c55e}
 .micro-quiz button.wrong{background:#5b1a1a;color:#fee2e2;border-color:#ef4444}
+.micro-quiz .srw-dialog{flex:1 1 100%;margin:0 0 4px}
+.micro-quiz [data-quiz-msg]{flex:1 1 100%;line-height:1.6}
+.micro-confirm-card .srw-dialog{margin:10px 0}
+.micro-confirm-card .srw-q{font-size:clamp(16px,4.4vw,19px)}
+.shooter-brief-head .srw-dialog{flex:1 1 100%;margin:6px 0 2px}
+.shooter-brief-head .srw-q{font-size:clamp(15px,2.6vw,17.5px);line-height:1.6;font-weight:600}
 .size-order{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-weight:900}
 .size-order .so{border-radius:999px;padding:6px 14px;border:1.5px solid var(--line);background:var(--panel2)}
 .size-order .so.big{font-size:19px;border-color:rgba(255,200,87,.7)}
@@ -1669,6 +1677,210 @@ body.game-mode:has(#stationPanel[data-phase="sci"]:not(.hidden)) .xpbar{display:
  .srw.hit .ci-dmg,.srw.hit .ci-crit{opacity:1;transform:none}
  .ci-bar{transition:none}
 }
+
+/* ===== 題目對話框（機戰式）：深藍黑長框＋青色幼邊＋頂部名牌＋右下綠色三角 =====
+   所有題目（顯微鏡大小題／探索站答題／卡牌頒授／首領戰）與任務提示統一用此框，玩家一眼認出問題位置。 */
+.srw-dialog{position:relative;margin:8px 0 12px;padding:10px 30px 16px 22px;color:#fff;
+ background:linear-gradient(180deg,rgba(10,32,54,.96),rgba(3,12,26,.97) 55%,rgba(2,8,20,.98));
+ border:1.5px solid rgba(125,211,252,.8);border-radius:6px;
+ box-shadow:inset 0 0 0 1px rgba(2,10,24,.9),inset 0 1px 0 rgba(186,230,253,.35),
+  inset 0 -18px 34px rgba(14,116,233,.16),0 12px 28px rgba(0,0,0,.42)}
+.srw-dialog::before{content:"";position:absolute;left:10px;right:10px;top:5px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(125,211,252,.55),transparent)}
+.srw-dialog::after{content:"";position:absolute;right:14px;bottom:9px;width:0;height:0;
+ border-left:8px solid transparent;border-right:8px solid transparent;
+ border-top:13px solid #2ee6a8;filter:drop-shadow(0 0 6px rgba(46,230,168,.85));
+ animation:srwTri 1.1s ease-in-out infinite}
+@keyframes srwTri{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(3px);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.srw-dialog::after{animation:none}}
+.srw-name{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;
+ padding:2px 2px 7px;margin-bottom:8px;border-bottom:1px solid rgba(125,211,252,.4)}
+.srw-name .srw-label{color:#ffd166;font-weight:900;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.srw-name .srw-who{color:#67e8f9;font-weight:900;font-size:16px;letter-spacing:.03em}
+.srw-q{margin:0;font-size:clamp(19px,4.8vw,24px);line-height:1.55;font-weight:700;
+ letter-spacing:.01em;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.srw-arrow{position:absolute;top:50%;transform:translateY(-50%);color:rgba(125,211,252,.75);
+ font-size:17px;font-weight:900;pointer-events:none}
+.srw-arrow.l{left:7px}.srw-arrow.r{right:7px}
+#qBox .srw-dialog{margin:6px 0 10px}
+#bossQ .srw-dialog{margin:8px 0 11px}
+#bossQ .srw-q{font-size:clamp(20px,5.4vw,26px);font-weight:900}
+.sci-q .srw-dialog{margin:0 0 10px}
+@media(max-width:720px){
+ .srw-dialog{padding:9px 24px 15px 18px}
+ .srw-name .srw-label{font-size:13.5px}.srw-name .srw-who{font-size:14.5px}
+}
+@media(orientation:portrait) and (min-height:700px){
+ .srw-q{font-size:24px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .srw-dialog{margin:4px 0 8px;padding:7px 24px 12px 18px}
+ .srw-name{padding-bottom:4px;margin-bottom:5px}
+ .srw-name .srw-label{font-size:13px}.srw-name .srw-who{font-size:14px}
+ .srw-q,#bossQ .srw-q{font-size:18px;line-height:1.45}
+ #qBox .srw-dialog,#bossQ .srw-dialog{margin:3px 0 7px}
+}
+
+/* ===== 格鬥招式按鈕三色：細菌斬=青綠、真菌斬=琥珀黃、病毒斬=紫 =====
+   與敵人類別標籤同色，揀招時一眼對應；選中者有白圈＋放大。 */
+.side-moves .act-btn.move{border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:900;
+ text-shadow:0 1px 4px rgba(0,0,0,.45);box-shadow:0 6px 14px rgba(0,0,0,.32),
+  inset 0 -8px 14px rgba(0,0,0,.3),inset 0 4px 9px rgba(255,255,255,.35)}
+.side-moves .act-btn.move-0{background:linear-gradient(150deg,#5eead4,#0d9488 55%,#065f46)}
+.side-moves .act-btn.move-1{background:linear-gradient(150deg,#fde68a,#f59e0b 55%,#b45309);color:#3a2400;text-shadow:0 1px 2px rgba(255,255,255,.55)}
+.side-moves .act-btn.move-2{background:linear-gradient(150deg,#d8b4fe,#8b5cf6 55%,#5b21b6)}
+.side-moves .act-btn.move.sel{border-color:#fff;box-shadow:0 0 0 3px #fff,0 0 20px rgba(255,255,255,.55),
+  inset 0 -8px 14px rgba(0,0,0,.3),inset 0 4px 9px rgba(255,255,255,.4);transform:scale(1.05)}
+body.side-mode .side-moves .act-btn.move{background:linear-gradient(150deg,#5eead4,#0d9488 55%,#065f46);color:#fff}
+body.side-mode .side-moves .act-btn.move-1{background:linear-gradient(150deg,#fde68a,#f59e0b 55%,#b45309);color:#3a2400}
+body.side-mode .side-moves .act-btn.move-2{background:linear-gradient(150deg,#d8b4fe,#8b5cf6 55%,#5b21b6);color:#fff}
+body.side-mode .side-moves .act-btn.move.sel,
+body.shooter-rotated.side-mode .side-moves .act-btn.move.sel{
+ border-color:#fff;box-shadow:0 0 0 3px #fff,0 0 20px rgba(255,255,255,.6);transform:scale(1.05)}
+body.shooter-rotated.side-mode .side-moves .act-btn.move-0{background:linear-gradient(150deg,#5eead4,#0d9488 55%,#065f46);color:#fff}
+body.shooter-rotated.side-mode .side-moves .act-btn.move-1{background:linear-gradient(150deg,#fde68a,#f59e0b 55%,#b45309);color:#3a2400}
+body.shooter-rotated.side-mode .side-moves .act-btn.move-2{background:linear-gradient(150deg,#d8b4fe,#8b5cf6 55%,#5b21b6);color:#fff}
+@media(prefers-reduced-motion:reduce){.side-moves .act-btn.move.sel{transform:none}}
+
+/* ===== 格鬥新按鈕：擋格（藍盾）／翻滾（橙），與絕招／跳組成 2x2 ===== */
+.side-sub{display:grid;grid-template-columns:repeat(2,auto);gap:9px;align-items:center;justify-items:center}
+.act-btn.block-btn,.act-btn.roll-btn{width:66px;height:66px;min-width:66px;border-radius:50%;padding:0;
+ font-size:16px;color:#fff;border:2px solid rgba(255,255,255,.9);
+ box-shadow:0 10px 22px rgba(0,0,0,.38),inset 0 -9px 16px rgba(0,0,0,.35),inset 0 5px 10px rgba(255,255,255,.5);
+ text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.act-btn.block-btn{background:radial-gradient(circle at 36% 28%,#bae6fd,#0284c7 52%,#0c2d57)}
+.act-btn.roll-btn{background:radial-gradient(circle at 36% 28%,#fed7aa,#f97316 52%,#9a3412)}
+.act-btn.block-btn.down,.act-btn.roll-btn.down{transform:scale(.93);filter:brightness(1.35)}
+@media(max-width:720px){
+ .act-btn.block-btn,.act-btn.roll-btn{width:56px;height:56px;min-width:56px;font-size:14.5px}
+ .side-sub{gap:7px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .side-sub{display:grid;gap:7px}
+ body.side-mode .act-btn.block-btn,body.side-mode .act-btn.roll-btn{
+  width:54px;height:54px;min-width:54px;font-size:14px}
+}
+body.shooter-rotated.side-mode .side-sub{display:grid;gap:7px}
+body.shooter-rotated.side-mode .act-btn.block-btn,
+body.shooter-rotated.side-mode .act-btn.roll-btn{
+ width:54px;height:54px;min-width:54px;font-size:14px}
+
+/* ===== 格鬥絕招大頭 cut-in（機戰式）：先大頭特寫，再文字特寫招式名 =====
+   三位主角各有專屬招式名與代表色：
+   微生物學家「閃身Bu」青綠／醫生研究員「浪子T球」天藍／食物科學家「狗熊哆嗦Mo」琥珀。
+   尺寸以 % + vmin 計，真橫屏與旋轉橫屏版面都啱比例。 */
+.fight-cutin{position:fixed;inset:0;z-index:97;overflow:hidden;color:#fff;opacity:1;
+ transition:opacity .2s;cursor:pointer;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(95% 80% at 42% 42%,var(--fc-deep,#0b3d4a) 0%,#07142e 55%,#020617 100%)}
+.fight-cutin.out{opacity:0;pointer-events:none}
+body.shooter-rotated .fight-cutin{inset:auto;left:50%;top:50%;width:100dvh;height:100dvw;
+ transform:translate(-50%,-50%) rotate(90deg)}
+.fc-speed{position:absolute;inset:-32%;pointer-events:none;opacity:.4;
+ background:repeating-conic-gradient(from 0deg at 42% 44%,rgba(255,255,255,.15) 0deg .8deg,transparent .8deg 4.6deg);
+ -webkit-mask-image:radial-gradient(circle at 42% 44%,transparent 24%,#000 64%);
+ mask-image:radial-gradient(circle at 42% 44%,transparent 24%,#000 64%);
+ animation:fc-spin 10s linear infinite}
+.fight-cutin.named .fc-speed{opacity:.9;animation-duration:2.2s}
+.fight-cutin.hit .fc-speed{opacity:1;animation-duration:.8s}
+@keyframes fc-spin{to{transform:rotate(360deg)}}
+.fc-streaks{position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:repeating-linear-gradient(180deg,transparent 0 24px,rgba(255,255,255,.55) 24px 26px,transparent 26px 58px,var(--fc-accent,#2ee6a8) 58px 60px,transparent 60px 104px);
+ background-size:220% 100%;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+.fight-cutin.named .fc-streaks{opacity:.75;animation:fc-streak .34s linear infinite}
+.fight-cutin.hit .fc-streaks{opacity:.5;animation-duration:.2s}
+@keyframes fc-streak{from{background-position:110% 0}to{background-position:-110% 0}}
+.fc-bar{position:absolute;left:0;right:0;height:5%;background:#000;z-index:10;transition:transform .28s ease}
+.fc-bar.top{top:0;transform:translateY(-100%)}
+.fc-bar.bot{bottom:0;transform:translateY(100%)}
+.fight-cutin.in .fc-bar{transform:translateY(0)}
+/* 大頭面板：斜切入場，頭肩特寫推近；向左出招時由右邊入、圖像鏡像面向左 */
+.fc-head{position:absolute;z-index:2;left:0;top:9%;width:min(74%,780px);height:66%;
+ clip-path:polygon(0 0,100% 0,86% 100%,0 100%);
+ background:#0a1f3d;transform:translateX(-112%) skewX(-4deg);
+ transition:transform .38s cubic-bezier(.16,1.3,.3,1);
+ filter:drop-shadow(0 22px 44px rgba(0,0,0,.65))}
+.fight-cutin.from-right .fc-head{left:auto;right:0;
+ clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);
+ transform:translateX(112%) skewX(4deg)}
+.fight-cutin.in .fc-head{transform:translateX(0) skewX(0)}
+.fight-cutin.named .fc-head{transform:translateX(1.2%) scale(1.03);transition-duration:.5s}
+.fight-cutin.named.from-right .fc-head{transform:translateX(-1.2%) scale(1.03)}
+.fight-cutin.hit .fc-head{animation:fc-head-jolt .42s}
+@keyframes fc-head-jolt{0%{margin-left:0}25%{margin-left:14px}55%{margin-left:-9px}100%{margin-left:0}}
+.fight-cutin.hit.from-right .fc-head{animation-name:fc-head-jolt-r}
+@keyframes fc-head-jolt-r{0%{margin-right:0}25%{margin-right:14px}55%{margin-right:-9px}100%{margin-right:0}}
+.fc-head>img{width:100%;height:100%;display:block;object-fit:cover;
+ object-position:50% var(--fc-pos,15%);transform:scale(1.28);
+ transition:transform 1.5s ease-out}
+.fight-cutin.in .fc-head>img{transform:scale(1.12)}
+.fight-cutin.named .fc-head>img{transform:scale(1.2);transition-duration:.55s}
+.fight-cutin.from-right .fc-head>img{transform:scale(-1.28,1.28)}
+.fight-cutin.in.from-right .fc-head>img{transform:scale(-1.12,1.12)}
+.fight-cutin.named.from-right .fc-head>img{transform:scale(-1.2,1.2)}
+.fc-head::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent 55%,var(--fc-glow,rgba(46,230,168,.35)) 100%),
+  linear-gradient(180deg,transparent 62%,rgba(2,10,24,.72) 100%)}
+.fight-cutin.from-right .fc-head::after{
+ background:linear-gradient(260deg,transparent 55%,var(--fc-glow,rgba(46,230,168,.35)) 100%),
+  linear-gradient(180deg,transparent 62%,rgba(2,10,24,.72) 100%)}
+.fc-edge{position:absolute;top:0;bottom:0;width:7px;z-index:3;background:var(--fc-accent,#2ee6a8);
+ box-shadow:0 0 22px var(--fc-accent,#2ee6a8)}
+.fight-cutin:not(.from-right) .fc-edge{right:6.5%;transform:skewX(-13deg)}
+.fight-cutin.from-right .fc-edge{left:6.5%;transform:skewX(13deg)}
+.fc-plate{position:absolute;z-index:4;left:4%;bottom:6%;
+ font-family:var(--font-title);font-size:clamp(17px,5.6vmin,30px);line-height:1.25;
+ background:rgba(2,12,28,.9);border:2px solid var(--fc-accent,#2ee6a8);
+ padding:5px 16px;transform:skewX(-8deg);white-space:nowrap}
+.fc-plate small{display:block;font-family:var(--font-ui);font-size:.52em;font-weight:900;
+ letter-spacing:.34em;color:var(--fc-accent,#2ee6a8)}
+.fight-cutin.from-right .fc-plate{left:auto;right:4%}
+/* 招式名文字特寫：深橫幅砸入，逐字彈出，英文部分以 Bangers 放大上色 */
+.fc-name{position:absolute;z-index:7;left:50%;top:76%;width:min(96%,860px);
+ transform:translate(-50%,-50%) rotate(-2.5deg) scale(1.5);opacity:0;
+ text-align:center;white-space:nowrap;box-sizing:border-box;
+ font-family:var(--font-title);font-size:min(17vmin,104px);line-height:1.22;
+ letter-spacing:.02em;color:#fff;padding:.04em .18em .1em;
+ background:#0a0f1e;border-top:4px solid var(--fc-accent,#2ee6a8);
+ border-bottom:4px solid var(--fc-accent,#2ee6a8);
+ box-shadow:0 26px 60px rgba(0,0,0,.7);
+ transition:transform .24s cubic-bezier(.2,1.7,.3,1),opacity .15s}
+.fight-cutin.named .fc-name{transform:translate(-50%,-50%) rotate(-2.5deg) scale(1);opacity:1}
+.fc-name .fc-ch{display:inline-block;transform:skewX(-6deg) scale(2.1);opacity:0}
+.fight-cutin.named .fc-name .fc-ch{animation:fc-ch-pop .34s cubic-bezier(.2,1.8,.3,1) var(--d,0s) forwards}
+@keyframes fc-ch-pop{0%{transform:skewX(-6deg) scale(2.1);opacity:0}
+ 60%{opacity:1}100%{transform:skewX(-6deg) scale(1);opacity:1}}
+.fc-name .fc-latin{font-family:var(--font-impact);font-size:1.14em;letter-spacing:.03em;
+ color:var(--fc-accent,#2ee6a8)}
+.fc-flash{position:absolute;inset:0;z-index:8;background:#fff;opacity:0;pointer-events:none}
+.fight-cutin.hit .fc-flash{animation:fc-flash .36s ease-out}
+@keyframes fc-flash{0%{opacity:.92}100%{opacity:0}}
+.fc-slash{position:absolute;z-index:6;left:-6%;width:112%;height:12px;border-radius:999px;opacity:0;
+ background:linear-gradient(90deg,transparent,#fff 22%,var(--fc-accent,#2ee6a8) 52%,#fff 76%,transparent);
+ box-shadow:0 0 28px 8px var(--fc-glow,rgba(46,230,168,.6))}
+.fc-slash.s1{top:38%;transform:rotate(-13deg) scaleX(0)}
+.fc-slash.s2{top:56%;height:7px;transform:rotate(-13deg) scaleX(0)}
+.fight-cutin.from-right .fc-slash.s1,.fight-cutin.from-right .fc-slash.s2{transform:rotate(13deg) scaleX(0)}
+.fight-cutin.hit .fc-slash{opacity:1;transition:transform .17s ease-out,opacity .08s}
+.fight-cutin.hit .fc-slash.s1{transform:rotate(-13deg) scaleX(1)}
+.fight-cutin.hit .fc-slash.s2{transform:rotate(-13deg) scaleX(1);transition-delay:.07s}
+.fight-cutin.hit.from-right .fc-slash.s1,.fight-cutin.hit.from-right .fc-slash.s2{transform:rotate(13deg) scaleX(1)}
+.fc-skip{position:absolute;z-index:11;top:calc(7% + 8px);right:14px;min-height:44px;
+ background:rgba(2,12,28,.85);color:#fff;border:1.5px solid rgba(255,255,255,.55);
+ border-radius:999px;padding:8px 18px;font-weight:900}
+@media(orientation:portrait){
+ .fc-head{width:92%;height:58%;top:8%}
+ .fc-name{top:74%;font-size:min(15vw,84px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .fc-speed,.fc-streaks{animation:none}
+ .fc-head,.fc-head>img,.fc-name,.fc-bar{transition-duration:.05s}
+ .fight-cutin.named .fc-name .fc-ch{animation:none;transform:skewX(-6deg);opacity:1}
+ .fight-cutin.hit .fc-head,.fight-cutin.hit .fc-flash{animation:none}
+ .fight-cutin.hit .fc-slash{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -6449,6 +6661,15 @@ three/build/three.module.js:
 "use strict";
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* 機戰式題目對話框：深藍黑長框＋名牌（黃色標籤＋青色名稱）＋白字題目＋右下綠三角，
+   所有題目統一用此框顯示，玩家立即認出問題位置。 */
+function srwDialogHTML(label,who,text,extraCls){
+ return '<div class="srw-dialog pop-in'+(extraCls?" "+extraCls:"")+'" role="group" aria-label="題目">'+
+  '<span class="srw-arrow l" aria-hidden="true">‹</span><span class="srw-arrow r" aria-hidden="true">›</span>'+
+  '<div class="srw-name"><span class="srw-label">'+esc(label)+'</span>'+
+  '<span class="srw-who">'+esc(who)+'</span></div>'+
+  '<p class="srw-q">'+esc(text)+'</p></div>';
+}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var audioCtx=null;
 /* 全遊戲共用同一個 AudioContext，並在使用者手勢（點擊／輕按／按鍵）
@@ -6655,7 +6876,7 @@ var STATIONS=[
  ["黴菌和酵母菌屬於哪一類微生物？", ["真菌", "細菌", "病毒", "植物"], 0, "黴菌和酵母菌都是真菌，靠吸收現成的養分生活，不能進行光合作用。", "真菌"],
  ["用顯微鏡觀察玻片時，應該先用哪種倍率？", ["最高倍率，先放大再找樣本", "低倍率，先找到樣本", "中倍率，樣本會自動對焦", "任意倍率，效果完全相同"], 1, "先用低倍率找到樣本，再逐步調高倍率，影像較易尋找。", "概念"],
  ["細菌常見的形狀包括甚麼？", ["只有球狀一種", "形狀與病毒完全相同", "桿狀、球狀和螺旋狀", "隨環境變成葉片形"], 2, "細菌有桿狀、球狀、螺旋狀等不同形狀。", "細菌"],
- ["病毒表面的刺突蛋白有甚麼作用？", ["幫助病毒製造食物", "儲存水分供病毒使用", "令病毒在細胞外分裂", "幫助病毒辨認並進入細胞"], 3, "刺突幫助病毒辨認合適的細胞，並進入細胞內繁殖。", "病毒"],
+ ["病毒比細菌細小得多，要看清病毒，通常須使用甚麼？", ["放大鏡", "低倍率光學顯微鏡", "肉眼直接觀察", "電子顯微鏡，放大五萬倍或以上"], 3, "病毒非常細小，須以電子顯微鏡放大五萬倍或以上才可看清。", "病毒"],
  ["觀察完微生物樣本後，應該先做甚麼？", ["用梘液洗手", "以紙巾擦手便可進食", "把樣本帶回家繼續觀察", "先吃東西，稍後才洗手"], 0, "實驗後雙手可能沾有微生物，須用梘液洗手才可進食。", "衛生"],
  ["以下哪一項正確描述微生物？", ["全部都有害，必須消滅", "種類很多，有有益也有有害", "全部可用肉眼看見", "只存在於實驗室和醫院"], 1, "微生物種類很多，有些幫助人類，有些則會引致疾病。", "概念"],
  ["許多真菌主要靠甚麼繁殖和傳播？", ["種子", "花粉", "孢子", "靠鞭毛游動繁殖"], 2, "許多真菌產生孢子，孢子散播到合適地方便會生長。", "真菌"],
@@ -6664,19 +6885,19 @@ var STATIONS=[
  ["以下哪一項正確描述病毒？", ["有細胞壁，能自己製造食物", "沒有完整細胞結構，要進入活細胞才可繁殖", "有菌絲，靠孢子繁殖", "是單細胞生物，能自行分裂"], 1, "病毒沒有完整細胞結構，不能獨立生活和繁殖。", "病毒"],
  ["培養微生物時把培養皿蓋好，主要是為了甚麼？", ["令微生物完全停止生長", "隔絕空氣，令細菌更快繁殖", "減少外來微生物污染樣本", "令培養基溫度升高，加快微生物繁殖"], 2, "蓋好培養皿可減少空氣中的微生物落入，污染樣本。", "衛生"],
  ["微生物可以在哪些地方找到？", ["只在實驗室的培養皿", "只在腐爛的食物", "只在醫院和診所", "空氣、水、泥土和皮膚表面"], 3, "微生物分布很廣，空氣、水、泥土和皮膚表面都有。", "概念"],
- ["要看清病毒表面的刺突，通常須使用甚麼工具？", ["電子顯微鏡", "放大鏡", "普通光學顯微鏡低倍率", "普通光學顯微鏡高倍率"], 0, "病毒非常細小，須以電子顯微鏡放大五萬倍或以上才可看清。", "病毒"],
+ ["觀察黴菌的菌絲，通常用哪個倍率範圍較合適？", ["約 40 至 100 倍", "約 400 至 1000 倍", "五萬倍或以上", "不用放大，肉眼便可看清菌絲"], 0, "真菌較大，約 40 至 100 倍便可看清黴菌的菌絲。", "真菌"],
  ["有些細菌長有鞭毛，鞭毛有甚麼作用？", ["吸收食物中的養分", "幫助細菌移動", "產生孢子傳播", "保護細胞並維持形狀"], 1, "鞭毛像小尾巴，幫助細菌在液體中移動。", "細菌"],
  ["黴菌的菌絲伸入食物，有甚麼作用？", ["進行光合作用製造食物", "產生種子傳播", "吸收食物中的養分", "固定黴菌，防止孢子散播"], 2, "菌絲伸入食物吸收養分，黴菌因此不斷蔓延。", "真菌"],
  ["顯微鏡下的影像模糊，正確做法是甚麼？", ["立即轉到最高倍率", "把玻片拿近眼睛觀察", "增加樣本厚度，令影像更明顯", "慢慢轉動調焦旋鈕，直至影像清楚"], 3, "慢慢調焦可令影像變清楚，快速轉動容易撞壞玻片。", "概念"],
  ["顯微鏡的目鏡有甚麼作用？", ["放大影像，讓眼睛觀察", "產生光線照亮樣本", "固定玻片的位置", "調節樣本的溫度"], 0, "目鏡會進一步放大物鏡形成的影像，讓眼睛觀察。", "概念"],
  ["物鏡倍率由低轉高時，視野中的樣本會怎樣？", ["變得更小，看到的範圍較大", "變得更大，看到的範圍較小", "大小不變，顏色變得更鮮艷", "變得更大，看到的範圍也較大"], 1, "倍率愈高，樣本看起來愈大，但看到的範圍愈小。", "概念"],
  ["為甚麼玻片上的樣本要薄而透光？", ["令微生物繁殖得更快", "令玻片不易破碎", "光線可穿過樣本，影像才清楚", "令微生物改變顏色，較易分辨"], 2, "樣本薄而透光，光線穿過後影像才清楚。", "概念"],
- ["細菌細胞內的遺傳物質有甚麼作用？", ["幫助細菌在液體中移動", "吸收食物中的養分", "保護細胞並維持形狀", "控制細胞活動，並傳給下一代"], 3, "遺傳物質控制細菌的活動，繁殖時會傳給下一代。", "細菌"],
+ ["有害細菌在食物上大量繁殖，食物可能怎樣？", ["變得更新鮮", "保存得更久", "營養自動增加", "變壞，吃了可能食物中毒"], 3, "有害細菌大量繁殖會令食物變壞，吃了可能食物中毒。", "細菌"],
  ["細菌的細胞壁有甚麼作用？", ["保護細胞並維持形狀", "進行光合作用製造食物", "控制細胞的各種活動", "幫助細菌辨認並進入細胞"], 0, "細胞壁保護細菌，並維持它的形狀。", "細菌"],
- ["量度細菌的大小，通常使用甚麼單位？", ["厘米", "微米", "毫米", "米"], 1, "細菌非常細小，大小通常以微米計算，一微米是毫米的千分之一。", "細菌"],
+ ["觀察細菌的形狀，通常需要哪個倍率範圍？", ["約 40 至 100 倍", "約 400 至 1000 倍", "五萬倍或以上", "不用放大，肉眼便可看清"], 1, "細菌比真菌細小，通常要放大約 400 至 1000 倍才可看清形狀。", "細菌"],
  ["病毒的基本結構包括甚麼？", ["細胞壁和細胞質", "菌絲和孢子囊", "遺傳物質和蛋白質外殼", "細胞核和鞭毛"], 2, "病毒由遺傳物質和蛋白質外殼組成，沒有完整細胞結構。", "病毒"],
  ["病毒離開活細胞後會怎樣？", ["繼續分裂繁殖", "長出菌絲吸收養分", "自己製造食物維持生命", "不能繁殖，但一段時間內仍可能感染細胞"], 3, "病毒離開活細胞不能繁殖，但仍可能感染其他細胞。", "病毒"],
- ["病毒感染細胞後，新病毒怎樣產生？", ["細胞按病毒的遺傳物質製造病毒部件並組裝", "病毒產卵再孵化成新病毒", "病毒長出孢子散播", "病毒吸收養分後分裂成兩個"], 0, "病毒利用細胞的物質和能量，製造並組裝新病毒。", "病毒"],
+ ["把病毒放在沒有活細胞的食物表面，它會怎樣？", ["不能繁殖", "自行分裂成兩個", "長出菌絲吸收養分", "進行光合作用製造食物"], 0, "病毒必須進入活細胞才可繁殖，離開活細胞不能繁殖。", "病毒"],
  ["黴菌在甚麼條件下生長得最快？", ["乾燥、寒冷和沒有養分", "潮濕、溫暖和有養分", "強烈陽光和完全乾燥", "低溫冷凍和沒有水分"], 1, "黴菌在潮濕、溫暖和有養分的地方生長得最快。", "真菌"],
  ["酵母菌發酵時產生甚麼氣體，令麵糰膨脹？", ["氧氣", "氮氣", "二氧化碳", "水蒸氣"], 2, "酵母菌發酵產生二氧化碳，氣泡令麵糰膨脹。", "真菌"],
  ["真菌和植物的主要分別是甚麼？", ["真菌全部是單細胞生物", "真菌只在水中生長", "真菌靠分裂方式繁殖", "真菌不能進行光合作用製造食物"], 3, "真菌沒有葉綠素，不能自己製造食物，要吸收現成的養分。", "真菌"],
@@ -6687,7 +6908,7 @@ var STATIONS=[
  ["在顯微鏡下看到桿狀的單細胞生物，它以分裂方式繁殖，它最可能是甚麼？", ["細菌", "病毒", "黴菌", "酵母菌"], 0, "桿狀、單細胞又以分裂繁殖，是細菌的特徵。", "細菌"],
  ["細菌在哪種環境中分裂繁殖得最快？", ["寒冷、乾燥的環境", "溫暖、潮濕和有養分的環境", "冷藏格的低溫環境", "沒有水分和養分的環境"], 1, "溫暖潮濕又有養分時，細菌分裂得最快；低溫和乾燥會減慢繁殖。", "細菌"],
  ["為甚麼普通光學顯微鏡難以看清病毒？", ["病毒會主動躲避光線", "病毒完全沒有任何結構", "病毒比細菌小得多，超出它的分辨能力", "病毒只在活細胞外存在"], 2, "病毒非常細小，須使用電子顯微鏡才可看清。", "病毒"],
- ["研究微生物時記錄倍率和觀察結果，主要是為了甚麼？", ["令微生物生長得更快", "減少實驗後洗手的次數", "令玻片保存得更久", "令結果可以比較和重複驗證"], 3, "仔細記錄，結果才可比較和驗證，這是科學研究的重要習慣。", "概念"]]},
+ ["用顯微鏡觀察時先用低倍率、再用高倍率，原因是甚麼？", ["低倍率可殺死微生物", "高倍率可令樣本變薄", "先用高倍率會令玻片變色", "先找到樣本，再放大看清細節"], 3, "先用低倍率找到樣本，再調高倍率看清細節，較易觀察。", "概念"]]},
 {id:1,title:"微生物分類館",sub:"分辨細菌、真菌、病毒",img:EMBEDDED_ASSETS["virus.webp"],alt:"紫色病毒插圖",
  sci:{name:"伍連德",img:EMBEDDED_ASSETS["card-wu.webp"],alt:"紗布口罩、顯微鏡與消毒噴霧器插圖",card:"防疫屏障卡",type:"免疫",power:30,cost:2,
   story:"1910 年東北爆發鼠疫，伍連德查明傳播途徑，推動隔離、消毒，並設計了用紗布製成的口罩（後稱「伍氏口罩」），成功控制疫情。他是中國現代防疫事業的重要先驅。",
@@ -6699,34 +6920,34 @@ var STATIONS=[
  ["以下哪一種微生物與大腸桿菌同屬細菌？", ["酵母菌", "青黴", "流感病毒", "乳酸菌"], 3, "大腸桿菌和乳酸菌都是單細胞細菌；酵母菌和青黴是真菌。", "細菌"],
  ["以下哪一種微生物與新冠病毒同屬病毒？", ["流感病毒", "乳酸菌", "酵母菌", "青黴"], 0, "新冠病毒和流感病毒都沒有完整細胞結構，要進入細胞才可繁殖。", "病毒"],
  ["用來做麵包的酵母菌屬於哪一類？", ["病毒", "真菌", "細菌", "植物"], 1, "酵母菌是單細胞真菌，發酵產生氣體令麵包膨脹，不能進行光合作用。", "真菌"],
- ["以下哪一種微生物與肺炎鏈球菌同屬細菌？", ["麴菌", "蘑菇", "醋酸菌", "新冠病毒"], 2, "肺炎鏈球菌和醋酸菌都是細菌；麴菌和蘑菇是真菌。", "細菌"],
+ ["乳酸菌和大腸桿菌同屬哪一類微生物？", ["真菌", "病毒", "細菌", "植物"], 2, "乳酸菌和大腸桿菌都是單細胞細菌。", "細菌"],
  ["蘑菇屬於哪一類生物？為甚麼？", ["植物，因為它生長在泥土中", "細菌，因為它以分裂繁殖", "病毒，因為它沒有細胞結構", "真菌，因為它不能自己製造食物"], 3, "蘑菇是真菌，靠分解枯木等物質吸收養分，不能進行光合作用。", "真菌"],
- ["製醋的醋酸菌和製乳酪的乳酸菌有甚麼共通點？", ["都是細菌，靠發酵作用製造食物", "都是真菌，靠菌絲吸收養分", "都是病毒，要進入活細胞繁殖", "都是植物，能進行光合作用"], 0, "醋酸菌和乳酸菌都是細菌，發酵作用分別製造食醋和乳酪。", "細菌"],
- ["木耳和蘑菇有甚麼共通點？", ["都是植物，能進行光合作用", "都是真菌，不能自己製造食物", "都是細菌，以分裂繁殖", "都是病毒，要進入活細胞繁殖"], 1, "木耳和蘑菇都是真菌，靠吸收現成的養分生活。", "真菌"],
- ["用來製作豉油和味噌的麴菌屬於哪一類？", ["病毒", "細菌", "真菌", "植物"], 2, "麴菌是真菌，發酵幫助製作豉油和味噌，不能進行光合作用。", "真菌"],
- ["靈芝生長在枯木上，靠分解木材吸收養分，它屬於哪一類？", ["植物", "細菌", "病毒", "真菌"], 3, "靈芝是真菌，靠分解木材等物質吸收養分。", "真菌"],
- ["以下哪一組全部是真菌？", ["酵母菌、青黴、蘑菇", "酵母菌、乳酸菌、蘑菇", "青黴、流感病毒、木耳", "蘑菇、大腸桿菌、麴菌"], 0, "酵母菌、青黴和蘑菇都是真菌；乳酸菌和大腸桿菌是細菌。", "真菌"],
- ["以下哪一組全部是細菌？", ["乳酸菌、酵母菌、醋酸菌", "乳酸菌、醋酸菌、大腸桿菌", "大腸桿菌、青黴、乳酸菌", "醋酸菌、流感病毒、大腸桿菌"], 1, "乳酸菌、醋酸菌和大腸桿菌都是單細胞細菌。", "細菌"],
- ["以下哪一組全部是病毒？", ["流感病毒、乳酸菌、新冠病毒", "新冠病毒、酵母菌、植物病毒", "流感病毒、新冠病毒、植物病毒", "植物病毒、青黴、流感病毒"], 2, "流感病毒、新冠病毒和植物病毒都沒有完整細胞結構。", "病毒"],
+ ["乳酸菌和酵母菌有甚麼共通點？", ["都是微生物，可用於製作食物", "都是細菌，以分裂繁殖", "都是病毒，要進入活細胞繁殖", "都是植物，能進行光合作用"], 0, "乳酸菌幫助製造乳酪，酵母菌幫助製造麵包，兩者都是有益微生物。", "概念"],
+ ["黴菌和蘑菇有甚麼共通點？", ["都是植物，能進行光合作用", "都是真菌，不能自己製造食物", "都是細菌，以分裂繁殖", "都是病毒，要進入活細胞繁殖"], 1, "黴菌和蘑菇都是真菌，靠吸收現成的養分生活。", "真菌"],
+ ["麵包表面長出毛狀菌絲，這種微生物屬於哪一類？", ["細菌", "病毒", "真菌", "植物"], 2, "長出菌絲的是黴菌，黴菌屬於真菌，發黴的麵包不可食用。", "真菌"],
+ ["黴菌屬於哪一類微生物？", ["細菌", "病毒", "植物", "真菌"], 3, "黴菌是真菌；乳酸菌和大腸桿菌是細菌，流感由病毒引起。", "真菌"],
+ ["以下哪一組全部是真菌？", ["酵母菌、青黴、蘑菇", "酵母菌、乳酸菌、蘑菇", "青黴、流感病毒、黴菌", "蘑菇、大腸桿菌、黴菌"], 0, "酵母菌、青黴和蘑菇都是真菌；乳酸菌和大腸桿菌是細菌，流感由病毒引起。", "真菌"],
+ ["以下哪一組全部是細菌？", ["乳酸菌和酵母菌", "乳酸菌和大腸桿菌", "大腸桿菌和青黴", "流感病毒和大腸桿菌"], 1, "乳酸菌和大腸桿菌都是單細胞細菌；酵母菌和青黴是真菌，流感由病毒引起。", "細菌"],
+ ["以下哪一組全部是病毒？", ["流感病毒和乳酸菌", "新冠病毒和酵母菌", "流感病毒和新冠病毒", "青黴和流感病毒"], 2, "流感病毒和新冠病毒都沒有完整細胞結構，要進入活細胞才可繁殖。", "病毒"],
  ["以下哪一項配對不正確？", ["乳酸菌——細菌", "青黴——真菌", "流感病毒——病毒", "酵母菌——細菌"], 3, "酵母菌是真菌，不是細菌；其餘三項配對正確。", "真菌"],
  ["一種微生物沒有細胞結構，必須進入活細胞才可繁殖，它屬於哪一類？", ["病毒", "細菌", "真菌", "植物"], 0, "沒有完整細胞結構、要進入活細胞繁殖，是病毒的特徵。", "病毒"],
  ["食物表面長出毛狀菌絲，並產生孢子，這種微生物屬於哪一類？", ["細菌", "真菌", "病毒", "植物"], 1, "有菌絲和孢子，是黴菌等真菌的特徵；真菌不能進行光合作用。", "真菌"],
  ["一種微生物是單細胞，以分裂方式繁殖，形狀呈桿狀，它屬於哪一類？", ["病毒", "黴菌", "細菌", "蘑菇"], 2, "單細胞、桿狀又以分裂繁殖，是細菌的特徵。", "細菌"],
- ["以下哪一種微生物是單細胞，卻屬於真菌？", ["乳酸菌", "大腸桿菌", "醋酸菌", "酵母菌"], 3, "酵母菌是單細胞真菌；乳酸菌、大腸桿菌和醋酸菌都是細菌。", "真菌"],
+ ["以下哪一種微生物是單細胞，卻屬於真菌？", ["乳酸菌", "大腸桿菌", "流感病毒", "酵母菌"], 3, "酵母菌是單細胞真菌；乳酸菌和大腸桿菌是細菌，流感由病毒引起。", "真菌"],
  ["酵母菌和青黴有甚麼共通點？", ["都是真菌，不能自己製造食物", "都是細菌，以分裂繁殖", "都是病毒，要進入活細胞繁殖", "都是植物，能進行光合作用"], 0, "酵母菌和青黴都是真菌，靠吸收現成的養分生活。", "真菌"],
- ["以下哪一種微生物與沙門氏菌同屬細菌？", ["酵母菌", "大腸桿菌", "青黴", "流感病毒"], 1, "沙門氏菌和大腸桿菌都是細菌；酵母菌和青黴是真菌。沙門氏菌可引致食物中毒。", "細菌"],
+ ["一種微生物是單細胞、呈桿狀、以分裂方式繁殖，它與大腸桿菌同屬哪一類？", ["真菌", "細菌", "病毒", "植物"], 1, "單細胞、桿狀又以分裂繁殖，是細菌的特徵，大腸桿菌也是細菌。", "細菌"],
  ["接種流感疫苗，主要是預防哪一類微生物引起的疾病？", ["細菌", "真菌", "病毒", "植物"], 2, "流感由病毒引起，疫苗訓練免疫系統預防流感。", "病毒"],
- ["以下哪一種微生物與木耳同屬真菌？", ["乳酸菌", "大腸桿菌", "流感病毒", "靈芝"], 3, "木耳和靈芝都是真菌，不能自己製造食物；乳酸菌和大腸桿菌是細菌。", "真菌"],
+ ["以下哪一種微生物與黴菌同屬真菌？", ["乳酸菌", "大腸桿菌", "流感病毒", "酵母菌"], 3, "黴菌和酵母菌都是真菌；乳酸菌和大腸桿菌是細菌。", "真菌"],
  ["分辨細菌、真菌和病毒，最可靠的依據是甚麼？", ["它們的結構和繁殖方式", "它們的顏色和氣味", "它們出現的地方", "它們對人類有益還是有害"], 0, "分類應根據結構和繁殖方式；顏色、出現地方和利害都不可靠。", "概念"],
  ["以下哪一項不是病毒的特徵？", ["沒有完整細胞結構", "能自行分裂繁殖", "要進入活細胞才可繁殖", "由遺傳物質和蛋白質外殼組成"], 1, "病毒不能自行分裂，必須利用活細胞製造新病毒。", "病毒"],
  ["以下哪一項不是真菌的特徵？", ["靠吸收現成的養分生活", "許多種類產生孢子傳播", "能進行光合作用製造食物", "酵母菌是單細胞真菌"], 2, "真菌沒有葉綠素，不能進行光合作用，要吸收現成的養分。", "真菌"],
  ["以下哪一項不是細菌的特徵？", ["是單細胞生物", "主要以分裂方式繁殖", "有桿狀、球狀等形狀", "有菌絲和孢子囊"], 3, "菌絲和孢子囊是黴菌等真菌的結構，不是細菌的特徵。", "細菌"],
  ["三種微生物中，哪一類通常需要電子顯微鏡才可看清？", ["病毒", "細菌", "真菌", "三類都需要電子顯微鏡"], 0, "病毒比細菌小得多，須使用電子顯微鏡才可看清；真菌和細菌以光學顯微鏡便可觀察。", "病毒"],
- ["觀察黴菌的菌絲、細菌的形狀和病毒的刺突，所需倍率由低至高排列是甚麼？", ["細菌、黴菌、病毒", "黴菌、細菌、病毒", "病毒、細菌、黴菌", "黴菌、病毒、細菌"], 1, "真菌通常最大，病毒最小，所以觀察病毒需要最高倍率。", "概念"],
+ ["觀察黴菌的菌絲、細菌的形狀和病毒，所需倍率由低至高排列是甚麼？", ["細菌、黴菌、病毒", "黴菌、細菌、病毒", "病毒、細菌、黴菌", "黴菌、病毒、細菌"], 1, "真菌通常最大，病毒最小，所以觀察病毒需要最高倍率。", "概念"],
  ["乳酪和麵包分別靠哪兩類微生物發酵製成？", ["乳酪靠真菌，麵包靠細菌", "兩者都靠細菌", "乳酪靠細菌，麵包靠真菌", "兩者都靠病毒"], 2, "乳酪靠乳酸菌發酵，麵包靠酵母菌發酵。", "概念"],
- ["枯木上的蘑菇分解木材吸收養分，蘑菇在生態中扮演甚麼角色？", ["生產者，屬於植物", "消費者，屬於細菌", "寄生者，屬於病毒", "分解者，屬於真菌"], 3, "蘑菇是真菌，分解枯木，令養分回到泥土。", "真菌"],
+ ["黴菌分解枯葉並吸收養分，說明真菌怎樣取得食物？", ["進行光合作用製造食物", "捕食其他生物", "進入活細胞製造食物", "吸收現成的養分"], 3, "真菌不能自己製造食物，要吸收現成的養分。", "真菌"],
  ["腸道內的益生菌大多屬於哪一類微生物？", ["細菌", "真菌", "病毒", "植物"], 0, "腸道益生菌大多是細菌，幫助消化和抑制有害菌。", "細菌"],
- ["皮膚表面的正常菌群主要由哪一類微生物組成？", ["病毒", "細菌", "真菌", "植物"], 1, "皮膚表面有大量正常細菌，幫助抑制有害微生物生長。", "細菌"],
+ ["皮膚表面有微生物，接觸食物之前應該怎樣做？", ["直接拿取食物", "用梘液洗手", "只以紙巾擦手", "先吃東西，稍後才洗手"], 1, "雙手表面有微生物，處理食物前須用梘液洗手。", "衛生"],
  ["病毒和細菌最主要的分別是甚麼？", ["細菌比病毒小得多", "病毒能自行分裂，細菌不能", "細菌有細胞結構，病毒沒有完整細胞結構", "細菌靠孢子繁殖，病毒靠分裂繁殖"], 2, "細菌是單細胞生物；病毒沒有完整細胞結構，要進入活細胞繁殖。", "概念"],
  ["真菌和細菌的分別，以下哪一項正確？", ["真菌全部是單細胞，細菌有菌絲", "真菌能光合作用，細菌不能", "真菌靠分裂繁殖，細菌靠孢子繁殖", "許多真菌有菌絲，細菌是單細胞"], 3, "許多真菌有菌絲，酵母菌則是單細胞；細菌是單細胞生物。", "概念"],
  ["孢子落在潮濕的食物上，長出毛狀菌絲，這最可能是哪一類微生物？", ["黴菌，屬於真菌", "乳酸菌，屬於細菌", "流感病毒，屬於病毒", "酵母菌，屬於真菌"], 0, "長出菌絲並產生孢子，是黴菌的特徵，黴菌屬於真菌。", "真菌"],
@@ -6741,39 +6962,39 @@ var STATIONS=[
  ["乳酸菌幫助製造乳酪，這對人類是甚麼作用？", ["有益：幫助把牛奶變成乳酪", "有害：令牛奶變壞，不可食用", "沒有作用：牛奶自己變成乳酪", "只改變顏色，不改變味道和質地"], 0, "乳酸菌在受控制的環境下發酵牛奶製成乳酪，是有益的。", "有益"],
  ["酵母菌令麵包膨脹鬆軟，這是微生物的甚麼作用？", ["有害：令麵包變壞，不可食用", "有益：發酵產生氣體令麵包膨脹", "沒有作用：麵粉自己產生氣體", "只令麵包顏色變深，不影響大小"], 1, "酵母菌發酵產生二氧化碳，令麵包膨脹，是有益的應用。", "有益"],
  ["食物被有害細菌污染，吃了可能怎樣？", ["只改變食物味道，不影響健康", "令食物保存得更久", "食物中毒，腹痛和嘔吐", "令食物營養增加"], 2, "有害細菌在食物中大量繁殖，可引致食物中毒。", "有害"],
- ["青黴能製造抗生素青黴素，說明甚麼？", ["發黴食物洗淨後便可安全食用", "所有真菌都對人體有益", "青黴素可以代替所有藥物", "有些真菌對醫學有益"], 3, "青黴素來自青黴，有些真菌對醫學有益；但發黴食物不可食用。", "有益"],
+ ["青黴可用來製造藥物青黴素，說明甚麼？", ["發黴食物洗淨後便可安全食用", "所有真菌都對人體有益", "青黴素可以代替所有藥物", "有些真菌對醫學有益"], 3, "青黴素來自青黴，有些真菌對醫學有益；但發黴食物不可食用。", "有益"],
  ["腸道內的益生菌有甚麼作用？", ["幫助消化，抑制有害菌", "令腸道完全沒有細菌", "可以代替均衡飲食", "沒有作用，不會影響腸道"], 0, "益生菌幫助消化和維持腸道健康。", "有益"],
  ["病毒進入人體細胞大量繁殖，通常會造成甚麼？", ["令受感染細胞照常工作", "引起疾病", "幫助腸道消化食物", "令食物發酵，更易保存"], 1, "病毒感染細胞通常會引起疾病，例如流感。", "有害"],
- ["森林裏的真菌分解枯葉，這有甚麼好處？", ["令泥土失去所有養分", "阻止植物吸收水分", "令養分回到泥土", "沒有好處，枯葉永遠不會分解"], 2, "分解者把枯葉分解，令養分循環回到泥土。", "有益"],
+ ["森林裏的真菌分解枯葉，這有甚麼好處？", ["令泥土失去所有養分", "阻止植物吸收水分", "令養分回到泥土", "沒有好處，枯葉永遠不會分解"], 2, "真菌把枯葉分解，令養分循環回到泥土。", "有益"],
  ["口腔細菌分解食物殘渣產生酸，會造成甚麼？", ["令牙齒變得更堅固", "令牙齦永遠不會發炎", "只令口氣清新，不影響牙齒", "蛀牙"], 3, "細菌產酸會侵蝕牙齒表面，造成蛀牙。", "有害"],
  ["四川泡菜靠乳酸菌發酵保存，這是利用微生物的甚麼作用？", ["有益作用：乳酸菌發酵幫助保存蔬菜", "有害作用：令蔬菜變壞，不可食用", "沒有作用：只是鹽水浸蔬菜", "令蔬菜完全沒有微生物"], 0, "泡菜利用乳酸菌的有益發酵，酸性環境抑制有害菌。", "有益"],
  ["傷口被細菌感染，應該怎樣做？", ["只貼膠布，無須清潔傷口", "清潔傷口，嚴重時看醫生", "以手按住傷口，繼續處理食物", "包紮後多天不更換敷料"], 1, "傷口須清潔並包紮；感染嚴重時須求醫。", "有害"],
- ["豆科植物根部的根瘤菌有甚麼作用？", ["令植物完全無須泥土", "阻止植物吸收水分", "幫助植物吸收氮肥", "令植物葉片變黃枯萎"], 2, "根瘤菌把空氣中的氮變成植物可用的養分。", "有益"],
+ ["有益微生物可用來製作以下哪一組食物？", ["發黴的花生和變壞的牛奶", "變壞的果汁和發黴的麵包", "乳酪和麵包", "變酸的牛奶和長黴菌的食物"], 2, "乳酸菌幫助製造乳酪，酵母菌幫助製造麵包，都是有益的應用。", "有益"],
  ["雞蛋未徹底煮熟，內裏的有害細菌未被殺死，吃了可能怎樣？", ["營養增加，身體更強壯", "令腸道益生菌增加", "只改變雞蛋味道，不影響健康", "食物中毒，腹痛和腹瀉"], 3, "未煮熟的雞蛋可能帶有害細菌，要徹底煮熟才安全。", "有害"],
- ["醋酸菌把酒精變成醋，這是利用微生物的甚麼作用？", ["有益作用：幫助製造食醋", "有害作用：令食物變壞", "沒有作用：醋自己形成", "只改變顏色，不改變味道"], 0, "醋酸菌發酵製造食醋，是有益的食品加工應用。", "有益"],
- ["「香港腳」腳趾間痕癢脫皮，通常由甚麼引起？", ["乳酸菌發酵", "真菌感染皮膚", "腸道益生菌", "酵母菌發酵"], 1, "香港腳是真菌感染，保持雙腳乾爽可預防。", "有害"],
- ["污水處理廠利用微生物分解污水中的有機物，這是甚麼作用？", ["有害：令污水更污濁", "沒有作用：污水自己變清", "有益：幫助淨化污水", "只改變污水顏色，不影響水質"], 2, "微生物分解有機物，幫助淨化污水。", "有益"],
+ ["發酵食物要在甚麼條件下製作，才有益又安全？", ["在清潔、受控制的環境下使用已知有益微生物", "隨意放在室溫，任由微生物生長", "食物發黴後洗淨再食用", "加入有害細菌，令食物變壞"], 0, "受控制的發酵利用已知有益微生物；不受控制的微生物生長會令食物變壞。", "有益"],
+ ["食物表面長出黴菌，應該怎樣做？", ["洗淨後繼續食用", "丟棄，不可食用", "煮熟後繼續食用", "只食用未長黴菌的部分"], 1, "長黴菌的食物可能有害，要丟棄，不可食用。", "有害"],
+ ["善用有益微生物同時防範有害微生物，應該怎樣做？", ["消滅所有微生物，包括益生菌", "只吃發酵食品，無須洗手", "善用發酵食品和益生菌，同時洗手和徹底煮熟食物", "食物發黴後洗淨繼續食用"], 2, "有益微生物要善用，有害微生物要靠洗手、清潔和烹煮對付。", "概念"],
  ["花生發黴可能產生毒素，應該怎樣做？", ["洗淨後繼續食用", "煮熟後繼續食用", "只食用未發黴的一半", "丟棄，不可食用"], 3, "發黴食物可能含有毒素，加熱也未必消除，要丟棄。", "有害"],
- ["麴菌幫助製作豉油，這是利用微生物的甚麼作用？", ["有益作用：發酵製造調味品", "有害作用：令黃豆變壞", "沒有作用：豉油自己形成", "令黃豆完全沒有營養"], 0, "麴菌發酵是有益的食品加工應用。", "有益"],
+ ["泡菜、乳酪和麵包有甚麼共通點？", ["都是利用有益微生物發酵製成的食物", "都是食物變壞後製成的", "都完全沒有微生物參與製作", "都是靠病毒進入細胞製成的"], 0, "泡菜和乳酪靠乳酸菌發酵，麵包靠酵母菌發酵。", "有益"],
  ["食水受有害細菌污染，飲用前應該怎樣做才安全？", ["加入糖便可殺菌", "把食水煮沸後飲用", "只以布過濾便可飲用", "放在室溫一整天再飲用"], 1, "煮沸可殺死食水中的大部分有害微生物。", "有害"],
  ["微生物分解廚餘製成堆肥，有甚麼好處？", ["令泥土失去養分", "令植物完全停止生長", "把廚餘變成肥料，減少浪費", "沒有好處，廚餘永遠不分解"], 2, "堆肥把廚餘變成肥料，減少浪費，養分回到泥土。", "有益"],
- ["病毒感染農作物，葉片枯黃、收成減少，這是微生物的甚麼作用？", ["有益作用：令農作物產量增加", "沒有作用：葉片顏色改變不影響收成", "有益作用：幫助植物吸收陽光", "有害作用：損害農作物，減少收成"], 3, "植物病毒會損害農作物，影響糧食收成。", "有害"],
+ ["有害微生物在食物中大量繁殖，吃了這種食物可能怎樣？", ["令腸道更健康", "幫助消化食物", "令食物保存得更久", "食物中毒，腹痛和嘔吐"], 3, "有害微生物大量繁殖會令食物變壞，吃了可能食物中毒。", "有害"],
  ["黴菌在森林分解枯木是有益的，在食物上生長卻有害，這說明甚麼？", ["微生物有益還是有害，要看它出現的環境", "黴菌永遠都是有益的", "黴菌永遠都是有害的", "食物上的黴菌洗淨後便可食用"], 0, "同一種微生物在不同環境，作用可以完全不同。", "概念"],
  ["發酵食品和變壞食物有甚麼分別？", ["發酵食物完全沒有微生物", "發酵是在受控制下利用有益微生物，變壞是不受控制的微生物生長", "變壞食物的微生物全部有益", "兩者完全相同，都可安全食用"], 1, "受控制的發酵利用已知有益微生物；變壞食物的微生物不受控制，可能有害。", "概念"],
- ["牛羊胃內的微生物幫助分解草料，這是甚麼作用？", ["有害作用：令牛羊無法消化草料", "沒有作用：草料自己分解", "有益作用：幫助分解草料纖維", "只改變草料顏色，不影響消化"], 2, "牛羊胃內的微生物幫助分解草料纖維，令牛羊取得養分。", "有益"],
+ ["益生菌在腸道適量存在有助健康，有害細菌大量繁殖卻會引致疾病，這說明甚麼？", ["微生物數量愈多，對人體愈有益", "微生物在任何位置作用都相同", "微生物有益還是有害，要看種類、數量和出現位置", "只要是微生物，便全部對人體有害"], 2, "微生物的作用與種類、數量和出現位置都有關係。", "概念"],
  ["微生物的數量和位置怎樣影響它有益還是有害？", ["微生物數量愈多，對人體愈有益", "微生物在任何位置作用都相同", "只要是有益菌，數量再多也沒有影響", "有益菌在腸道適量存在有助健康，有害菌大量繁殖則引致疾病"], 3, "微生物的作用與種類、數量和出現位置都有關係。", "概念"],
- ["腸道細菌幫助身體製造部分維生素，這是微生物的甚麼作用？", ["有益作用：幫助製造維生素", "有害作用：破壞身體所有維生素", "沒有作用：維生素全部由食物直接提供", "只改變食物味道，不影響健康"], 0, "腸道細菌幫助製造維生素，對健康有益。", "有益"],
- ["病毒令蜜蜂生病甚至死亡，會有甚麼影響？", ["幫助蜜蜂採蜜", "影響植物授粉和蜂蜜生產", "沒有影響，植物無須授粉", "令蜂蜜變得更甜"], 1, "蜜蜂幫助植物授粉，蜜蜂生病會影響農作物收成。", "有害"],
+ ["製造乳酪時，乳酸菌有甚麼作用？", ["發酵牛奶，製成乳酪", "分解枯葉，令養分回到泥土", "進入人體細胞，引起疾病", "長出菌絲，令食物發黴"], 0, "乳酸菌在受控制的環境下發酵牛奶製成乳酪，是有益的。", "有益"],
+ ["病毒進入人體細胞大量繁殖，對人體有甚麼影響？", ["幫助腸道消化食物", "引起疾病，例如流感", "令食物發酵，更易保存", "令受感染細胞照常工作"], 1, "病毒感染人體細胞通常會引起疾病，例如流感。", "有害"],
  ["食物受病毒污染，吃了可能怎樣？", ["令腸道更健康", "幫助消化食物", "嘔吐和腹瀉", "只改變食物味道，不影響健康"], 2, "病毒污染食物可引致嘔吐和腹瀉，處理食物前要洗手。", "有害"],
  ["有害細菌感染傷口，可能造成甚麼？", ["傷口立即痊癒", "令皮膚變得更堅固", "只令傷口顏色變淡，不影響健康", "傷口紅腫化膿"], 3, "有害細菌可令傷口感染化膿，要清潔和包紮傷口。", "有害"],
  ["細菌感染喉嚨，會造成甚麼？", ["喉嚨發炎疼痛", "令聲音變得更響亮", "幫助消化食物", "令牙齒更堅固"], 0, "細菌感染可引致喉嚨發炎，嚴重時須求醫。", "有害"],
- ["空氣中的黴菌孢子，對部分人有甚麼影響？", ["令呼吸更暢順", "引致打噴嚏、痕癢，甚至哮喘發作", "幫助肺部消化食物", "沒有影響，孢子不會進入身體"], 1, "黴菌孢子可引致過敏反應，保持環境乾爽可減少黴菌。", "有害"],
- ["隱形眼鏡受細菌污染又繼續佩戴，可能怎樣？", ["令眼睛更明亮", "沒有作用，不影響眼睛", "引致眼角膜感染，損害視力", "只改變鏡片顏色"], 2, "隱形眼鏡要清潔消毒，眼睛不適時停用並求醫。", "有害"],
- ["真菌感染水稻等農作物，會造成甚麼？", ["農作物產量大增", "令稻米更香甜", "幫助農作物吸收陽光", "農作物減產，影響糧食供應"], 3, "真菌病害會令農作物減產，影響糧食供應。", "有害"],
+ ["潮濕的食物長出黴菌，為甚麼有害？", ["令食物保存得更久", "令食物變壞，不可食用", "令食物營養增加", "幫助食物發酵成乳酪"], 1, "黴菌在食物上生長會令食物變壞，發黴食物不可食用。", "有害"],
+ ["處理食物之前洗手，主要是為了甚麼？", ["令食物味道更好", "令食物保存得更久", "減少手上的有害微生物傳到食物", "令雙手完全沒有微生物，永遠不用再洗"], 2, "洗手可減少有害微生物傳到食物，預防食物中毒。", "有害"],
+ ["保存食物的主要目的是甚麼？", ["令食物中的微生物繁殖得更快", "令食物完全不用留意食用期限", "令有害微生物變成益生菌", "抑制有害微生物生長，減慢食物變壞"], 3, "保存方法抑制有害微生物生長，減慢食物變壞，但食物仍有食用期限。", "概念"],
  ["牛奶放在室溫太久，細菌大量繁殖令它變酸變壞，這是微生物的甚麼作用？", ["有害作用：牛奶變壞不可飲用", "有益作用：牛奶已變成乳酪", "沒有作用：牛奶自己變酸", "令牛奶營養增加"], 0, "不受控制的細菌繁殖令牛奶變壞；乳酪則是在受控制下以乳酸菌發酵製成。", "有害"],
  ["口腔中的細菌積聚令牙齦發炎紅腫，這是微生物的甚麼作用？", ["有益作用：保護牙齦", "有害作用：引致牙齦發炎", "沒有作用，不影響牙齦", "幫助牙齒生長的作用"], 1, "細菌積聚會引致牙齦發炎，要每天刷牙清潔。", "有害"],
  ["酵母菌在麵糰中發酵是有益的，但令果汁變味變壞卻有害，這說明甚麼？", ["酵母菌永遠都是有益的", "酵母菌永遠都是有害的", "同一微生物在不同環境，作用可以不同", "變壞的果汁洗淨後便可飲用"], 2, "微生物有益還是有害，要看它出現的環境和是否受控制。", "概念"],
- ["有些微生物能分解洩漏到海中的石油，這有甚麼好處？", ["令海水變得更污濁", "令魚類完全消失", "沒有好處，石油永遠不會分解", "幫助清理油污，保護海洋環境"], 3, "微生物分解石油，幫助清理油污，保護海洋環境。", "有益"],
+ ["以下哪一項是微生物的有益作用？", ["病毒令人患上流感", "黴菌令食物變壞", "有害細菌令傷口感染", "乳酸菌幫助製造乳酪"], 3, "乳酸菌發酵製造乳酪是有益作用；其餘三項都是有害作用。", "有益"],
  ["以下哪一項對益生菌的說法正確？", ["益生菌有助腸道健康，但不能代替均衡飲食", "益生菌可以代替所有藥物", "吃得愈多益生菌，身體愈健康", "益生菌令腸道完全沒有其他細菌"], 0, "益生菌有助健康，但均衡飲食和良好衛生同樣重要。", "有益"],
  ["培養皿中的微生物即使看似無害，為甚麼不可隨意觸摸或食用？", ["培養皿中的微生物全部有益", "未經確認的微生物可能有害，必須按安全規則處理", "觸摸後洗手便可食用", "微生物離開培養皿便會立即死亡"], 1, "未經確認的微生物可能有害，實驗時必須遵守安全規則。", "概念"],
  ["判斷一種微生物有益還是有害，應該考慮甚麼？", ["只看它的顏色和形狀", "只看它出現的地方是否乾淨", "種類、數量、出現位置和是否受控制", "只看它的大小"], 2, "微生物的作用與種類、數量、位置和是否受控制都有關係。", "概念"],
@@ -6783,39 +7004,39 @@ var STATIONS=[
   story:"臘味、泡菜、曬魚乾、醃鹹蛋、腐乳、豆豉……中國各地保存食物的方法，背後是脫水、鹽醃、發酵、密封等科學原理。保存得當，食物不易變壞，減少浪費，災年也有儲備——這是糧食安全；技藝代代相傳，也是文化安全。",
   q:"保存食物的智慧與國家安全有甚麼關係？",opts:["減少浪費、儲備糧食，傳承文化技藝","只令食物味道更濃，與儲備無關","只適用於節日食品","令糧食無須種植也有收成"],ans:0,why:"保存智慧關係糧食安全與文化傳承。"},
  questions:[
- ["廣東臘肉、臘腸保存得久，主要靠甚麼原理？", ["鹽醃加風乾脫水", "冷藏低溫保存", "糖漬浸泡保存", "真空密封包裝"], 0, "鹽醃和風乾脫水，令微生物難以生長。", "鹽醃"],
+ ["廣東臘肉、臘腸保存得久，主要靠甚麼原理？", ["冷藏低溫保存", "鹽醃加風乾脫水", "糖漬浸泡保存", "真空密封包裝"], 1, "鹽醃和風乾脫水，令微生物難以生長。", "鹽醃"],
  ["四川泡菜用鹽水浸蔬菜並密封，主要靠甚麼保存？", ["鹽醃加風乾脫水", "乳酸菌發酵，酸性抑制有害菌", "低溫冷藏保存", "高溫殺菌後密封"], 1, "泡菜靠乳酸發酵和密封保存，酸性環境抑制有害菌。", "發酵"],
  ["曬魚乾、曬菜乾的原理是甚麼？", ["低溫冷藏保存", "密封隔絕空氣", "脫水，令微生物難以生長", "發酵產生酸性"], 2, "脫水令微生物缺乏水分，難以生長。", "脫水"],
  ["醃鹹蛋用鹽水浸，鹽的作用是甚麼？", ["令蛋黃凝固，方便切開", "令蛋殼變硬，方便運送保存", "降低溫度，減慢微生物繁殖", "抑制微生物生長"], 3, "高鹽環境抑制微生物生長，鹹蛋可保存較久。", "鹽醃"],
- ["腐乳和豆豉是利用甚麼方法製成的？", ["發酵", "冷凍", "油炸", "曬乾"], 0, "腐乳、豆豉都是發酵食品，利用微生物的發酵作用製成。", "發酵"],
+ ["腐乳和豆豉是利用甚麼方法製成的？", ["冷凍", "發酵", "油炸", "曬乾"], 1, "腐乳、豆豉都是發酵食品，利用微生物的發酵作用製成。", "發酵"],
  ["糧食收成後須曬乾才可入倉，為甚麼？", ["令穀物發酵，增加香味", "防黴菌生長，避免變壞", "殺死所有害蟲，入倉後無須再檢查", "令倉庫溫度自動降低"], 1, "曬乾防黴，保障糧食儲備，是糧食安全的一部分。", "脫水"],
  ["把食物放進雪櫃保存，原理是甚麼？", ["殺死所有微生物", "完全隔絕空氣", "低溫減慢微生物繁殖", "令食物脫水變乾"], 2, "低溫減慢微生物繁殖，但不能殺死全部微生物。", "低溫"],
  ["罐頭和密封包裝能保存食物，因為甚麼？", ["令食物保持高溫", "令食物脫水變乾", "增加鹽分抑制微生物", "隔絕空氣和外來微生物"], 3, "密封隔絕空氣與外來微生物，食物不易變壞。", "密封"],
- ["韓國泡菜、日本味噌與中國泡菜、豆豉有甚麼共通原理？", ["都是發酵保存", "都是曬乾脫水", "都是冷凍保存", "都是糖漬保存"], 0, "各地都有發酵保存的智慧，中國的例子尤其豐富。", "發酵"],
+ ["泡菜、豆豉和腐乳有甚麼共通原理？", ["都是發酵保存", "都是曬乾脫水", "都是冷凍保存", "都是糖漬保存"], 0, "泡菜、豆豉和腐乳都是利用微生物發酵製成和保存的食物。", "發酵"],
  ["掌握食物保存方法，對糧食安全有甚麼幫助？", ["令所有食物永遠不會變壞", "減少食物變壞浪費，保障儲備", "可以代替種植和收成", "令食物營養自動增加"], 1, "減少浪費、保障儲備，是糧食安全的一部分。", "安全"],
  ["蜜餞用糖漬保存，原理是甚麼？", ["低溫減慢微生物繁殖", "密封隔絕所有空氣", "高糖環境抑制微生物生長", "脫水令食物變乾"], 2, "高糖環境令微生物難以生長，蜜餞可保存較久。", "糖漬"],
- ["巴氏殺菌牛奶是怎樣處理的？", ["加入大量鹽醃製", "曬乾後磨成粉", "冷凍至完全結冰", "加熱至指定溫度一段時間，殺死大部分有害微生物"], 3, "巴氏殺菌以加熱殺死大部分有害微生物，之後仍要冷藏。", "加熱"],
+ ["牛奶加熱殺菌後，為甚麼仍要放入雪櫃冷藏？", ["令牛奶脫水變乾", "令牛奶發酵成乳酪", "增加牛奶的鹽分", "低溫減慢微生物繁殖"], 3, "加熱殺死大部分有害微生物，冷藏再減慢微生物繁殖，牛奶才保存得較久。", "低溫"],
  ["罐頭食物加熱殺菌後密封，為甚麼可在室溫保存較久？", ["殺菌並隔絕外來微生物", "令食物保持高溫", "令食物脫水變乾", "增加鹽分抑制微生物"], 0, "加熱殺菌加密封，微生物不能進入，食物可保存較久。", "密封"],
  ["把食物冷凍保存，原理是甚麼？", ["殺死所有微生物", "低溫令微生物幾乎停止繁殖", "完全隔絕空氣", "令食物脫水變乾"], 1, "冷凍令微生物幾乎停止繁殖，但解凍後仍要盡快食用。", "低溫"],
  ["真空包裝抽走包裝內的空氣，主要是為了甚麼？", ["令食物變得更重", "令微生物繁殖更快", "減少氧氣和外來污染，減慢變壞", "增加食物的水分"], 2, "真空包裝減少氧氣，減慢食物變壞。", "密封"],
  ["乾貨要放在防潮箱或密封罐，主要是為了甚麼？", ["令乾貨發酵", "降低溫度冷藏", "增加鹽分抑制微生物", "保持乾燥，防止黴菌生長"], 3, "保持乾燥，黴菌便難以生長。", "脫水"],
  ["鹹魚先鹽醃再曬乾，結合了哪兩種保存方法？", ["鹽醃和脫水", "冷藏和密封", "發酵和糖漬", "加熱和冷凍"], 0, "鹽醃加曬乾脫水，雙重抑制微生物生長。", "鹽醃"],
- ["雪櫃的冷藏格溫度應該保持在甚麼範圍？", ["約 20°C", "4°C 或以下", "約 15°C", "室溫便可"], 1, "冷藏格保持 4°C 或以下，減慢微生物繁殖。", "低溫"],
+ ["把鮮奶放入雪櫃冷藏，原理是甚麼？", ["殺死所有微生物", "低溫減慢微生物繁殖", "完全隔絕空氣", "令鮮奶脫水變乾"], 1, "低溫減慢微生物繁殖，但不能殺死全部微生物，鮮奶仍要在期限前飲用。", "低溫"],
  ["剩菜從雪櫃取出並再次食用之前，應該怎樣做？", ["直接冷食便可", "只加熱表面", "徹底翻熱至滾燙", "放在室溫回暖一整天"], 2, "徹底翻熱可殺死大部分有害微生物。", "加熱"],
  ["食物過了食用期限又發黴，應該怎樣做？", ["清洗後再食用", "烹煮後再食用", "只食用未發黴的部分", "丟棄，不可食用"], 3, "過期發黴食物可能含有毒素，要丟棄，保障健康。", "安全"],
  ["新鮮牛奶買回家後短期保存，最合適的方法是甚麼？", ["放入雪櫃冷藏並盡快飲用", "放在室溫數天", "曬乾後保存", "加入鹽醃製"], 0, "鮮奶要冷藏減慢微生物繁殖，並在期限前飲用。", "低溫"],
  ["大米入倉儲備後要定期檢查，主要是為了甚麼？", ["發現受潮發霉或害蟲，及時處理", "令大米發酵，增加香味", "令倉庫溫度自動降低", "殺死所有微生物，之後無須再檢查"], 0, "定期檢查可及早發現受潮、發霉或害蟲，保障糧食儲備。", "安全"],
  ["乾冬菇保存得久，主要靠甚麼方法？", ["冷藏低溫", "發酵產生酸性", "曬乾脫水", "糖漬浸泡"], 2, "冬菇曬乾脫水後可保存較久，食用前浸軟。", "脫水"],
- ["蜂蜜不易變壞，主要是因為甚麼？", ["含鹽量高，抑制微生物", "溫度很低，微生物停止繁殖", "完全沒有微生物接觸過", "含糖高、水分少，微生物難以生長"], 3, "蜂蜜水分少、含糖高，微生物難以在其中生長。", "糖漬"],
+ ["乾貨受潮後容易長黴菌，主要是因為甚麼？", ["溫度太低，微生物停止繁殖", "鹽分太高，抑制微生物", "完全沒有微生物接觸過", "水分增加，黴菌容易生長"], 3, "黴菌在潮濕環境生長得快，乾貨要保持乾燥保存。", "脫水"],
  ["果醬可保存較久，主要靠甚麼？", ["高糖環境加加熱密封", "冷凍低溫保存", "鹽醃脫水保存", "風乾脫水保存"], 0, "果醬含糖高，又經加熱密封，微生物難以生長。", "糖漬"],
  ["奶粉可保存較久，主要靠甚麼方法？", ["發酵產生酸性", "乾燥脫水", "鹽醃抑制微生物", "冷凍低溫保存"], 1, "奶粉經乾燥脫水，微生物缺乏水分生長。", "脫水"],
  ["解凍肉類最安全的方法是甚麼？", ["放在室溫半天", "浸在熱水中數小時", "放在雪櫃冷藏格慢慢解凍", "放在陽光下曬"], 2, "在雪櫃解凍可減慢細菌繁殖，解凍後盡快烹煮。", "安全"],
  ["雪糕完全融化後，應該怎樣做？", ["放回冰箱再冷凍食用", "放在室溫一整天", "煮沸後再冷凍", "丟棄，不可再冷凍食用"], 3, "雪糕融化後細菌可能繁殖，再冷凍也不安全，要丟棄。", "安全"],
- ["紙包牛奶（超高溫殺菌）可在室溫保存較久，因為甚麼？", ["經超高溫殺菌後密封包裝", "加入了大量鹽", "曬乾脫水保存", "冷凍低溫保存"], 0, "超高溫殺菌加密封包裝，開封後仍要冷藏。", "加熱"],
+ ["密封包裝的食物開封後，應該怎樣保存？", ["放入雪櫃冷藏並盡快食用", "放在室溫數天", "繼續放在櫃裏數星期", "加入鹽便可長期保存"], 0, "開封後微生物可能進入食物，要冷藏並盡快食用。", "密封"],
  ["果汁開封後，應該怎樣保存？", ["放在室溫數天", "放入雪櫃冷藏並盡快飲用", "繼續密封放在櫃裏數週", "加入糖保存"], 1, "開封後微生物可能進入，要冷藏並盡快飲用。", "安全"],
- ["剩飯放在室溫太久，徹底翻熱後是否一定安全？", ["完全安全，翻熱可消除所有毒素", "只加熱表面便安全", "仍可能不安全，應冷藏並盡快食用", "加入鹽便安全"], 2, "部分細菌產生的毒素耐熱，翻熱也未必消除，剩飯要冷藏。", "安全"],
- ["食物標籤「此日期或之前食用」表示甚麼？", ["品質最佳的期限", "生產日期", "開封後的期限", "安全食用的期限"], 3, "「此日期或之前食用」是安全期限；「此日期前最佳」則是品質期限。", "安全"],
- ["罐頭罐身膨脹或嚴重鏽蝕，應該怎樣做？", ["丟棄，不可食用", "打開後煮熟再食用", "只食用沒有異味的部分", "清洗罐身後繼續保存"], 0, "罐身膨脹表示內裏可能已有微生物生長，不可食用。", "安全"],
+ ["剩菜放在室溫太久，有害細菌大量繁殖，應該怎樣做？", ["翻熱後便一定安全", "只加熱表面便安全", "丟棄；剩菜應冷藏並盡快食用", "加入鹽便安全"], 2, "剩菜放在室溫太久可能已變壞，應冷藏保存並盡快食用。", "安全"],
+ ["購買食物時查看食用期限，主要是為了甚麼？", ["知道食物的生產地", "令食物保存得更久", "令食物營養增加", "在期限之前食用，保障安全"], 3, "要在食用期限之前食用，過期食物可能已變壞。", "安全"],
+ ["密封包裝破損的食物，應該怎樣做？", ["丟棄，不可食用", "打開後煮熟再食用", "只食用沒有異味的部分", "清洗包裝後繼續保存"], 0, "包裝破損後微生物可能進入食物，食物容易變壞，不可食用。", "安全"],
  ["鹽醃和曬乾兩種保存方法有甚麼共同點？", ["都以低溫減慢繁殖", "都減少微生物可用的水分", "都靠發酵產生酸性", "都完全隔絕空氣"], 1, "鹽醃和曬乾都令微生物缺乏可用水分，難以生長。", "鹽醃"],
  ["低溫冷藏和加熱殺菌有甚麼分別？", ["冷藏殺死所有微生物，加熱只減慢繁殖", "兩者都能令食物永遠不變壞", "冷藏減慢微生物繁殖，加熱殺死大部分微生物", "兩者都靠脫水保存食物"], 2, "冷藏只是減慢繁殖；加熱可殺死大部分有害微生物。", "加熱"],
  ["外出旅行帶備乾糧，選擇乾燥密封包裝的食品有甚麼好處？", ["令食物營養自動增加", "食物永遠不會過期", "無須留意食用期限", "水分少又隔絕污染，不易變壞"], 3, "乾燥密封的食品不易滋生微生物，適合短期攜帶，仍要留意期限。", "密封"],
@@ -6856,11 +7077,11 @@ var STATIONS=[
  ["保持室內空氣流通，有甚麼好處？", ["令病毒繁殖得更快", "減少空氣中微生物積聚", "令室溫升高，殺死微生物", "可以代替洗手和戴口罩"], 1, "通風可減少空氣中微生物積聚，降低傳播機會。", "呼吸禮儀"],
  ["一家人吃飯時使用公筷公匙，主要是為了甚麼？", ["令食物保持熱度", "減少清洗碗筷", "減少口水傳播微生物", "令食物味道更好"], 2, "公筷公匙可減少口水中的微生物傳到食物。", "食物安全"],
  ["試味時應該怎樣做？", ["用手指試味", "與家人共用匙羹試味", "試味後無須洗手", "用乾淨匙羹，不可把沾口的匙羹放回食物"], 3, "沾口的匙羹放回食物會傳播微生物。", "食物安全"],
- ["流感疫苗通常每年接種，主要是因為甚麼？", ["流感病毒會變異，保護作用亦會減弱", "疫苗一年後會變成病毒", "身體會忘記所有抵抗力", "接種後不可洗手"], 0, "流感病毒經常變異，所以疫苗每年更新。", "疫苗"],
- ["很多人接種疫苗，有甚麼好處？", ["令病毒完全在世上消失", "減少疾病傳播，保護未能接種的人", "可以代替所有衛生習慣", "令病人立即康復"], 1, "接種的人愈多，傳播愈少，可保護嬰兒和病人。", "疫苗"],
- ["感冒多由病毒引起，抗生素對病毒有甚麼作用？", ["有效殺死病毒", "令病毒變成細菌", "沒有作用，不可亂用", "可以代替疫苗預防感冒"], 2, "抗生素只對細菌有效，對病毒沒有作用，須按醫生指示服用。", "個人衛生"],
- ["藥物應該怎樣使用才安全？", ["與兄弟姊妹共用", "症狀相似便可共用", "多吃一倍便會更快康復", "按醫生指示服用，不可與他人共用"], 3, "藥物要按指示服用，不可與他人共用。", "個人衛生"],
- ["保護牙齒，應該怎樣做？", ["每天刷牙兩次，使用含氟牙膏", "只在牙痛時才刷牙", "與家人共用牙刷", "睡前吃糖後不刷牙"], 0, "每天刷牙兩次，減少口腔細菌和蛀牙。", "個人衛生"],
+ ["接種流感疫苗，主要是預防甚麼？", ["流感病毒引起的流感", "細菌引起的食物中毒", "黴菌令食物變壞", "口腔細菌造成蛀牙"], 0, "流感由病毒引起，疫苗訓練免疫系統預防流感。", "疫苗"],
+ ["預防傳染病，以下哪一組做法最全面？", ["只接種疫苗，無須洗手", "接種疫苗，同時洗手、戴口罩和保持通風", "只戴口罩，無須通風", "只洗手，生病時照常上學"], 1, "疫苗配合洗手、口罩和通風等衛生習慣，保護最全面。", "疫苗"],
+ ["生病咳嗽時，怎樣做可減少傳染同學？", ["對着同學咳嗽", "與同學分享食物", "戴口罩、遮掩口鼻並休息求醫", "除下口罩，方便呼吸"], 2, "戴口罩、遮掩口鼻、休息求醫，可減少飛沫傳播。", "呼吸禮儀"],
+ ["同學咳嗽時用紙巾遮掩口鼻之後，應該怎樣做？", ["把紙巾放回口袋重用", "與同學共用紙巾", "只以手掌擦拭口鼻", "把紙巾包好丟棄，再洗手"], 3, "紙巾用完包好丟棄，之後洗手，減少微生物傳播。", "呼吸禮儀"],
+ ["每天刷牙兩次，主要是為了甚麼？", ["減少口腔細菌，預防蛀牙", "令牙齒完全沒有細菌，永遠不用再刷", "令洗手時無須使用梘液", "可以代替接種疫苗"], 0, "刷牙減少口腔細菌積聚，預防蛀牙和牙齦發炎。", "個人衛生"],
  ["以下哪一項有助增強抵抗力？", ["睡眠不足，只靠維生素丸補充", "充足睡眠、均衡飲食和適量運動", "只吃零食，少吃蔬果", "經常睡眠不足，又缺乏運動"], 1, "充足睡眠、均衡飲食和適量運動有助增強抵抗力。", "個人衛生"],
  ["買了外賣食物回家，應該怎樣做？", ["放在室溫半天才吃", "只吃一半，餘下放室溫過夜", "盡快食用，不可放在室溫太久", "加入鹽便可保存"], 2, "食物放在室溫太久，細菌會大量繁殖，要盡快食用。", "食物安全"],
  ["吃水果之前，應該怎樣做？", ["以手抹一抹便可", "與未洗的生肉放在一起", "放在地上吹乾", "清洗乾淨"], 3, "水果表面可能有微生物和農藥，食用前要清洗。", "食物安全"],
@@ -7079,13 +7300,14 @@ function openStation(i){
  '<h2>'+esc(s.title)+'</h2><p class="muted big" style="margin:2px 0 10px">'+esc(s.sub)+'</p>'+
  '<p class="muted">完成獎勵：<strong>'+esc(s.sci.card)+'</strong>＋經驗 10 點</p>'+
  (resumeCorrect>0?'<p class="save-status">已回復上次進度：本站已答對 '+resumeCorrect+'/8，繼續戰鬥與答題即可。</p>':"")+
- '<div class="sticky-cta"><button class="primary" id="stageStartBtn">'+(resumeCorrect>0?(resumeCorrect%2===0&&resumeCorrect<8?"繼續戰鬥 ▶":"繼續答題 ▶"):i===0?"先用顯微鏡觀察標本 ▶" :(i===2?"開始益生膠囊三消 ▶":i===4?"開始節拍防線 ▶":"開始第 "+(i+1)+" 站戰鬥 ▶"))+'</button></div>';
+ '<div class="sticky-cta"><button class="primary" id="stageStartBtn">'+(resumeCorrect>0?(resumeCorrect%2===0&&resumeCorrect<8?"繼續戰鬥 ▶":"繼續答題 ▶"):i===0?"先用顯微鏡觀察標本 ▶":i===1?"先完成分類拖放 ▶":(i===2?"開始益生膠囊三消 ▶":i===4?"開始節拍防線 ▶":"開始第 "+(i+1)+" 站戰鬥 ▶"))+'</button></div>';
  showScreen("station");
  beep(520,.12);
  $("stageStartBtn").onclick=function(){
   beep(760,.12);
   if(resumeCorrect>0){miniDone(true);return}
   if(i===0){startMicroscope(function(){if(state.station===0)startStationSegment(0)});return}
+  if(i===1){startClassifyDrag(function(){if(state.station===1)startStationSegment(0)});return}
   startStationSegment(0);
  };
 }
@@ -7111,6 +7333,88 @@ function charSprite(){return state.char?EMBEDDED_ASSETS[{micro:"sprite-microbiol
 function ultName(){
  if(!state.char)return "研究員絕招";
  return {micro:"透鏡光束",doctor:"疫苗守護陣",food:"密封結界"}[state.char.id]||"研究員絕招";
+}
+/* 格鬥絕招：三位主角各有專屬招式名、代表色與大頭特寫取景位置 */
+function fightUltInfo(){
+ var id=state.char?state.char.id:"micro";
+ var map={
+  micro:{move:"閃身Bu",accent:"#2ee6a8",deep:"#0b4a3a",glow:"rgba(46,230,168,.38)",pos:"16%"},
+  doctor:{move:"浪子T球",accent:"#38bdf8",deep:"#0b3a5e",glow:"rgba(56,189,248,.38)",pos:"13%"},
+  food:{move:"狗熊哆嗦Mo",accent:"#ffc857",deep:"#5e420b",glow:"rgba(255,200,87,.38)",pos:"16%"}};
+ var info=map[id]||map.micro;
+ info.id=id;
+ info.charName=state.char?state.char.name:"微生物學家";
+ info.img=state.char?state.char.img:EMBEDDED_ASSETS["microbiologist.webp"];
+ return info;
+}
+function fightUltName(){return fightUltInfo().move}
+/* 機戰式大頭 cut-in：大頭特寫入場 → 招式名文字特寫逐字砸入 → 命中閃光斬擊。
+   onImpact 在命中一刻結算傷害；點按任何位置或「跳過」立即結算並收尾，
+   計時器保證完成，絕不卡住格鬥流程。回傳 controller 供清理／提早收尾。 */
+function fightUltCutin(facing,onImpact,onDone){
+ var old=document.querySelector(".fight-cutin");if(old)old.remove();
+ var info=fightUltInfo();
+ gimg(info.img);
+ var el=document.createElement("div");
+ el.className="fight-cutin"+(facing<0?" from-right":"");
+ el.setAttribute("role","dialog");
+ el.setAttribute("aria-label",info.charName+"絕招："+info.move);
+ el.style.setProperty("--fc-accent",info.accent);
+ el.style.setProperty("--fc-deep",info.deep);
+ el.style.setProperty("--fc-glow",info.glow);
+ el.style.setProperty("--fc-pos",info.pos);
+ var chars=info.move.split("").map(function(c,i){
+  var latin=/[A-Za-z]/.test(c);
+  return '<span class="fc-ch'+(latin?" fc-latin":"")+'" style="--d:'+(i*0.07).toFixed(2)+'s">'+esc(c)+'</span>';
+ }).join("");
+ el.innerHTML=
+  '<div class="fc-speed"></div><div class="fc-streaks"></div>'+
+  '<div class="fc-head"><img src="'+info.img+'" alt="'+esc(info.charName)+'大頭特寫">'+
+   '<span class="fc-edge"></span>'+
+   '<span class="fc-plate"><small>絕招發動</small>'+esc(info.charName)+'</span></div>'+
+  '<div class="fc-slash s1"></div><div class="fc-slash s2"></div>'+
+  '<div class="fc-name" aria-hidden="true">'+chars+'<span class="fc-ch" style="--d:'+(info.move.length*0.07).toFixed(2)+'s">！</span></div>'+
+  '<div class="fc-flash"></div>'+
+  '<div class="fc-bar top"></div><div class="fc-bar bot"></div>'+
+  '<button type="button" class="fc-skip">跳過 ▶▶</button>';
+ document.body.appendChild(el);
+ var reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+ var scale=reduced?0.45:1;
+ var timers=[],stoppers=[],impacted=false,finished=false,removed=false;
+ function later(ms,fn){timers.push(setTimeout(fn,ms*scale))}
+ function sfx(kind){if(typeof ciSfx==="function")return ciSfx(kind,true);beep(760,.12);return null}
+ function impact(){
+  if(impacted)return;impacted=true;
+  stoppers.forEach(function(f){try{f()}catch(e){}});stoppers=[];
+  el.classList.add("named","hit");
+  sfx("slash");
+  later(70,function(){sfx("boom")});
+  if(navigator.vibrate&&!reduced){try{navigator.vibrate([30,40,60])}catch(e){}}
+  if(onImpact)onImpact();
+ }
+ function remove(){
+  if(removed)return;removed=true;
+  timers.forEach(clearTimeout);timers=[];
+  stoppers.forEach(function(f){try{f()}catch(e){}});stoppers=[];
+  if(el.parentNode)el.parentNode.removeChild(el);
+ }
+ function finish(){
+  if(finished)return;finished=true;
+  timers.forEach(clearTimeout);timers=[];
+  impact();
+  el.classList.add("out");
+  setTimeout(function(){remove();if(onDone)onDone()},reduced?70:210);
+ }
+ el.addEventListener("pointerdown",function(e){e.preventDefault();finish()});
+ later(30,function(){el.classList.add("in");sfx("whoosh")});
+ later(700,function(){
+  el.classList.add("named");
+  var stop=sfx("charge");if(stop)stoppers.push(stop);
+  sfx("stinger");
+ });
+ later(1420,impact);
+ later(1980,finish);
+ return {finish:finish,remove:remove,info:info};
 }
 function E(n,img,cat,hp,sp,size,weak,hint,ally){
  return {n:n,img:img,cat:cat,hp:hp,sp:sp,size:size||1,weak:weak||null,hint:hint||"",ally:!!ally};
@@ -7422,8 +7726,10 @@ function actionControlsHTML(opts){
    '<span class="fire-label">按住連射</span></div>'+
    '</div></div>';
  }
+ var moveCats=["細菌","真菌","病毒"];
  var moves=(opts.moves||[]).map(function(m,k){
-  return '<button type="button" class="act-btn move'+(k===0?" sel":"")+'" data-move="'+k+'">'+esc(m)+'</button>';
+  return '<button type="button" class="act-btn move move-'+k+(k===0?" sel":"")+'" data-move="'+k+
+   '" aria-label="選擇招式'+esc(m)+'（對付'+(moveCats[k]||"")+'）">'+esc(m)+'</button>';
  }).join("");
  return '<div class="act-controls side-controls">'+
   '<div class="joy-wrap"><div class="joy" data-joy role="application" aria-label="搖桿：拖動操控角色左右移動，上下換行">'+
@@ -7435,8 +7741,10 @@ function actionControlsHTML(opts){
   (moves?'<div class="side-moves" role="group" aria-label="選擇招式">'+moves+'</div>':"")+
   '<div class="fire-cluster side-cluster">'+
   '<div class="side-sub">'+
-  '<button type="button" class="act-btn ult ult-btn" data-tap="ult" aria-label="絕招">絕招</button>'+
+  '<button type="button" class="act-btn ult ult-btn" data-tap="ult" aria-label="絕招：'+esc(fightUltName())+'，需要 4 點能量">絕招</button>'+
   '<button type="button" class="act-btn jump-btn" data-tap="jump" aria-label="跳起閃避">跳</button>'+
+  '<button type="button" class="act-btn block-btn" data-hold="block" aria-label="按住擋格：擋下敵人撲擊與孢子彈">擋格</button>'+
+  '<button type="button" class="act-btn roll-btn" data-tap="roll" aria-label="翻滾閃避敵人攻擊">翻滾</button>'+
   '</div>'+
   '<div class="fire-wrap"><button type="button" class="act-btn fire-btn atk-btn" data-tap="attack" aria-label="攻擊">攻擊</button>'+
   '<span class="fire-label">走近敵人攻擊</span></div>'+
@@ -7456,6 +7764,7 @@ function bindActionInput(mount,canvas,input,handlers){
   else if(k==="shift"&&down){if(handlers.roll)handlers.roll()}
   else if((k==="l"||k===".")&&down){if(handlers.jump)handlers.jump();e.preventDefault()}
   else if(k==="e"&&down){if(handlers.shield)handlers.shield()}
+  else if(k==="x"||k==="b"){input.block=down;e.preventDefault()}
   else if((k==="1"||k==="2"||k==="3")&&down){if(handlers.move)handlers.move(+k-1)}
  }
  var kd=function(e){key(e,true)},ku=function(e){key(e,false)};
@@ -7605,8 +7914,8 @@ function startShooter2D(mount,opts,onDone){
  }
  goalText();
  view.msg(opts.boss?"對準首領的發光弱點射擊！":
-  opts.food?"黴菌正衝向糧食！對準瞄準環變紅才射擊，子彈不會追蹤，胡亂射擊無法擊中。":
-  "微生物高速飛近！對準瞄準線射擊！");
+  opts.food?"黴菌正衝向糧食，並會向你噴孢子彈！對準瞄準環變紅才射擊，留意紅色預警，用搖桿閃避。":
+  "微生物高速飛近，並會向你發射攻擊！對準瞄準線射擊，留意紅色預警，用搖桿閃避。");
  function spawnFoe(){
   var spec;
   if(opts.elite&&!eliteSpawned){spec=opts.eliteSpec;eliteSpawned=true}
@@ -7620,6 +7929,7 @@ function startShooter2D(mount,opts,onDone){
    ampX:weave[0],ampY:weave[1],freq:weave[2]+Math.random()*0.5,
    z:1,hp:hp,maxhp:hp,elite:elite,wob:Math.random()*6.28,hitT:0,
    rot:(Math.random()-0.5)*0.45,spin:(Math.random()-0.5)*1.1,phase:Math.random()*6.28,
+   atkT:1.1+Math.random()*1.1,
    sp:spec.sp*(elite?1.22:1.5)*(1+seg*0.14)*(reduced?0.75:1)});
  }
  function spawnOrb(){
@@ -7822,6 +8132,14 @@ function startShooter2D(mount,opts,onDone){
    ctx.beginPath();ctx.ellipse(0,0,h*0.62,h*0.66,0,0,Math.PI*2);ctx.stroke();
   }
   ctx.restore();
+  if(!f.spec.ally&&f.atkT!==undefined&&f.atkT<0.4&&f.z<0.78){
+   ctx.save();ctx.strokeStyle="rgba(255,51,85,.95)";ctx.lineWidth=3.5;
+   ctx.beginPath();ctx.ellipse(s.x,s.y+bobY,h*(0.5+f.atkT*0.35),h*(0.54+f.atkT*0.35),0,0,Math.PI*2);ctx.stroke();
+   ctx.font="900 "+Math.round(h*0.34)+"px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+   ctx.fillStyle="#ff3355";ctx.strokeStyle="rgba(0,0,0,.65)";ctx.lineWidth=4;
+   ctx.strokeText("！",s.x,s.y+bobY-h*0.78);ctx.fillText("！",s.x,s.y+bobY-h*0.78);
+   ctx.restore();
+  }
   if(s.p>0.34)drawLabel(ctx,(f.elite?"精英 · ":"")+f.spec.n,s.x,s.y+bobY-h*0.66,f.elite?"#ff6b9d":"rgba(255,200,87,.8)");
   if(f.maxhp>1)drawHp(ctx,s.x,s.y+bobY+h*0.64,Math.min(124,h*0.82),Math.max(0,f.hp/f.maxhp),f.elite?"#ff6b9d":"#2ee6a8");
  }
@@ -8193,20 +8511,33 @@ function startShooter2D(mount,opts,onDone){
   if(spawnT<=0&&foes.length<maxFoes){spawnFoe();
    spawnT=Math.max(0.44,0.8-seg*0.09)}
   if(opts.food){orbT-=dt;if(orbT<=0){spawnOrb();orbT=7}}
-  if(opts.boss){
-   shots.forEach(function(s){s.z-=dt*0.55});
-   if(Math.random()<dt*0.74){
-    var bp=bossPos(t);
-    shots.push({x:bp.x,y:bp.y,z:0.86,tx:ship.x,ty:ship.y});
-    beep(300,.12);
+  /* 敵人主動攻擊主角：接近時蓄力（紅圈預警）後向戰機發射，
+     彈道指向發射一刻的戰機位置，用搖桿移動即可閃避 */
+  foes.forEach(function(f){
+   if(f.spec.ally||finished)return;
+   if(f.z<0.78&&f.z>0.16){
+    f.atkT-=dt;
+    if(f.atkT<=0){
+     f.atkT=f.elite?1.9:2.5+Math.random()*1.1;
+     shots.push({x:f.x,y:f.y,z:f.z,tx:ship.x,ty:ship.y,foeName:f.spec.n});
+     beep(300,.12);
+     view.msg("「"+f.spec.n+"」向你發射攻擊——用搖桿閃避！");
+    }
    }
-   shots=shots.filter(function(s){
-    if(s.z>0.04)return true;
-    if(Math.abs(s.tx-ship.x)<0.3&&Math.abs(s.ty-ship.y)<0.36)
-     hurtPlayer("被 首領孢子彈擊中！隊伍生命 -6，用搖桿閃避。");
-    return false;
-   });
+  });
+  if(opts.boss&&Math.random()<dt*0.74){
+   var bp=bossPos(t);
+   shots.push({x:bp.x,y:bp.y,z:0.86,tx:ship.x,ty:ship.y});
+   beep(300,.12);
   }
+  shots.forEach(function(s){s.z-=dt*0.55});
+  shots=shots.filter(function(s){
+   if(s.z>0.04)return true;
+   if(Math.abs(s.tx-ship.x)<0.3&&Math.abs(s.ty-ship.y)<0.36)
+    hurtPlayer(s.foeName?"被「"+s.foeName+"」的攻擊擊中！生命 -1，留意紅色預警，用搖桿閃避。":
+     "被首領孢子彈擊中！隊伍生命 -6，用搖桿閃避。");
+   return false;
+  });
   bullets.forEach(function(b){
    b.pz=b.z;
    b.z+=dt*3.0;
@@ -9242,7 +9573,7 @@ function startShooter3D(mount,opts,onDone){
    sp.mesh.position.y+=0.7;
    var dir=new THREE.Vector3().subVectors(player.pos,sp.mesh.position).normalize();
    dir.x+=(n-0.5)*0.16;dir.normalize();
-   sp.vel.copy(dir).multiplyScalar(11.5);n++;
+   sp.vel.copy(dir).multiplyScalar(12.5);n++;
   }
  }
  /* 第四站保存能量球：射中低溫／乾燥／密封能量球產生特別效果並累積能量 */
@@ -9316,7 +9647,7 @@ function startShooter3D(mount,opts,onDone){
   e.elite=elite;
   e.maxhp=e.hp=elite?opts.eliteSpec.hp:baseHp+(seg>=2?1:0);
   e.active=true;e.state="idle";e.prevState="move";e.stateTimer=0;
-  e.attackCooldown=1.4+Math.random()*1.4;
+  e.attackCooldown=0.9+Math.random()*0.9; /* 出場後很快便主動攻擊戰機 */
   e.baseX=elite?0:(Math.random()-0.5)*9.6;
   e.baseY=elite?-0.05:(Math.random()-0.5)*4.4;
   e.phase=Math.random()*Math.PI*2;
@@ -9743,11 +10074,16 @@ function startShooter3D(mount,opts,onDone){
      e.mesh.position.y=THREE.MathUtils.lerp(e.mesh.position.y,player.pos.y,0.7*dt);
     }
     e.attackCooldown-=dt;
-    if(e.harmful&&e.attackCooldown<=0&&e.mesh.position.z>-24&&e.mesh.position.z<-7&&
-       (e.kind==="fungus"?(opts.food||seg>=1):!e.elite)){
+    if(e.harmful&&e.attackCooldown<=0&&e.mesh.position.z>-30&&e.mesh.position.z<-6){
+     /* 全部有害敵人（包括精英）都會主動攻擊主角：
+        真菌噴孢子彈追擊戰機，其餘蓄力後衝向戰機 */
      e.chargeDir.set(player.pos.x-e.mesh.position.x,
       player.pos.y-e.mesh.position.y).normalize();
      transition(e,"attack");
+     beep(220,.12);
+     msg(e.kind==="fungus"?(opts.food?"黴菌膨脹，準備向你噴孢子彈——用搖桿閃避或展開護盾！":
+        "真菌膨脹，準備向你噴孢子彈——用搖桿閃避或展開護盾！"):
+      "「"+(e.elite?eliteName:NAMES[e.kind])+"」蓄力，準備衝向你——用搖桿閃避！");
     }
    }else if(e.state==="attack"){
     if(e.kind==="fungus"){
@@ -9759,15 +10095,25 @@ function startShooter3D(mount,opts,onDone){
      if(e.stateTimer>=0.4&&e.stateTimer-dt<0.4)spawnSpore(e);
      if(e.stateTimer>0.75){
       if(e.parts.cap)e.parts.cap.scale.setScalar(1);
-      e.attackCooldown=3;transition(e,"move");
+      e.attackCooldown=2.2;transition(e,"move");
      }
     }else{
-     e.mesh.position.z+=e.speedZ*1.45*boostPull*dt;
-     e.mesh.position.x=THREE.MathUtils.clamp(
-      e.mesh.position.x+e.chargeDir.x*3.2*dt,-5.6,5.6);
-     e.mesh.position.y=THREE.MathUtils.clamp(
-      e.mesh.position.y+e.chargeDir.y*2.6*dt,-2.7,2.7);
-     if(e.stateTimer>0.85){e.attackCooldown=2.8;transition(e,"move")}
+     /* 衝鋒前 0.35 秒蓄力顫動預警，之後加速衝向戰機，玩家可搖桿閃避 */
+     var charging=e.stateTimer>0.35;
+     e.mesh.position.z+=e.speedZ*(charging?1.5:0.35)*boostPull*dt;
+     if(charging){
+      e.mesh.position.x=THREE.MathUtils.clamp(
+       e.mesh.position.x+e.chargeDir.x*3.4*dt,-5.6,5.6);
+      e.mesh.position.y=THREE.MathUtils.clamp(
+       e.mesh.position.y+e.chargeDir.y*2.8*dt,-2.7,2.7);
+     }else{
+      e.mesh.position.x+=Math.sin(elapsed*42+e.phase)*0.012;
+      e.mesh.scale.setScalar((e.baseScale||1)*(1+Math.sin(elapsed*30+e.phase)*0.07));
+     }
+     if(e.stateTimer>1.05){
+      e.mesh.scale.setScalar(e.baseScale||1);
+      e.attackCooldown=2.0;transition(e,"move");
+     }
     }
    }else if(e.state==="hit"){
     e.mesh.position.z+=e.speedZ*0.4*dt;
@@ -9799,7 +10145,7 @@ function startShooter3D(mount,opts,onDone){
      msg("密封護盾擋住黴菌！糧食安全。");goalText();return;
     }
     transition(e,"defeated");
-    hurtPlayer("撞到「"+(e.elite?eliteName:NAMES[e.kind])+"」！生命 -1，用搖桿閃避。");
+    hurtPlayer("被「"+(e.elite?eliteName:NAMES[e.kind])+"」衝中！生命 -1，留意蓄力預警，用搖桿閃避。");
     if(e.elite){eliteSpawned=false;spawnT=Math.max(spawnT,0.8)}
     return;
    }
@@ -9838,7 +10184,7 @@ function startShooter3D(mount,opts,onDone){
     sp.active=false;sp.mesh.visible=false;
     if(shieldT>0){burst(sp.mesh.position,0x80ffff,8,true);beep(760,.08);
      msg(opts.food?"密封護盾擋住了黴菌孢子彈。":"皂泡護盾擋住了真菌孢子彈。");return}
-    hurtPlayer("被真菌孢子彈擊中！生命 -1，用搖桿閃避。");
+    hurtPlayer("被黴菌孢子彈擊中！生命 -1，留意膨脹預警，用搖桿閃避或展開護盾。");
     return;
    }
    if(sp.mesh.position.z>8||sp.mesh.position.z<-48){
@@ -9864,7 +10210,7 @@ function startShooter3D(mount,opts,onDone){
    已整合 Antigravity Meshy 5/5：研究員、細菌、病毒、真菌、實驗桌（掩體）五個 GLB 模型。
    研究員、細菌、病毒的 GLB 內嵌貼圖以 sRGB 顯示；實驗桌 GLB 無貼圖
    無 UV，以逐頂點上色（木枱面、櫃門、彩色器材）；培養皿地面、試管架
-   均有程序繪製貼圖。真菌為藍綠孢子囊菌絲 GLB（
+   均有程序繪製貼圖。真菌為藍綠孢子囊菌絲 GLB（assets/model-fungus.glb，
    優化版約 1.4MB）；程序真菌模型保留作 GLB 載入失敗時的後備。
    玩法：顯微鏡教學後進入實驗室，每段 60 秒分三波推進，段與段之間答題過場；
    左手搖桿移動，右手按鈕按拇指弧形排列（射擊最大、最接近拇指，
@@ -10751,6 +11097,14 @@ function startResearcher3D(mount,opts,onDone){
    }
    inner.add(model);holder.add(inner);holder.visible=false;scene.add(holder);
    var halo=null;
+   /* 攻擊預警紅圈：敵人蓄力攻擊主角前在腳下收縮閃爍，玩家可翻滾／入掩體 */
+   var warnRing=null;
+   if(kind!=="beneficial"){
+    warnRing=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.075,8,36),
+     new THREE.MeshBasicMaterial({color:0xff3355,transparent:true,opacity:0.95}));
+    warnRing.rotation.x=Math.PI/2;warnRing.position.y=0.09;
+    warnRing.visible=false;holder.add(warnRing);
+   }
    if(kind==="beneficial"){
     halo=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.07,8,32),
      new THREE.MeshBasicMaterial({color:0x2ee6a8,transparent:true,opacity:0.9}));
@@ -10764,7 +11118,7 @@ function startResearcher3D(mount,opts,onDone){
    barFg.center.set(0,0.5);barFg.scale.set(1.08,0.1,1);
    barFg.position.set(-0.54,barY,0);barFg.renderOrder=6;holder.add(barFg);
    enemies.push({kind:kind,elite:!!elite,holder:holder,inner:inner,model:model,mats:mats,
-    halo:halo,barFg:barFg,active:false,state:"idle",t:0,hp:1,maxhp:1,
+    halo:halo,warn:warnRing,barFg:barFg,active:false,state:"idle",t:0,hp:1,maxhp:1,
     x:0,z:0,vx:0,vz:0,yaw:0,phase:Math.random()*6.28,atkCd:2,flashT:0,
     radius:kind==="virus"?0.95:kind==="fungus"?1.0:0.82,
     speed:kind==="bacteria"?2.25:kind==="virus"?1.7:kind==="fungus"?1.35:1.55});
@@ -10840,7 +11194,9 @@ function startResearcher3D(mount,opts,onDone){
   e.elite=elite;
   e.maxhp=e.hp=elite?opts.eliteSpec.hp:
    (kind==="fungus"?3:kind==="beneficial"?99:2)+(seg>=2&&kind!=="beneficial"?1:0);
-  e.active=true;e.state="spawn";e.t=0;e.flashT=0;e.atkCd=1.6+Math.random()*1.4;
+  e.active=true;e.state="spawn";e.t=0;e.flashT=0;
+  e.atkCd=0.8+Math.random()*0.9; /* 出場後很快便會主動攻擊主角 */
+  if(e.warn)e.warn.visible=false;
   e.x=elite?0:(Math.random()-0.5)*13;
   e.z=kind==="beneficial"?-8.6:-9.2-Math.random()*0.8;
   e.vx=e.vz=0;e.yaw=0;
@@ -10893,7 +11249,7 @@ function startResearcher3D(mount,opts,onDone){
   var d=Math.hypot(mx,mz);
   if(d>0.2){rollDir.x=mx/d;rollDir.z=mz/d}
   else{rollDir.x=Math.sin(player.yaw);rollDir.z=Math.cos(player.yaw)}
-  rollT=0.46;rollCd=0.85;inCover=null;
+  rollT=0.58;rollCd=0.95;inCover=null;
   if(coverBtn)coverBtn.classList.remove("on");
   tone(300,0.32,"sine",0.07,900);msg("翻滾閃避！");
  }
@@ -11019,7 +11375,7 @@ function startResearcher3D(mount,opts,onDone){
    s.spore.visible=kind==="spore";s.spike.visible=kind!=="spore";
    var ox=e.x,oy=1.25,oz=e.z;
    var a=Math.atan2(player.x-ox,player.z-oz)+(n-(count-1)/2)*0.17;
-   var sp=kind==="spore"?7.2:9.5;
+   var sp=kind==="spore"?7.8:10.2;
    s.mesh.position.set(ox,oy,oz);
    s.vx=Math.sin(a)*sp;s.vz=Math.cos(a)*sp;s.vy=-0.35;
    s.mesh.lookAt(player.x,0.9,player.z);
@@ -11133,7 +11489,7 @@ function startResearcher3D(mount,opts,onDone){
   var moving=mag>0.14&&rollT<=0&&!inCover;
   if(rollT>0){
    rollT-=dt;
-   player.x+=rollDir.x*8.6*dt;player.z+=rollDir.z*8.6*dt;
+   player.x+=rollDir.x*7.0*dt;player.z+=rollDir.z*7.0*dt;
    player.yaw=angleLerp(player.yaw,Math.atan2(rollDir.x,rollDir.z),18*dt);
   }else if(moving){
    player.x+=mx*4.7*dt;player.z+=mz*4.7*dt;
@@ -11153,17 +11509,23 @@ function startResearcher3D(mount,opts,onDone){
   var crouch=inCover?0.8+peekT*0.17:1;
   var breathe=1+Math.sin(elapsed*2.4)*0.018;
   playerInner.scale.set(1,crouch*breathe,1);
+  var rollOffZ=0;
   if(rollT>0){
-   var rp=1-rollT/0.46;
-   playerInner.rotation.x=rp*Math.PI*2;
-   playerInner.position.y=Math.sin(rp*Math.PI)*0.32;
+   /* 完整前滾一圈：以身體中心為軸（抵銷繞腳底旋轉的偏移），
+      入滾／落地放慢、中段加速，避免生硬等速轉動 */
+   var rp=1-rollT/0.58;
+   var re=0.35*rp+0.65*(rp<0.5?4*rp*rp*rp:1-Math.pow(-2*rp+2,3)/2);
+   var rang=re*Math.PI*2,rcy=1.02;
+   playerInner.rotation.x=rang;
+   playerInner.position.y=rcy*(1-Math.cos(rang))+Math.sin(rp*Math.PI)*0.16;
+   rollOffZ=-rcy*Math.sin(rang);
   }else{
    playerInner.rotation.x=(moving?0.13:0)+(fireT>0.09?-0.07:0)+(hurtT>0?Math.sin(elapsed*40)*0.08:0);
   }
   playerInner.rotation.z=(moving?Math.sin(runPh)*0.09:0)+
    (reloading>0?Math.sin((1.35-reloading)/1.35*Math.PI)*0.34:0)+
    (hurtT>0?Math.sin(elapsed*34)*0.12:0);
-  playerInner.position.z=fireT>0.09?0.09:0;
+  playerInner.position.z=rollOffZ+(fireT>0.09?0.09:0);
   playerInner.visible=!(invuln>0&&rollT<=0&&Math.sin(elapsed*30)>0.35);
   if((input.fire||input.fireQueued)&&fireT<=0&&rollT<=0){
    input.fireQueued=false;fireBullet();
@@ -11225,10 +11587,10 @@ function startResearcher3D(mount,opts,onDone){
     }
    }else{
     e.atkCd-=dt;
-    var range=e.kind==="bacteria"?2.7:e.kind==="virus"?6.4:7.0;
+    var range=e.kind==="bacteria"?3.6:e.kind==="virus"?7.6:8.2;
     if(e.state==="windup"){
      /* 攻擊前搖：細菌伏低、病毒顫動、真菌膨脹 */
-     var wp=Math.min(1,e.t/(e.kind==="bacteria"?0.5:0.65));
+     var wp=Math.min(1,e.t/(e.kind==="bacteria"?0.45:0.55));
      if(e.kind==="bacteria"){e.inner.scale.set(1+wp*0.14,1-wp*0.24,1+wp*0.14)}
      else if(e.kind==="virus"){e.inner.rotation.z=Math.sin(elapsed*46)*0.09*wp;
       e.inner.scale.setScalar(1+wp*0.1)}
@@ -11242,7 +11604,7 @@ function startResearcher3D(mount,opts,onDone){
        tone(420,0.18,"sawtooth",0.07,900);
       }else{
        enemyShoot(e,e.kind==="fungus"?"spore":"spike");
-       e.state="move";e.t=0;e.atkCd=e.kind==="fungus"?2.6:2.2;
+       e.state="move";e.t=0;e.atkCd=e.kind==="fungus"?2.0:1.8;
       }
      }
     }else if(e.state==="pounce"){
@@ -11252,10 +11614,10 @@ function startResearcher3D(mount,opts,onDone){
      if(dist<1.05){
       if(inCover){msg("細菌撲在實驗桌上，掩體擋住了攻擊！");burst(e.x,1,e.z,0xffd166,10)}
       else hurtPlayer("被細菌撲中！生命 -1，按翻滾閃避撲擊。");
-      e.state="move";e.t=0;e.atkCd=2.1;e.inner.rotation.x=0;e.inner.position.y=0;
+      e.state="move";e.t=0;e.atkCd=1.7;e.inner.rotation.x=0;e.inner.position.y=0;
       e.x-=dx/dist*1.6;e.z-=dz/dist*1.6;
      }else if(e.t>0.46){
-      e.state="move";e.t=0;e.atkCd=1.9;e.inner.rotation.x=0;e.inner.position.y=0;
+      e.state="move";e.t=0;e.atkCd=1.5;e.inner.rotation.x=0;e.inner.position.y=0;
       burst(e.x,0.4,e.z,0x4ade80,7);
      }
     }else{
@@ -11270,7 +11632,10 @@ function startResearcher3D(mount,opts,onDone){
       e.x+=(-mvz)*strafe*e.speed*0.7*dt;
       e.z+=mvx*strafe*e.speed*0.7*dt;
       if(e.atkCd<=0){e.state="windup";e.t=0;
-       if(e.kind==="bacteria")msg("細菌伏低準備撲擊——翻滾或躲到實驗桌後！");}
+       tone(210,0.16,"sawtooth",0.06,120);
+       msg(e.kind==="bacteria"?"細菌伏低，準備撲向你——翻滾或躲到實驗桌後！":
+        e.kind==="fungus"?"真菌膨脹，準備向你噴孢子——翻滾或躲到實驗桌後！":
+        "病毒顫動，準備向你射刺突——翻滾或躲到實驗桌後！");}
      }
      e.yaw=angleLerp(e.yaw,Math.atan2(dx,dz),8*dt);
      var hop=e.kind==="bacteria"?9:e.kind==="virus"?6.5:5;
@@ -11294,6 +11659,15 @@ function startResearcher3D(mount,opts,onDone){
       escapes=0;goalText();
       hurtPlayer("有 3 隻有害微生物逃脫！生命 -1。");
      }else msg("一隻有害微生物逃脫了（"+escapes+"/3），不要讓它們通過！");
+    }
+   }
+   if(e.warn){
+    e.warn.visible=e.state==="windup";
+    if(e.warn.visible){
+     var wdur=e.kind==="bacteria"?0.45:0.55;
+     var wpr=Math.min(1,e.t/wdur);
+     e.warn.scale.setScalar(1.25-wpr*0.45+Math.sin(elapsed*22)*0.05);
+     e.warn.material.opacity=0.65+Math.sin(elapsed*22)*0.35;
     }
    }
    e.holder.position.set(e.x,0,e.z);
@@ -11326,7 +11700,10 @@ function startResearcher3D(mount,opts,onDone){
      tone(700,0.08,"triangle",0.09,420);
      if(e.hp<=0)killEnemy(e);
      else{
+      var wasWindup=e.state==="windup";
       e.state="hurt";e.t=0;
+      if(wasWindup){e.atkCd=Math.min(e.atkCd,0.2);
+       msg("擊中「"+NAMES[e.kind]+"」，但它仍準備反擊你——留意紅圈，翻滾或入掩體！")}
       var kd=Math.hypot(e.x-player.x,e.z-player.z)||1;
       e.vx=(e.x-player.x)/kd*3.4;e.vz=(e.z-player.z)/kd*3.4;
       msg("擊中「"+(e.elite?"變異病毒標本":NAMES[e.kind])+"」，還須 "+e.hp+" 發。");
@@ -11433,12 +11810,16 @@ function animImg(kind,pose){return gimg(EMBEDDED_ASSETS["anim-"+kind+"-"+pose+".
 
 function startSide(mount,opts,onDone){
  var view=setupActionCanvas(mount,opts),ctx=view.ctx,fx=makeFx();
- var input={left:false,right:false,up:false,down:false,fire:false,pointer:null,joyX:0,joyY:0};
+ var input={left:false,right:false,up:false,down:false,fire:false,pointer:null,joyX:0,joyY:0,block:false};
  var seg=opts.segment||0;
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  var heroKind=heroAnimKind();
+ gimg(fightUltInfo().img); /* 預載絕招大頭特寫圖，發動時即刻出畫面 */
  /* 預載本關需要的動畫格與舞台背景 */
- ["idle","walk1","walk2","walk3","walk4","windup","strike","hurt"].forEach(function(p){animImg(heroKind,p)});
+ ["idle","walk1","walk2","walk3","walk4","windup","strike","hurt",
+  "jump1","jump2","roll1","roll2","block1","block2",
+  "slash0-1","slash0-2","slash1-1","slash1-2","slash2-1","slash2-2"
+ ].forEach(function(p){animImg(heroKind,p)});
  var kinds={};(opts.pool||[]).forEach(function(s){kinds[foeAnimKind(s)]=1});
  if(opts.eliteSpec)kinds[foeAnimKind(opts.eliteSpec)]=1;
  if(opts.boss)kinds.boss=1;
@@ -11454,9 +11835,15 @@ function startSide(mount,opts,onDone){
  else if(opts.goal<=4){quotas=[2,opts.goal];gates=[860,1540];worldW=2120}
  else{quotas=[3,opts.goal];gates=[860,1540];worldW=2120}
  var player={x:190,z:0.55,jumpY:0,vy:0,facing:1,move:0,walkPh:0,moving:false,
-  atkT:0,atkStage:0,atkCd:0,atkHitDone:true,hurtT:0,invuln:0,kx:0,dustT:0};
+  atkT:0,atkStage:0,atkCd:0,atkHitDone:true,hurtT:0,invuln:0,kx:0,dustT:0,
+  rollT:0,rollCd:0,rollDirX:1,rollDirZ:0,
+  blocking:false,blockT:0,blockCd:0,blockFlash:0,
+  /* 動作交替：跳躍／翻滾／擋格／三種斬擊各有兩款，輪流交替使用 */
+  atkMove:0,atkVar:0,jumpVar:0,rollVar:0,blockVar:0,blockSwapT:0,blockHeldPrev:false,
+  altJump:0,altRoll:0,altBlock:0,altSlash:[0,0,0]};
  var foes=[],dying=[],projs=[],slashes=[],rings=[],dusts=[];
  var kills=0,rescued=0,spawnT=0.5,allyT=3.5,shake=0,flash=0,freezeT=0,winT=0;
+ var ultBusy=false,ultCutinCtl=null; /* 絕招 cut-in 期間凍結戰鬥與計時 */
  var bossDmg=0,finished=false,last=performance.now(),raf=0,eliteSpawned=false;
  var camX=0,clearedGate=-1,goT=0;
  var scene=opts.scene||sideScene(opts.station,seg);
@@ -11464,7 +11851,8 @@ function startSide(mount,opts,onDone){
  var timeTotal=opts.boss?(opts.time||14):90,timeLeft=timeTotal;
  var bossEnt=null;
  if(opts.boss)bossEnt={x:1080,z:0.5,facing:-1,state:"chase",stateT:0,atkCd:1.4,
-  spitCd:2.2,hurtT:0,kx:0,walkPh:0,hitDone:false,spec:{n:"變異微生物王",size:1}};
+  spitCd:2.2,hurtT:0,kx:0,walkPh:0,hitDone:false,windupDur:0.42,counter:false,
+  spec:{n:"變異微生物王",size:1}};
  function base(){return Math.max(0.7,Math.min(1.12,view.H/390))}
  function groundY(z){return view.H*(0.585+0.325*z)}
  function depthScale(z){return 0.76+0.36*z}
@@ -11476,8 +11864,8 @@ function startSide(mount,opts,onDone){
   else view.goal("已擊破 "+kills+"/"+opts.goal+(opts.ally?" · 救出盟友 "+rescued:""));
  }
  goalText();
- view.msg(opts.boss?"走近首領攻擊！":
-  "第 "+(seg+1)+" 區「"+scene.name+"」：微生物出現了！以搖桿走近敵人，選擇合適招式後按攻擊；清除本區後向右走進傳送門。");
+ view.msg(opts.boss?"走近首領攻擊！留意它的撲擊預警，按住擋格或翻滾閃避。":
+  "第 "+(seg+1)+" 區「"+scene.name+"」：微生物出現了！招式按鈕與敵人標籤同色，選對招式走近攻擊；用錯招式會被擋下並遭反擊，按住「擋格」或按「翻滾」應對。清除本區後向右走進傳送門。");
  function lockedGate(){
   for(var i=0;i<gates.length;i++)if(kills<quotas[i])return i;
   return -1;
@@ -11499,7 +11887,7 @@ function startSide(mount,opts,onDone){
   foes.push({spec:spec,kind:foeAnimKind(spec),x:x,z:0.1+Math.random()*0.8,
    hp:hp,maxhp:hp,elite:elite,facing:x>player.x?-1:1,state:"chase",stateT:0,
    atkCd:0.8+Math.random()*0.7,spitCd:2+Math.random()*2.5,hurtT:0,kx:0,
-   walkPh:Math.random()*6.28,hitDone:false,shielded:false,
+   walkPh:Math.random()*6.28,hitDone:false,shielded:false,windupDur:0.42,counter:false,
    sp:spec.sp*2.05*(1+seg*0.12)*(reduced?0.8:1)});
  }
  function spawnAlly(){
@@ -11510,8 +11898,21 @@ function startSide(mount,opts,onDone){
    hp:99,maxhp:99,elite:false,facing:1,state:"ally",stateT:0,atkCd:9,spitCd:9,
    hurtT:0,kx:0,walkPh:0,hitDone:false,shielded:false,sp:58});
  }
- function hurtPlayer(reason,fromX){
-  if(player.invuln>0||finished||winT>0)return;
+ function hurtPlayer(reason,fromX,unblockable){
+  if(finished||winT>0)return;
+  if(!unblockable&&player.rollT>0){
+   fx.text(sx(player.x),chestY(player.z,1)-58,"翻滾閃開！","#fdba74");
+   beep(760,.08);view.msg("翻滾閃開了攻擊！趁敵人收招時還擊。");return;
+  }
+  if(!unblockable&&player.blocking){
+   player.blockFlash=0.32;player.invuln=Math.max(player.invuln,0.35);
+   player.kx=(fromX!==undefined&&fromX>player.x?-1:1)*150;
+   fx.burst(sx(player.x)+player.facing*46,chestY(player.z,1),"#7dd3fc",14);
+   fx.text(sx(player.x),chestY(player.z,1)-58,"擋格成功！","#7dd3fc");
+   beep(300,.14);setTimeout(function(){beep(520,.1)},60);
+   view.msg("擋格成功，擋下了攻擊！放開擋格，選對招式還擊。");return;
+  }
+  if(player.invuln>0)return;
   player.invuln=1.2;player.hurtT=0.38;shake=reduced?0:8;flash=0.3;
   player.kx=(fromX!==undefined&&fromX>player.x?-1:1)*240;
   if(opts.boss){if(opts.onPlayerDamage)opts.onPlayerDamage(6,reason)}
@@ -11563,10 +11964,11 @@ function startSide(mount,opts,onDone){
   if(kills<opts.goal&&!goT)view.msg("擊破「"+f.spec.n+"」！"+f.spec.hint);
  }
  function resolveAttackHit(){
-  var cols=["#ffc857","#2ee6a8","#ff6b9d"];
+  var cols=["#2ee6a8","#ffc857","#b388ff"]; /* 細菌斬青綠／真菌斬黃／病毒斬紫，與按鈕同色 */
   slashes.push({x:player.x+player.facing*86,z:player.z,facing:player.facing,
-   color:cols[player.move%3],t:0,big:player.atkStage===2});
-  var hitAny=false,wrongHint="";
+   color:cols[player.atkMove%3],t:0,big:player.atkStage===2,
+   move:player.atkMove,variant:player.atkVar});
+  var hitAny=false,wrongHint="",blockedName="";
   function inArc(x,z,reach,dzMax){
    var dx=(x-player.x)*player.facing;
    return dx>-34&&dx<reach&&Math.abs(z-player.z)<dzMax;
@@ -11578,7 +11980,7 @@ function startSide(mount,opts,onDone){
   }
   foes.slice().forEach(function(f){
    if(!inArc(f.x,f.z,168,0.22))return;
-   var correct=!f.spec.weak||f.spec.weak.indexOf(player.move)>=0;
+   var correct=!f.spec.weak||f.spec.weak.indexOf(player.atkMove)>=0;
    if(f.spec.ally){
     if(correct&&!f.shielded){
      f.shielded=true;f.sp=98;rescued++;hitAny=true;
@@ -11589,26 +11991,36 @@ function startSide(mount,opts,onDone){
      beep(1046,.16);goalText();
     }else if(!correct){
      hitAny=true;act.combo=0;actHud();f.kx=player.facing*160;f.hurtT=0.3;
-     hurtPlayer("擊中盟友「"+f.spec.n+"」！生命 -1——盟友須以保護罩護送，切勿攻擊。",f.x);
+     hurtPlayer("擊中盟友「"+f.spec.n+"」！生命 -1——盟友須以保護罩護送，切勿攻擊。",f.x,true);
     }
     return;
    }
    hitAny=true;
-   var dmg=correct?(player.atkStage===2?3:2):1;
+   if(!correct){
+    /* 用錯招式：敵人舉盾擋下，完全不受傷，隨即反擊撲向玩家 */
+    act.combo=0;actHud();wrongHint=f.spec.hint;blockedName=f.spec.n;
+    f.state="block";f.stateT=0.5;f.hurtT=0;f.counter=true;
+    f.facing=player.x>=f.x?1:-1;f.kx=player.facing*60;
+    fx.burst(sx(f.x)-player.facing*34,chestY(f.z,f.spec.size),"#7dd3fc",14);
+    fx.text(sx(f.x),chestY(f.z,f.spec.size)-54,"擋下了！","#7dd3fc");
+    beep(240,.14);setTimeout(function(){beep(180,.16)},70);
+    return;
+   }
+   var dmg=player.atkStage===2?3:2;
    f.hp-=dmg;f.hurtT=0.32;f.state="hurt";f.stateT=0.3;
-   f.kx=player.facing*(correct?(player.atkStage===2?330:220):90);
-   fx.burst(sx(f.x),chestY(f.z,f.spec.size),correct?"#ffc857":"#9fc3e8",correct?18:8);
-   fx.text(sx(f.x),chestY(f.z,f.spec.size)-54,
-    correct?"-"+dmg+" 弱點！":"-"+dmg+" 招式不合適",correct?"#ffd166":"#9fc3e8");
-   if(!correct){act.combo=0;actHud();wrongHint=f.spec.hint}
+   f.kx=player.facing*(player.atkStage===2?330:220);
+   fx.burst(sx(f.x),chestY(f.z,f.spec.size),"#ffc857",18);
+   fx.text(sx(f.x),chestY(f.z,f.spec.size)-54,"-"+dmg+" 弱點！","#ffd166");
    if(f.hp<=0){foes.splice(foes.indexOf(f),1);killFoe(f)}
+   else f.atkCd=Math.min(f.atkCd,f.elite?0.35:0.55); /* 受傷後更快反擊，不再只是捱打 */
   });
   if(hitAny&&!reduced)freezeT=0.045;
-  if(wrongHint)view.msg("招式不合適，傷害很少。提示："+wrongHint);
+  if(wrongHint)view.msg("招式用錯，被「"+blockedName+"」擋下了，完全不受傷！它正準備反擊撲向你——按住「擋格」擋下，或按「翻滾」閃開。提示："+wrongHint);
   else if(!hitAny)view.msg("未擊中——走近敵人，並與敵人站在同一行再攻擊！");
  }
  function attack(){
-  if(finished||winT>0||orientationPaused()||player.atkCd>0||player.hurtT>0.12)return;
+  if(finished||winT>0||ultBusy||orientationPaused()||player.atkCd>0||player.hurtT>0.12||
+     player.rollT>0||player.blocking)return;
   /* 自動面向最近敵人，方便小學生瞄準 */
   var best=null,bd=1e9;
   foes.forEach(function(f){var d=Math.abs(f.x-player.x);if(d<bd){bd=d;best=f}});
@@ -11616,12 +12028,36 @@ function startSide(mount,opts,onDone){
   if(best&&bd<230)player.facing=best.x>=player.x?1:-1;
   player.atkCd=0.36;player.atkT=0.34;player.atkHitDone=false;
   player.atkStage=(player.atkStage+1)%3;
+  player.atkMove=player.move%3;
+  player.atkVar=player.altSlash[player.atkMove];
+  player.altSlash[player.atkMove]^=1;
   beep(880+player.atkStage*170,.06);
  }
  function jump(){
-  if(finished||winT>0||orientationPaused()||player.jumpY>2)return;
+  if(finished||winT>0||ultBusy||orientationPaused()||player.jumpY>2||
+     player.rollT>0||player.blocking)return;
+  var jx=(input.right?1:0)-(input.left?1:0)+
+   (Math.abs(input.joyX)>0.3?Math.sign(input.joyX):0);
+  if(jx)player.facing=jx>0?1:-1;
+  player.jumpVar=player.altJump;player.altJump^=1;
   player.vy=620;beep(660,.07);
   dusts.push({x:player.x,z:player.z,t:0});
+ }
+ function doRoll(){
+  if(finished||winT>0||ultBusy||orientationPaused()||player.rollT>0||player.rollCd>0||
+     player.blocking||player.hurtT>0.12)return;
+  var dx=input.joyX||0,dz=input.joyY||0;
+  if(input.left)dx-=1;if(input.right)dx+=1;
+  if(input.up)dz-=1;if(input.down)dz+=1;
+  var d=Math.hypot(dx,dz);
+  if(d<0.2){dx=player.facing;dz=0;d=1}
+  player.rollDirX=dx/d;player.rollDirZ=dz/d;
+  if(Math.abs(dx)>0.18)player.facing=dx>0?1:-1;
+  player.rollVar=player.altRoll;player.altRoll^=1;
+  player.rollT=0.55;player.rollCd=0.95;player.atkT=0;
+  beep(540,.09);
+  dusts.push({x:player.x,z:player.z,t:0});
+  view.msg("翻滾閃避！翻滾期間敵人攻擊無法擊中你。");
  }
  function setMove(k){
   if(!opts.moves||k>=opts.moves.length)return;
@@ -11629,26 +12065,41 @@ function startSide(mount,opts,onDone){
   Array.prototype.forEach.call(mount.querySelectorAll("[data-move]"),function(b){
    b.classList.toggle("sel",+b.dataset.move===k);
   });
-  view.msg("已選擇招式：「"+opts.moves[k]+"」");
+  var moveCols=["青綠色","黃色","紫色"],moveCats2=["細菌","真菌","病毒"];
+  view.msg("已選擇招式：「"+opts.moves[k]+"」（"+(moveCols[k]||"")+"，對付"+(moveCats2[k]||"")+
+   "，與敵人標籤同色）。用錯招式會被擋下並遭反擊。");
  }
  function ult(){
-  if(finished||winT>0||orientationPaused())return;
+  if(finished||winT>0||ultBusy||orientationPaused()||player.rollT>0)return;
   if(opts.payUltimate?!opts.payUltimate(view.msgEl):!payStationUlt(view.msgEl))return;
-  flash=0.5;shake=reduced?0:7;beep(180,.35);setTimeout(function(){beep(1046,.3)},90);
-  actBanner(ultName()+"！","絕招：全畫面攻擊");
-  rings.push({x:player.x,z:player.z,t:0});
-  fx.burst(sx(player.x),chestY(player.z,1),"#b388ff",44);
-  if(opts.boss&&bossEnt)damageBoss(12,bossEnt.x,bossEnt.z);
-  foes.slice().forEach(function(f){
-   if(f.spec.ally)return;
-   f.hp-=4;f.hurtT=0.35;f.state="hurt";f.stateT=0.32;
-   f.kx=(f.x>=player.x?1:-1)*300;
-   fx.burst(sx(f.x),chestY(f.z,f.spec.size),"#b388ff",16);
-   if(f.hp<=0){foes.splice(foes.indexOf(f),1);killFoe(f)}
+  /* 機戰式演出：先大頭 cut-in，再文字特寫招式名，命中一刻才全畫面結算；
+     演出期間戰鬥與計時凍結，點按畫面可跳過。 */
+  ultBusy=true;
+  input.left=input.right=input.up=input.down=input.fire=input.block=false;
+  input.pointer=null;input.joyX=0;input.joyY=0;
+  var moveName=fightUltName();
+  view.msg("絕招「"+moveName+"」發動！");
+  ultCutinCtl=fightUltCutin(player.facing,function(){
+   flash=0.5;shake=reduced?0:7;
+   rings.push({x:player.x,z:player.z,t:0});
+   fx.burst(sx(player.x),chestY(player.z,1),"#b388ff",44);
+   if(opts.boss&&bossEnt)damageBoss(12,bossEnt.x,bossEnt.z);
+   foes.slice().forEach(function(f){
+    if(f.spec.ally)return;
+    f.hp-=4;f.hurtT=0.35;f.state="hurt";f.stateT=0.32;
+    f.kx=(f.x>=player.x?1:-1)*300;
+    fx.burst(sx(f.x),chestY(f.z,f.spec.size),"#b388ff",16);
+    if(f.hp<=0){foes.splice(foes.indexOf(f),1);killFoe(f)}
+   });
+   goalText();
+   if(!finished)view.msg("絕招「"+moveName+"」命中全畫面敵人！");
+   if(finished&&ultCutinCtl)ultCutinCtl.finish();
+  },function(){
+   ultBusy=false;ultCutinCtl=null;last=performance.now();
   });
-  goalText();
  }
- var unbind=bindActionInput(mount,view.canvas,input,{attack:attack,jump:jump,ult:ult,move:setMove});
+ var unbind=bindActionInput(mount,view.canvas,input,
+  {attack:attack,jump:jump,ult:ult,move:setMove,roll:doRoll});
  /* 強制橫屏：作戰中轉回豎屏會暫停並提示轉回橫屏，計時不扣減；
    裝置鎖定豎屏時可改用旋轉了的橫屏版面繼續。 */
  var pauseOverlay=document.createElement("div");
@@ -11683,6 +12134,7 @@ function startSide(mount,opts,onDone){
  }
  onActCleanup(function(){
   removePauseOverlay();
+  if(ultCutinCtl){ultCutinCtl.remove();ultCutinCtl=null;ultBusy=false}
   if(!finished){finished=true;cancelAnimationFrame(raf);unbind();view.cleanup()}
  });
 
@@ -11797,16 +12249,17 @@ function startSide(mount,opts,onDone){
   ctx.beginPath();ctx.ellipse(sx(x),gy+6,w*0.5*k,w*0.13*k,0,0,Math.PI*2);ctx.fill();
   ctx.restore();
  }
- function drawFrame(img,x,z,frameH,facing,flashOn,tilt,squashY){
+ function drawFrame(img,x,z,frameH,facing,flashOn,tilt,squashY,pivotFrac){
   if(!img.complete||!img.naturalWidth)return false;
   var w=frameH*img.naturalWidth/img.naturalHeight;
+  var piv=(pivotFrac||0)*frameH;
   ctx.save();
-  ctx.translate(sx(x),groundY(z));
+  ctx.translate(sx(x),groundY(z)-piv);
   if(facing<0)ctx.scale(-1,1);
   if(tilt)ctx.rotate(tilt);
   if(squashY)ctx.scale(1,squashY);
   if(flashOn)ctx.filter="brightness(2.4) saturate(.35)";
-  ctx.drawImage(img,-w/2,-frameH,w,frameH);
+  ctx.drawImage(img,-w/2,-frameH+piv,w,frameH);
   ctx.restore();
   return true;
  }
@@ -11814,27 +12267,74 @@ function startSide(mount,opts,onDone){
   var s=depthScale(player.z),frameH=222*base()*s;
   var pose;
   if(player.hurtT>0)pose="hurt";
-  else if(player.atkT>0.24)pose="windup";
-  else if(player.atkT>0.1)pose="strike";
-  else if(player.jumpY>4)pose="walk2";
+  else if(player.atkT>0.26)pose="windup";
+  else if(player.atkT>0)pose="slash"+player.atkMove+"-"+(player.atkVar+1);
+  else if(player.rollT>0){
+   /* 一次翻滾固定用一款蜷身姿勢完整轉一圈，兩款在每次翻滾之間輪流交替，
+      不再中途換圖造成跳格生硬 */
+   pose="roll"+(player.rollVar+1);
+  }
+  else if(player.jumpY>4)pose="jump"+(player.jumpVar+1);
+  else if(player.blocking)pose="block"+(player.blockVar+1);
   else if(player.moving)pose="walk"+(Math.floor(player.walkPh)%4+1);
   else pose="idle";
-  drawShadow(player.x,player.z,86*base()*s,player.jumpY);
+  var rollPr=player.rollT>0?Math.max(0,Math.min(1,1-player.rollT/0.55)):0;
+  var rollLift=player.rollT>0?Math.sin(rollPr*Math.PI)*frameH*0.15:0;
+  drawShadow(player.x,player.z,86*base()*s,player.jumpY+rollLift);
   /* 玩家腳下光環，方便在混戰中辨認 */
   ctx.save();ctx.strokeStyle="rgba(46,230,168,.75)";ctx.lineWidth=2.5;
   ctx.beginPath();ctx.ellipse(sx(player.x),groundY(player.z)+6,44*base()*s,11*base()*s,0,0,Math.PI*2);ctx.stroke();
   ctx.restore();
   var bob=player.moving&&player.jumpY<=4?Math.abs(Math.sin(player.walkPh*Math.PI/2))*5*base():0;
   ctx.save();
-  if(player.invuln>0&&player.hurtT<=0&&Math.floor(t*14)%2===0)ctx.globalAlpha=0.45;
-  ctx.translate(0,-player.jumpY-bob);
-  var tilt=player.jumpY>4?player.facing*-0.06:(player.moving?player.facing*0.03:0);
-  var breathe=pose==="idle"?1+Math.sin(t*2.7)*0.012:1;
-  if(!drawFrame(animImg(heroKind,pose),player.x,player.z,frameH,player.facing,player.hurtT>0.24,tilt,breathe)){
+  if(player.invuln>0&&player.hurtT<=0&&player.rollT<=0&&Math.floor(t*14)%2===0)ctx.globalAlpha=0.45;
+  ctx.translate(0,-player.jumpY-bob-rollLift);
+  var tilt,squash,pivot=0;
+  if(player.rollT>0){
+   /* 完整翻滾一圈：繞蜷身中心轉足 360°（向左時圖像鏡像，轉向自動反轉），
+      入滾收身與落地放慢、中段加速，配合拋物線離地與殘影，動作連貫不生硬 */
+   var re2=0.35*rollPr+0.65*(rollPr<0.5?4*rollPr*rollPr*rollPr:
+    1-Math.pow(-2*rollPr+2,3)/2);
+   tilt=re2*Math.PI*2;
+   squash=1-0.07*Math.sin(rollPr*Math.PI);
+   pivot=0.34;
+  }else if(player.atkT>0&&player.atkT<=0.26){tilt=0.045;squash=1}
+  else if(player.jumpY>4){
+   tilt=Math.max(-1,Math.min(1,player.vy/620))*0.06;
+   squash=player.vy>60?1.04:player.vy<-160?0.98:1;
+  }else if(player.blocking){tilt=-0.02;squash=1}
+  else if(player.moving){tilt=0.03;squash=1}
+  else{tilt=0;squash=1+Math.sin(t*2.7)*0.012}
+  if(player.rollT>0&&rollPr>0.06&&rollPr<0.97){
+   /* 翻滾殘影：落後兩個角度的淡影，令旋轉軌跡一眼可見 */
+   var baseAlpha=ctx.globalAlpha;
+   ctx.globalAlpha=baseAlpha*0.14;
+   drawFrame(animImg(heroKind,pose),player.x,player.z,frameH,player.facing,false,tilt-1.05,squash,pivot);
+   ctx.globalAlpha=baseAlpha*0.24;
+   drawFrame(animImg(heroKind,pose),player.x,player.z,frameH,player.facing,false,tilt-0.52,squash,pivot);
+   ctx.globalAlpha=baseAlpha;
+  }
+  if(!drawFrame(animImg(heroKind,pose),player.x,player.z,frameH,player.facing,player.hurtT>0.24,tilt,squash,pivot)&&
+     !drawFrame(animImg(heroKind,"idle"),player.x,player.z,frameH,player.facing,player.hurtT>0.24,tilt,squash,pivot)){
    ctx.fillStyle="#2ee6a8";ctx.beginPath();
    ctx.arc(sx(player.x),groundY(player.z)-70*base(),34*base(),0,Math.PI*2);ctx.fill();
   }
   ctx.restore();
+  /* 擋格盾弧：按住擋格時在身前展開，擋下攻擊一刻閃亮 */
+  if(player.blocking||player.blockFlash>0){
+   ctx.save();
+   var bx2=sx(player.x)+player.facing*52*base()*s,by2=chestY(player.z,1)-player.jumpY;
+   var br=74*base()*s;
+   ctx.globalAlpha=player.blockFlash>0?1:0.82+Math.sin(t*9)*0.12;
+   ctx.strokeStyle=player.blockFlash>0?"#e0f2fe":"#38bdf8";
+   ctx.lineWidth=player.blockFlash>0?9:6.5;ctx.lineCap="round";
+   ctx.shadowColor="#38bdf8";ctx.shadowBlur=16;
+   var a0=player.facing>0?-1.15:Math.PI-1.15,a1=player.facing>0?1.15:Math.PI+1.15;
+   ctx.beginPath();ctx.arc(bx2,by2,br,a0,a1);ctx.stroke();
+   ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2.4;
+   ctx.beginPath();ctx.arc(bx2,by2,br-7,a0+0.25,a1-0.25);ctx.stroke();
+   ctx.restore();
+  }
  }
  function foePose(f,t){
   if(f.hurtT>0||f.state==="hurt")return "hurt";
@@ -11849,7 +12349,7 @@ function startSide(mount,opts,onDone){
   if(f.state==="windup"){
    /* 撲擊預警：腳下紅圈收縮 + 頭上驚嘆號 */
    ctx.save();
-   var pr=1-f.stateT/0.42;
+   var pr=1-f.stateT/(f.windupDur||0.42);
    ctx.strokeStyle="rgba(255,80,100,.9)";ctx.lineWidth=3;
    ctx.beginPath();ctx.ellipse(sx(f.x),groundY(f.z)+6,(58-30*pr)*base()*s,15*base()*s,0,0,Math.PI*2);ctx.stroke();
    ctx.font="400 "+Math.round(30*base())+"px 'Bangers','LXGW Marker Gothic','Noto Sans TC',sans-serif";
@@ -11866,6 +12366,18 @@ function startSide(mount,opts,onDone){
    ctx.ellipse(sx(f.x),groundY(f.z)-frameH*0.36,frameH*0.34,frameH*0.42,0,0,Math.PI*2);
    ctx.stroke();ctx.setLineDash([]);ctx.restore();
   }
+  if(f.state==="block"){
+   /* 擋格盾弧：擋下錯招一刻在敵人身前展開，之後立即反擊 */
+   ctx.save();
+   var fbx=sx(f.x)+f.facing*frameH*0.3,fby=groundY(f.z)-frameH*0.42;
+   ctx.strokeStyle="#7dd3fc";ctx.lineWidth=7;ctx.lineCap="round";
+   ctx.shadowColor="#38bdf8";ctx.shadowBlur=16;
+   var fa0=f.facing>0?-1.2:Math.PI-1.2,fa1=f.facing>0?1.2:Math.PI+1.2;
+   ctx.beginPath();ctx.arc(fbx,fby,frameH*0.36,fa0,fa1);ctx.stroke();
+   ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=2.6;
+   ctx.beginPath();ctx.arc(fbx,fby,frameH*0.36-8,fa0+0.25,fa1-0.25);ctx.stroke();
+   ctx.restore();
+  }
   var hop=(f.state==="chase"||f.state==="ally")?Math.abs(Math.sin(f.walkPh*Math.PI))*5*base():0;
   var squash=f.state==="windup"?0.88:1+Math.sin(f.walkPh*Math.PI*2)*0.03;
   var tilt=f.state==="lunge"?-f.facing*0.1:f.state==="hurt"?f.facing*0.12:0;
@@ -11874,8 +12386,10 @@ function startSide(mount,opts,onDone){
   drawFrame(animImg(f.kind,foePose(f,t)),f.x,f.z,frameH,-f.facing,f.hurtT>0.18,tilt,squash);
   ctx.restore();
   var topY=groundY(f.z)-frameH*0.78;
+  var catCol={"細菌":"rgba(46,230,168,.95)","真菌":"rgba(255,200,87,.95)",
+   "病毒":"rgba(196,181,253,.95)"}[f.spec.cat]||"rgba(255,200,87,.85)";
   drawLabel(ctx,(f.elite?"精英 · ":"")+f.spec.n,sx(f.x),topY-12,
-   f.spec.ally?"rgba(46,230,168,.9)":f.elite?"#ff6b9d":"rgba(255,200,87,.85)");
+   f.spec.ally?"rgba(46,230,168,.9)":f.elite?"#ff6b9d":catCol);
   if(!f.spec.ally&&f.maxhp>1)
    drawHp(ctx,sx(f.x),topY+2,Math.min(104,frameH*0.5),Math.max(0,f.hp/f.maxhp),
     f.elite?"#ff6b9d":"#2ee6a8");
@@ -11928,6 +12442,9 @@ function startSide(mount,opts,onDone){
  /* ===== 主循環 ===== */
  function frame(now){
   if(finished)return;
+  if(ultBusy){ /* 絕招 cut-in 演出中：凍結戰鬥與計時，畫面保留最後一格 */
+   last=now;raf=requestAnimationFrame(frameSafe);return;
+  }
   if(document.body.classList.contains("shooter-rotated")&&isLandscapeViewport()){
    document.body.classList.remove("shooter-rotated");
    mount.classList.remove("shooter-rotated-mount");
@@ -11935,7 +12452,7 @@ function startSide(mount,opts,onDone){
   }
   if(orientationPaused()){
    pauseOverlay.classList.remove("hidden");
-   input.left=input.right=input.up=input.down=input.fire=false;
+   input.left=input.right=input.up=input.down=input.fire=input.block=false;
    input.pointer=null;input.joyX=0;input.joyY=0;
    var knob=mount.querySelector("[data-joy-knob]");
    if(knob)knob.style.transform="translate(-50%,-50%)";
@@ -11958,6 +12475,31 @@ function startSide(mount,opts,onDone){
   player.atkCd=Math.max(0,player.atkCd-dt);
   player.hurtT=Math.max(0,player.hurtT-dt);
   player.invuln=Math.max(0,player.invuln-dt);
+  if(player.rollT>0&&player.rollT-dt<=0)dusts.push({x:player.x,z:player.z,t:0});
+  player.rollT=Math.max(0,player.rollT-dt);
+  player.rollCd=Math.max(0,player.rollCd-dt);
+  player.blockCd=Math.max(0,player.blockCd-dt);
+  player.blockFlash=Math.max(0,player.blockFlash-dt);
+  /* 擋格：按住展開盾弧擋下撲擊／孢子彈；擋太久會被打破，須放開或翻滾。
+     兩款擋格姿勢輪流交替：每次按下換一款，按住期間亦會交替換姿。 */
+  if(input.block&&!player.blockHeldPrev){
+   player.blockVar=player.altBlock;player.altBlock^=1;player.blockSwapT=0;
+  }
+  player.blockHeldPrev=!!input.block;
+  player.blocking=!!input.block&&player.blockCd<=0&&player.rollT<=0&&
+   player.atkT<=0&&player.jumpY<=4&&winT<=0&&player.hurtT<=0.12;
+  if(player.blocking){
+   player.blockT+=dt;
+   player.blockSwapT+=dt;
+   if(player.blockSwapT>0.5){player.blockSwapT=0;player.blockVar^=1}
+   var bfx=(input.right?1:0)-(input.left?1:0)+
+    (Math.abs(input.joyX)>0.35?Math.sign(input.joyX):0);
+   if(bfx)player.facing=bfx>0?1:-1; /* 擋格期間可轉向左／右擋下該方向攻擊 */
+   if(player.blockT>1.5){
+    player.blockCd=0.9;player.blockT=0;player.blocking=false;beep(200,.16);
+    view.msg("擋格太久，防禦被打破！按「翻滾」拉開距離再還擊。");
+   }
+  }else player.blockT=Math.max(0,player.blockT-dt*2.2);
   shake=Math.max(0,shake-dt*26);flash=Math.max(0,flash-dt);
   if(player.atkT>0){
    var before=player.atkT;player.atkT-=dt;
@@ -11978,7 +12520,15 @@ function startSide(mount,opts,onDone){
   }
   var mag=Math.hypot(mx,mz);
   if(mag>1){mx/=mag;mz/=mag;mag=1}
-  player.moving=mag>0.14&&winT<=0;
+  if(player.blocking){mx=0;mz=0;mag=0}
+  player.moving=mag>0.14&&winT<=0&&player.rollT<=0;
+  if(player.rollT>0&&winT<=0){
+   player.x+=player.rollDirX*378*dt;
+   player.z+=player.rollDirZ*1.18*dt;
+   player.walkPh+=dt*11;
+   player.dustT-=dt;
+   if(player.dustT<=0){player.dustT=0.07;dusts.push({x:player.x,z:player.z,t:0})}
+  }
   if(player.moving){
    var spd=(player.atkT>0?120:308)*dt;
    player.x+=mx*spd;player.z+=mz*0.92*dt*(player.atkT>0?0.4:1);
@@ -12028,6 +12578,13 @@ function startSide(mount,opts,onDone){
     f.stateT-=dt2;if(f.stateT<=0){f.state="chase";f.atkCd=Math.max(f.atkCd,0.45)}
     return;
    }
+   if(f.state==="block"){
+    /* 擋下錯招後短暫舉盾，隨即反擊：以較短預警撲向玩家 */
+    f.stateT-=dt2;f.facing=dx>=0?1:-1;
+    if(f.stateT<=0){f.state="windup";f.windupDur=0.3;f.stateT=0.3;beep(196,.07);
+     view.msg("「"+f.spec.n+"」反擊了！按住「擋格」擋下，或按「翻滾」閃開。")}
+    return;
+   }
    if(f.state==="windup"){
     f.stateT-=dt2;f.facing=dx>=0?1:-1;
     if(f.stateT<=0){f.state="lunge";f.stateT=isBoss?0.3:0.24;f.hitDone=false;
@@ -12040,10 +12597,12 @@ function startSide(mount,opts,onDone){
     f.walkPh+=dt2*10;
     if(!f.hitDone&&Math.abs(dx)<(isBoss?86:60)&&Math.abs(dz)<0.17&&player.jumpY<44){
      f.hitDone=true;
-     hurtPlayer("「"+f.spec.n+"」撲中你！"+(opts.boss?"隊伍生命 -6":"生命 -1")+
-      "，留意撲擊前的紅圈預警，換行或跳起閃避。",f.x);
+     hurtPlayer("「"+f.spec.n+"」"+(f.counter?"反擊撲中你":"撲中你")+"！"+
+      (opts.boss?"隊伍生命 -6":"生命 -1")+
+      "，留意撲擊前的紅圈預警，按住擋格、翻滾、換行或跳起閃避。",f.x);
     }
-    if(f.stateT<=0){f.state="recover";f.stateT=0.55;f.atkCd=isBoss?1.5:0.85+Math.random()*0.6}
+    if(f.stateT<=0){f.state="recover";f.stateT=0.55;f.counter=false;
+     f.atkCd=isBoss?1.5:0.85+Math.random()*0.6}
     return;
    }
    if(f.state==="recover"){
@@ -12060,7 +12619,7 @@ function startSide(mount,opts,onDone){
    if(Math.abs(dz)>0.03)f.z+=Math.sign(dz)*Math.min(Math.abs(dz),0.34*dt2*(isBoss?0.8:1));
    f.walkPh+=dt2*(4.6+sp/26);
    if(Math.abs(dx)<reach&&Math.abs(dz)<0.15&&f.atkCd<=0&&winT<=0){
-    f.state="windup";f.stateT=0.42;beep(196,.07);
+    f.state="windup";f.windupDur=0.42;f.stateT=0.42;f.counter=false;beep(196,.07);
    }else if((seg>=1||opts.boss)&&f.spitCd<=0&&Math.abs(dx)>190&&Math.abs(dx)<480&&Math.abs(dz)<0.3){
     f.spitCd=isBoss?2.5:3+Math.random()*2.2;
     projs.push({x:f.x+f.facing*40,z:f.z,h:96,vx:Math.sign(dx)*(isBoss?268:232),vh:60,boss:!!isBoss});
@@ -12093,7 +12652,7 @@ function startSide(mount,opts,onDone){
    if(p.h<-10||p.x<camX-60||p.x>camX+view.W+60)return false;
    if(Math.abs(p.x-player.x)<36&&Math.abs(p.z-player.z)<0.16&&
       p.h<118&&p.h>player.jumpY-6&&player.jumpY<58){
-    hurtPlayer("被孢子彈擊中！"+(opts.boss?"隊伍生命 -6":"生命 -1")+"，跳起或換行閃避。",p.x-p.vx*0.1);
+    hurtPlayer("被孢子彈擊中！"+(opts.boss?"隊伍生命 -6":"生命 -1")+"，按住擋格擋下，或翻滾、跳起、換行閃避。",p.x-p.vx*0.1);
     return false;
    }
    return true;
@@ -12137,14 +12696,42 @@ function startSide(mount,opts,onDone){
    ctx.restore();
   });
   slashes.forEach(function(s){
-   var pr=s.t/0.22,cy=chestY(s.z,1);
+   /* 三種斬擊各有兩款劍光，隨姿勢輪流交替；向左攻擊時整體鏡像 */
+   var pr=s.t/0.22,cy=chestY(s.z,1),R=(s.big?98:82)*(0.72+pr*0.42);
    ctx.save();ctx.translate(sx(s.x),cy);ctx.scale(s.facing,1);
-   ctx.globalAlpha=1-pr;ctx.lineCap="round";
+   ctx.globalAlpha=0.9*(1-pr);ctx.lineCap="round";
    ctx.strokeStyle=s.color;ctx.lineWidth=(s.big?13:9)*(1-pr*0.5);
    ctx.shadowColor=s.color;ctx.shadowBlur=16;
-   ctx.beginPath();ctx.arc(0,0,(s.big?92:76)*(0.7+pr*0.45),-1.15+pr*0.7,0.85+pr*0.7);ctx.stroke();
-   ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=3;
-   ctx.beginPath();ctx.arc(0,0,(s.big?92:76)*(0.7+pr*0.45),0.35+pr*0.7,0.85+pr*0.7);ctx.stroke();
+   function arc(cx,cy2,r,a0,a1,core){
+    ctx.beginPath();ctx.arc(cx,cy2,r,a0,a1);ctx.stroke();
+    if(core){ctx.save();ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=3;
+     ctx.beginPath();ctx.arc(cx,cy2,r,a0+(a1-a0)*0.55,a1);ctx.stroke();ctx.restore()}
+   }
+   if(s.move===0&&s.variant===0){        /* 細菌斬一式：橫掃半月 */
+    arc(0,0,R,-1.15+pr*0.7,0.85+pr*0.7,true);
+   }else if(s.move===0){                 /* 細菌斬二式：青綠斜劈月弧，由上向面向方向劈下 */
+    arc(-16,0,R,-1.3+pr*1.05,0.55+pr*1.05,true);
+    ctx.save();ctx.lineWidth*=0.5;ctx.globalAlpha*=0.7;
+    arc(-16,0,R*0.74,-1.15+pr*1.05,0.45+pr*1.05,false);
+    ctx.restore();
+    ctx.save();ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=3.2;
+    ctx.beginPath();ctx.moveTo(-24+pr*18,-R*0.88);ctx.lineTo(R*0.92,R*0.72);ctx.stroke();
+    ctx.restore();
+   }else if(s.move===1&&s.variant===0){  /* 真菌斬一式：由上而下劈 */
+    arc(-14,-6,R,-1.45+pr*0.55,0.35+pr*0.55,true);
+   }else if(s.move===1){                 /* 真菌斬二式：由下而上挑 */
+    arc(-14,6,R,0.95-pr*0.75,2.0-pr*0.75,true);
+   }else if(s.variant===0){              /* 病毒斬一式：直線突刺 */
+    var len=R*(0.7+pr*0.85);
+    [-20,0,20].forEach(function(off,i){
+     ctx.save();ctx.lineWidth*=(i===1?1:0.55);ctx.globalAlpha*=(i===1?1:0.7);
+     ctx.beginPath();ctx.moveTo(-36,off);ctx.lineTo(len,off*0.35);ctx.stroke();
+     ctx.restore();
+    });
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(len,0,5,0,Math.PI*2);ctx.fill();
+   }else{                                /* 病毒斬二式：旋風環斬 */
+    arc(-8,0,R*0.92,pr*4.4,pr*4.4+4.3,true);
+   }
    ctx.restore();
   });
   rings.forEach(function(r){
@@ -12211,15 +12798,15 @@ function tryLockLandscape(){
 }
 function shooterBriefInfo(opts){
  if(opts.food)return {goal:opts.elite?"擊破黴菌母體":"消滅 "+opts.goal+" 隻黴菌",time:"1 分鐘",
-  how:"左手搖桿移動戰機，右手按住「射擊」連射；瞄準環變紅時射擊最有效。射中能量球可啟動低溫、乾燥或密封效果；能量足夠時可使出絕招。"};
+  how:"左手搖桿移動戰機，右手按住「射擊」連射；瞄準環變紅時射擊最有效。黴菌會主動攻擊：膨脹後噴出孢子彈追擊戰機，留意紅色預警，用搖桿閃避或展開護盾擋下。射中能量球可啟動低溫、乾燥或密封效果；能量足夠時可使出絕招。"};
  return {goal:opts.elite?"擊破變異病毒標本":"捕捉 "+opts.goal+" 隻微生物",time:"1 分鐘",
-  how:"左手搖桿移動研究員，右手按住「射擊」自動瞄準最近的有害微生物（有益菌不會被瞄準，切勿誤射）。彈藥 6 發，須按「換彈」；「翻滾」閃避撲擊，躲在實驗桌後按「掩體」可擋住孢子與刺突。"};
+  how:"左手搖桿移動研究員，右手按住「射擊」自動瞄準最近的有害微生物（有益菌不會被瞄準，切勿誤射）。敵人會主動攻擊主角：細菌伏低撲擊、真菌噴孢子、病毒射刺突，攻擊前腳下有紅圈預警——按「翻滾」閃避，或躲在實驗桌後按「掩體」擋下。彈藥 6 發，須按「換彈」。"};
 }
 function sideBriefInfo(opts){
  if(opts.boss)return {goal:"造成 "+opts.goal+" 傷害，或堅持至時間結束",time:"14 秒"};
  return {goal:opts.elite?"擊破精英目標，再向右走進傳送門":
   "擊破 "+opts.goal+" 隻微生物，再向右走進傳送門",time:"90 秒",
-  how:"左手搖桿左右移動、上下換行；先選擇與敵人類別相符的招式（細菌斬／真菌斬／病毒斬），走近敵人同一行再按「攻擊」。「跳」可閃避撲擊，能量足夠時可使出絕招。"};
+  how:"左手搖桿左右移動、上下換行；招式按鈕以顏色分辨：青綠「細菌斬」、黃「真菌斬」、紫「病毒斬」，與敵人名字標籤同色。先選對招式，走近敵人同一行再按「攻擊」；用錯招式會被敵人擋下並立即反擊撲向你。敵人亦會主動撲擊和噴孢子彈：按住「擋格」擋下攻擊，或按「翻滾」／「跳」閃避；跳躍、三種斬擊、翻滾與擋格向左向右均可使用，每種各有兩款動作輪流交替。能量足夠時可使出絕招「"+fightUltName()+"」，先大頭特寫、再文字特寫招式名，然後全畫面攻擊（點按畫面可跳過演出）。"};
 }
 function startLandscapeWithBrief(mount,opts,onDone,kind){
  var isSide=kind==="side",verb=isSide?"格鬥":"射擊";
@@ -12242,7 +12829,7 @@ function startLandscapeWithBrief(mount,opts,onDone,kind){
   '<div class="shooter-brief-head"><span class="tag amber">橫屏'+verb+'</span>'+
   '<h2 id="shooterBriefTitle">'+esc(opts.title)+'</h2>'+
   '<p class="muted" style="margin:2px 0 0">目標：<strong>'+esc(info.goal)+'</strong> · 時限 '+esc(info.time)+'</p>'+
-  (info.how?'<p class="muted" style="margin:6px 0 0;line-height:1.6">玩法：'+esc(info.how)+'</p>':"")+'</div>'+
+  (info.how?srwDialogHTML(verb+"任務",opts.title,info.how):"")+'</div>'+
   '<div class="shooter-foot"><div class="orientation-status" data-orientation-status aria-live="polite"></div>'+
   '<div class="shooter-actions">'+
    '<button type="button" class="primary" data-shooter-start>開始'+verb+' ▶</button>'+
@@ -14183,6 +14770,127 @@ function startActionGame(mount,opts,onDone){
  else startSideWithBrief(mount,opts,onDone);
 }
 
+
+/* ===== 第 2 站分類拖放熱身：題目用機戰對話框，卡牌拖放／點選放置 =====
+   分類正確才開啟分類劍法；招式顏色與分類欄同色（細菌青綠／真菌黃／病毒紫）。 */
+function startClassifyDrag(onDone){
+ var p=$("stationPanel");
+ setPhase("classify");
+ var ZONES=[
+  {id:"bacteria",name:"細菌",sub:"單細胞 · 以分裂繁殖",hint:"細菌是單細胞生物，主要以分裂方式繁殖。"},
+  {id:"fungus",name:"真菌",sub:"酵母菌單細胞 · 黴菌有菌絲",hint:"真菌不能進行光合作用，靠吸收現成的養分生活。"},
+  {id:"virus",name:"病毒",sub:"沒有完整細胞結構",hint:"病毒沒有完整細胞結構，要進入活細胞才可繁殖。"}];
+ var CARDS=shuffle([
+  {n:"乳酸菌",z:"bacteria"},{n:"大腸桿菌",z:"bacteria"},
+  {n:"酵母菌",z:"fungus"},{n:"青黴",z:"fungus"},
+  {n:"流感病毒",z:"virus"},{n:"登革熱病毒",z:"virus"}]);
+ var placed=0,selected=null,finished=false;
+ p.innerHTML=actBarHTML("第 2 站 · 分類拖放")+
+  srwDialogHTML("分類拖放題","微生物分類館",
+   "把每張卡拖放到正確的分類欄：細菌、真菌還是病毒？也可以點選卡牌，再點分類欄放置。分類完成後，選用同色招式進行分類劍法。")+
+  '<div class="cls-board">'+ZONES.map(function(z){
+   return '<div class="cls-zone zone-'+z.id+'" data-zone="'+z.id+'">'+
+    '<button type="button" class="cls-zone-head" data-zone-head="'+z.id+'" aria-label="放置到'+z.name+'欄">'+
+    '<span class="cls-dot" aria-hidden="true"></span>'+z.name+
+    '<span class="cls-count" data-zone-count>0/2</span><small>'+z.sub+'</small></button>'+
+    '<div class="cls-slots" data-zone-slots><div class="cls-empty">把卡牌放到這裏</div></div></div>';
+  }).join("")+'</div>'+
+  '<div class="cls-pool"><div class="cls-pool-head">待分類卡牌<span data-cls-progress>已放置 0/6</span></div>'+
+  '<div class="cls-pool-cards">'+CARDS.map(function(c,i){
+   return '<button type="button" class="cls-card" data-cls-card="'+i+'" aria-label="卡牌：'+c.n+'，拖放或點選後再點分類欄">'+c.n+'</button>';
+  }).join("")+'</div>'+
+  '<p class="cls-pool-tip" data-cls-msg aria-live="polite">提示：先想想每種微生物的結構和繁殖方式，再決定分類。</p></div>'+
+  '<div class="sticky-cta"><button type="button" class="primary" data-cls-start disabled>請先完成分類（0/6）</button></div>';
+ p.scrollTop=0;actHud();
+ var msgEl=p.querySelector("[data-cls-msg]"),startBtn=p.querySelector("[data-cls-start]");
+ function zoneEl(id){return p.querySelector('[data-zone="'+id+'"]')}
+ function tryPlace(cardBtn,zoneId){
+  if(finished||!cardBtn||cardBtn.classList.contains("placed"))return;
+  var card=CARDS[+cardBtn.dataset.clsCard];
+  if(card.z!==zoneId){
+   var z=ZONES.filter(function(x){return x.id===zoneId})[0];
+   cardBtn.classList.remove("shake");void cardBtn.offsetWidth;cardBtn.classList.add("shake");
+   beep(220,.15);
+   msgEl.textContent="「"+card.n+"」不是"+z.name+"。"+z.hint+"請再想想它的結構和繁殖方式。";
+   return;
+  }
+  var zone=zoneEl(zoneId),slots=zone.querySelector("[data-zone-slots]");
+  var empty=slots.querySelector(".cls-empty");if(empty)empty.remove();
+  cardBtn.classList.add("placed");cardBtn.classList.remove("sel");
+  cardBtn.disabled=true;slots.appendChild(cardBtn);
+  if(selected===cardBtn)selected=null;
+  placed++;beep(1046,.14);
+  var count=slots.querySelectorAll(".cls-card.placed").length;
+  zone.querySelector("[data-zone-count]").textContent=count+"/2";
+  p.querySelector("[data-cls-progress]").textContent="已放置 "+placed+"/6";
+  if(placed>=6){
+   act.energy=Math.min(10,act.energy+1);actHud();
+   msgEl.textContent="分類全部正確！能量 +1。記住顏色：細菌青綠、真菌黃、病毒紫，格鬥時選用同色招式。";
+   startBtn.disabled=false;startBtn.textContent="開始分類劍法 ▶";
+   try{startBtn.focus({preventScroll:true})}catch(e){}
+  }else{
+   msgEl.textContent="正確！「"+card.n+"」屬於"+ZONES.filter(function(x){return x.id===zoneId})[0].name+
+    "。還剩 "+(6-placed)+" 張卡。";
+   startBtn.textContent="請先完成分類（"+placed+"/6）";
+  }
+ }
+ Array.prototype.forEach.call(p.querySelectorAll("[data-cls-card]"),function(btn){
+  btn.addEventListener("click",function(){
+   if(btn.classList.contains("placed"))return;
+   if(selected===btn){selected=null;btn.classList.remove("sel");return}
+   Array.prototype.forEach.call(p.querySelectorAll(".cls-card.sel"),function(x){x.classList.remove("sel")});
+   selected=btn;btn.classList.add("sel");beep(660,.06);
+   msgEl.textContent="已選「"+CARDS[+btn.dataset.clsCard].n+"」，請點上方正確的分類欄放置。";
+  });
+  /* 拖放：pointer 拖動卡牌，放到分類欄上放開 */
+  btn.addEventListener("pointerdown",function(e){
+   if(btn.classList.contains("placed"))return;
+   var sx=e.clientX,sy=e.clientY,ghost=null,moved=false;
+   function move(ev){
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<9)return;
+    if(!ghost){
+     moved=true;ghost=btn.cloneNode(true);
+     ghost.className="cls-card drag-ghost";ghost.removeAttribute("data-cls-card");
+     ghost.style.width=btn.offsetWidth+"px";document.body.appendChild(ghost);
+     btn.classList.add("dragging-source");
+    }
+    ghost.style.left=(ev.clientX-btn.offsetWidth/2)+"px";
+    ghost.style.top=(ev.clientY-26)+"px";
+    Array.prototype.forEach.call(p.querySelectorAll(".cls-zone"),function(z){
+     var r=z.getBoundingClientRect();
+     z.classList.toggle("drop-hover",ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom);
+    });
+   }
+   function up(ev){
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    Array.prototype.forEach.call(p.querySelectorAll(".cls-zone.drop-hover"),function(z){z.classList.remove("drop-hover")});
+    if(ghost){ghost.remove();btn.classList.remove("dragging-source")}
+    if(!moved)return;
+    var target=null;
+    Array.prototype.forEach.call(p.querySelectorAll(".cls-zone"),function(z){
+     var r=z.getBoundingClientRect();
+     if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)target=z.dataset.zone;
+    });
+    if(target)tryPlace(btn,target);
+    else msgEl.textContent="卡牌已返回卡牌池。請把卡拖到分類欄上放開，或點選卡牌再點分類欄。";
+   }
+   document.addEventListener("pointermove",move);
+   document.addEventListener("pointerup",up);
+  });
+ });
+ Array.prototype.forEach.call(p.querySelectorAll("[data-zone-head]"),function(head){
+  head.addEventListener("click",function(){
+   if(selected)tryPlace(selected,head.dataset.zoneHead);
+   else msgEl.textContent="請先點選下方一張卡牌，再點分類欄放置；也可以直接把卡拖到分類欄。";
+  });
+ });
+ startBtn.onclick=function(){
+  if(finished||startBtn.disabled)return;
+  finished=true;beep(760,.12);onDone();
+ };
+}
+
 /* ===== 顯微鏡放大遊戲：射擊前先了解真菌／細菌／病毒大小 =====
    倍率以推桿無極調校（對數刻度 1 倍至 100,000 倍），並採用真實觀察
    倍率範圍：真菌 40 倍至 100 倍已清晰，細菌須 400 倍至 1000 倍，
@@ -14226,7 +14934,8 @@ function startMicroscope(onDone){
   }).join("")+'</div>'+
   '<div class="size-order" data-size-order aria-live="polite"><span>大小次序：</span>'+
   '<span class="so">記錄標本後顯示</span></div>'+
-  '<div class="micro-quiz hidden" data-micro-quiz><strong>哪一種微生物最小？</strong>'+
+  '<div class="micro-quiz hidden" data-micro-quiz>'+
+  srwDialogHTML("顯微鏡問題","大小次序","哪一種微生物最小？")+
   SPEC.map(function(sp,i){
    return '<button type="button" data-quiz="'+i+'">'+esc(sp.name)+'</button>';
   }).join("")+'<span data-quiz-msg aria-live="polite"></span></div>'+
@@ -14322,7 +15031,7 @@ function startMicroscope(onDone){
   confirmOverlay.innerHTML='<div class="micro-confirm-card">'+
    '<span class="tag amber">對焦成功</span>'+
    '<h2 id="microConfirmTitle">已記錄「'+esc(sp.name)+'」</h2>'+
-   '<p>'+esc(sp.fact)+'</p>'+
+   srwDialogHTML("對焦成功",sp.name,sp.fact)+
    '<p class="micro-confirm-range">清晰倍率：'+esc(sp.range)+
    '；目前倍率：'+esc(instrumentOf(st.mag))+' '+magText(st.mag)+'。</p>'+
     '<button type="button" class="primary" data-micro-confirm>確定</button></div>';
@@ -14587,7 +15296,8 @@ function renderQuestion(){
  box.innerHTML=actBarHTML("第 "+(state.station+1)+" 站"+(sceneArr?" · 過場答題":"答題"))+
  transitionHTML+
  '<div class="quiz-head">'+dotsHTML(state.qCorrect,QUIZ_COUNT)+'<span class="q-count">第 '+(state.qIdx+1)+' / '+QUIZ_COUNT+' 題 · 答對累積能量使出絕招</span></div>'+
- '<p class="quiz-q pop-in">'+esc(q[0])+'</p>'+
+ srwDialogHTML("第 "+(state.qIdx+1)+" / "+QUIZ_COUNT+" 題",
+  "第 "+(state.station+1)+" 站 · "+s.title,q[0])+
  '<div class="opts">'+opts.map(function(o,k){return '<button class="opt" data-opt="'+k+'">'+esc(o.t)+'</button>'}).join("")+'</div>'+
  '<div class="quiz-tools">'+(state.char&&state.char.id==="micro"?'<button id="hintBtn">透鏡提示（剩 '+state.hints+'）</button>':"")+
  '<button id="energyTimeBtn" aria-label="能量加時 10 秒，需 2 能量">+10 秒（2 能量）</button><button id="energyShieldBtn" aria-label="能量護盾，需 3 能量">護盾（3 能量）</button></div>'+
@@ -14665,7 +15375,7 @@ function renderScientist(){
  '<div class="sci-main">'+
  '<span class="tag amber">傳承卡 · '+esc(sc.card)+'（'+esc(sc.type)+'屬性 · 威力 '+sc.power+'）</span>'+
  '<h3>'+esc(sc.name)+'</h3><p class="muted big sci-story">'+esc(sc.story)+'</p></div></div>'+
- '<div class="sci-q"><p class="big"><strong>卡牌頒授問題：</strong>'+esc(sc.q)+'</p><div class="opts">'+
+ '<div class="sci-q">'+srwDialogHTML("卡牌頒授問題",sc.name,sc.q)+'<div class="opts">'+
  shuffle(sc.opts.map(function(t,k){return {t:t,ok:k===sc.ans}})).map(function(o){return '<button class="opt" data-sci="'+(o.ok?1:0)+'">'+esc(o.t)+'</button>'}).join("")+
  '</div><div class="feedback" id="fb" aria-live="polite"></div>'+
  '<div class="sticky-cta"><button class="good hidden" id="claimBtn">領取傳承卡 ▶</button></div></div>';
@@ -14926,7 +15636,7 @@ function srwCutin(o,done){
   '<div class="ci-panel ci-left"><img class="ci-face" src="'+ch.img+'" alt="'+esc(ch.name)+'大特寫">'+
    '<span class="ci-plate">'+esc(o.leftName||ch.name)+'</span>'+
    (o.cardImg?'<img class="ci-cardthumb" src="'+o.cardImg+'" alt="">':"")+'</div>'+
-  '<div class="ci-panel ci-right"><img class="ci-face" src=EMBEDDED_ASSETS["boss.webp"] alt="變異微生物王大特寫">'+
+  '<div class="ci-panel ci-right"><img class="ci-face" src="'+EMBEDDED_ASSETS["boss.webp"]+'" alt="變異微生物王大特寫">'+
    '<span class="ci-plate">變異微生物王 · '+esc(boss.phase)+'形態</span></div>'+
   '<div class="ci-beam"></div><div class="ci-beam b2"></div><div class="ci-beam b3"></div>'+
   '<div class="ci-boom"></div><div class="ci-burst"></div><div class="ci-ring"></div>'+
@@ -15034,7 +15744,7 @@ function startBattle(){
  boss.hp=240;boss.php=100;boss.energy=Math.min(5,2+Math.floor(act.energy/3));boss.turn=1;boss.awaitCard=false;boss.counted=false;boss.sessionRecorded=false;boss.active=true;boss.usedQ={};boss.posQueue=[];
  bossStartAt=Date.now();bossCorrect=0;
  var p=$("bossPanel");p.dataset.phase="battle";
- p.innerHTML='<div class="boss-head"><img class="boss-img floaty" src=EMBEDDED_ASSETS["boss.webp"] alt="變異微生物王：紫色病毒尖刺與細菌鞭毛結合的首領插圖">'+
+ p.innerHTML='<div class="boss-head"><img class="boss-img floaty" src="'+EMBEDDED_ASSETS["boss.webp"]+'" alt="變異微生物王：紫色病毒尖刺與細菌鞭毛結合的首領插圖">'+
  '<div class="boss-head-bars"><span class="tag pink">首領戰 · '+(boss.mode==="single"?"單人組隊":"2 人合作")+'</span> <strong>變異微生物王</strong>'+
  '<p>首領形態：<strong id="phaseTxt"></strong></p><div class="hp"><i id="bossHpBar" style="background:linear-gradient(90deg,#b388ff,#ff6b9d)"></i></div><p class="muted" id="bossHpTxt"></p>'+
  '<p>隊伍生命 <span class="muted" id="pHpTxt"></span> · 能量：<strong id="energyTxt"></strong></p><div class="hp"><i id="pHpBar" style="background:linear-gradient(90deg,#19c37d,#2ee6a8)"></i></div>'+
@@ -15079,7 +15789,7 @@ function bossQuizTurn(){
  var q=boss.q,opts=balancedOpts(q,boss.posQueue.pop());
  $("bossCards").innerHTML="";
  var answered=false;
- $("bossQ").innerHTML='<p class="boss-q">'+esc(q[0])+'</p><div class="opts">'+
+ $("bossQ").innerHTML=srwDialogHTML("首領戰 · 題目","變異微生物王（"+boss.phase+"形態）",q[0])+'<div class="opts">'+
   opts.map(function(o,k){return '<button class="opt" data-bopt="'+k+'">'+esc(o.t)+'</button>'}).join("")+'</div><div class="feedback" id="bfb"></div>';
  startCountdown(boss.hp<=80?15:20,function(){
   if(answered)return;answered=true;stopCountdown();
@@ -15189,7 +15899,7 @@ function endBattle(){
   beep(1046,.4);
   if(!boss.counted){boss.counted=true;state.bossWins++;saveGame()}
   if(!boss.sessionRecorded){boss.sessionRecorded=true;recordSession("boss",-1,"win",state.bossWins<=1,bossCorrect,bossStartAt?(Date.now()-bossStartAt)/1000:0,boss.mode)}
-  p.innerHTML='<div style="text-align:center"><img src=EMBEDDED_ASSETS["lacto.webp"] alt="乳酸菌盟友慶祝插圖" style="width:min(320px,80vw);border-radius:20px;border:2px solid var(--amber)">'+
+  p.innerHTML='<div style="text-align:center"><img src="'+EMBEDDED_ASSETS["lacto.webp"]+'" alt="乳酸菌盟友慶祝插圖" style="width:min(320px,80vw);border-radius:20px;border:2px solid var(--amber)">'+
   '<h2>勝利！微生物王被淨化了</h2><p class="muted big">你分清了有益與有害微生物，保護了乳酸菌盟友，消滅了有害的變異體。S 級研究員誕生！</p>'+
   '<p class="big">最高連擊：<strong>'+act.best+' 次</strong></p>'+'<p class="big">你的分數：<strong>'+currentScore()+' 分</strong>'+(student.id?"（已更新到排行榜）":"（試玩模式，未登上排行榜）")+'</p>'+
   '<p class="big">記住三件事：勤洗手、生熟分開、食物保存得當。糧食安全與文化傳承，由日常做起。</p>'+
@@ -15204,7 +15914,7 @@ function endBattle(){
  showScreen("boss");
 }
 
-/* ---------- 存檔、排行榜、逐次紀錄（Firebase Firestore） ---------- */
+/* ---------- 存檔、排行榜、逐次紀錄（Firebase Firestore）；教師頁已分拆至 teacher.html ---------- */
 var student={id:null,classId:null,number:null};
 var trialMode=false,resetArm=false,saveSeq=0,loadSeq=0;
 var fbDb=null,lbData=[];
@@ -15396,7 +16106,7 @@ function renderLeaderboard(){
  }).join("");
 }
 
-/* ---------- 逐次紀錄：完成一站／首領戰時寫入 sessions ---------- */
+/* ---------- 逐次紀錄：完成一站／首領戰時寫入 sessions，供教師頁追蹤 ---------- */
 var attemptStart={station:-1,at:0},bossStartAt=0,bossCorrect=0;
 function pendingSessions(){
  try{var a=JSON.parse(lsGet("scienceMicrobePendingSessions")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}
@@ -15473,6 +16183,7 @@ function initSaveSystem(){
 }
 
 renderChars();updateHud();initSaveSystem();
+
 </script>
 </body>
 </html>

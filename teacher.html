@@ -59,7 +59,7 @@ table.cmp th{color:var(--muted)}
 <div class="wrap">
 <p class="muted" style="margin:0">五年級科學科 · 顯微鏡下的微生物</p>
 <h1>教師頁：細菌與病毒</h1>
-<p class="muted">查看全級進度、已玩／未玩名單、班別進度追蹤與逐次紀錄，並匯出 Excel（CSV）。學生遊戲頁與本頁分開，學生不會看到本頁內容；所有紀錄須老師登入後才可讀取。</p>
+<p class="muted">查看全級進度，按班別及已做／未做篩選名單並匯出 Excel（CSV），以及班別進度追蹤與逐次紀錄。學生遊戲頁與本頁分開，學生不會看到本頁內容；所有紀錄須老師登入後才可讀取。</p>
 <p><a id="backLink" href="index.html">← 返回學生遊戲頁</a></p>
 
 <section class="panel" id="loginPanel">
@@ -101,9 +101,19 @@ table.cmp th{color:var(--muted)}
 <select id="classFilter" aria-label="班別篩選">
 <option value="ALL">全部班別</option><option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option>
 </select></label>
+<label>狀態篩選
+<select id="statusFilter" aria-label="狀態篩選">
+<option value="all">全部（已做＋未做）</option>
+<option value="done">已做（已玩）</option>
+<option value="notdone">未做（未玩）</option>
+<option value="five">已完成五站</option>
+<option value="boss">已打敗首領</option>
+</select></label>
 <label>搜尋學生（例如 5B30）
 <input type="search" id="searchInput" placeholder="5B30" aria-label="搜尋學生"></label>
+<button class="primary" id="exportFilteredBtn">匯出篩選名單 CSV（Excel）</button>
 </div>
+<p class="muted" style="margin:0 0 4px">狀態篩選適用於下方「學生總覽」名單及「匯出篩選名單」：例如選 5B＋未做，再按匯出，即得 5B 未做學生名單（包括班別、學號、狀態、分數等）。未做名單須先設定各班人數。</p>
 <p class="save-status" id="stats" aria-live="polite">已登入，正在載入紀錄……</p>
 
 <h3>班別進度追蹤</h3>
@@ -304,7 +314,7 @@ var STATION_NAMES=["第 1 站","第 2 站","第 3 站","第 4 站","第 5 站"];
 $("backLink").addEventListener("click",function(e){
  if(history.length>1){e.preventDefault();history.back()}
 });
-if(/\/assets\/teacher\.html$/.test(location.pathname))$("backLink").href="index.html";
+if(/\/assets\/teacher\.html$/.test(location.pathname))$("backLink").href="../index.html";
 
 var fbDb=null,fbAuth=null;
 var FIREBASE_CONFIG={
@@ -406,6 +416,46 @@ function searchInvalid(){
  return v!==""&&!searchId();
 }
 
+/* ---------- 名單與狀態篩選（已做／未做） ---------- */
+/* 已做＝已有存檔（已玩）；未做＝在已設定人數內但尚無存檔（未玩） */
+function rosterEntries(classes){
+ var byId={};saves.forEach(function(r){byId[r.studentId]=r});
+ var out=[];
+ classes.forEach(function(c){
+  var size=classSizes[c]||0,nums={};
+  for(var n=1;n<=size;n++)nums[n]=1;
+  saves.forEach(function(r){if(r.classId===c&&r.number>=1&&r.number<=50)nums[r.number]=1});
+  Object.keys(nums).map(Number).sort(function(a,b){return a-b}).forEach(function(num){
+   var id=c+pad2(num),r=byId[id]||null;
+   out.push({id:id,classId:c,number:num,record:r,done:!!r,beyond:size>0&&num>size});
+  });
+ });
+ return out;
+}
+function statusFilterValue(){return $("statusFilter").value}
+function statusLabel(v){
+ return {all:"全部",done:"已做",notdone:"未做",five:"已完成五站",boss:"已打敗首領"}[v]||"全部";
+}
+function entryMatchesStatus(e,v){
+ if(v==="done")return e.done;
+ if(v==="notdone")return !e.done;
+ if(v==="five")return e.done&&(e.record.stationsCleared||0)>=5;
+ if(v==="boss")return e.done&&(e.record.bossWins||0)>0;
+ return true;
+}
+function filteredEntries(){
+ var sid=searchId(),v=statusFilterValue();
+ return rosterEntries(visibleClasses()).filter(function(e){
+  return entryMatchesStatus(e,v)&&(!sid||e.id===sid);
+ });
+}
+function progressLabel(e){
+ if(!e.done)return "未開始";
+ if((e.record.bossWins||0)>0)return "已打敗首領";
+ if((e.record.stationsCleared||0)>=5)return "已完成五站";
+ return "進行中（已完成 "+(e.record.stationsCleared||0)+"/5 站）";
+}
+
 function renderStats(){
  var vis=visibleClasses();
  var rows=saves.filter(function(r){return vis.indexOf(r.classId)>=0});
@@ -413,9 +463,12 @@ function renderStats(){
  var allStations=rows.filter(function(r){return (r.stationsCleared||0)>=5}).length;
  var bossDone=rows.filter(function(r){return (r.bossWins||0)>0}).length;
  var sessCount=sessions.filter(function(s){return vis.indexOf(s.classId)>=0}).length;
+ var shown=searchInvalid()?[]:filteredEntries();
+ var shownDone=shown.filter(function(e){return e.done}).length;
  $("stats").textContent="目前顯示："+($("classFilter").value==="ALL"?"全級":$("classFilter").value)+
-  "，已玩 "+rows.length+" 人"+(sizeTotal?"／共 "+sizeTotal+" 人（參與率 "+Math.round(rows.length/sizeTotal*100)+"%）":"（尚未設定人數）")+
-  "；完成五站 "+allStations+" 人，打敗首領 "+bossDone+" 人；逐次紀錄 "+sessCount+" 次。";
+  "，已做（已玩）"+rows.length+" 人"+(sizeTotal?"／共 "+sizeTotal+" 人（參與率 "+Math.round(rows.length/sizeTotal*100)+"%）":"（尚未設定人數）")+
+  "；完成五站 "+allStations+" 人，打敗首領 "+bossDone+" 人；逐次紀錄 "+sessCount+" 次。"+
+  "篩選（"+statusLabel(statusFilterValue())+(searchId()?"＋搜尋 "+searchId():"")+"）後名單顯示 "+shown.length+" 人（已做 "+shownDone+" 人、未做 "+(shown.length-shownDone)+" 人）。";
 }
 
 /* ---------- 班別進度追蹤 ---------- */
@@ -518,8 +571,10 @@ function renderTracker(){
 /* ---------- 學生總覽（名單） ---------- */
 function playedRow(r){
  var ss=sessionsOf(r.studentId);
+ var size=classSizes[r.classId]||0;
  return '<div class="t-row"><strong class="t-id">'+esc(r.studentId)+'</strong>'+
-  '<span class="tag">已玩</span>'+
+  '<span class="tag">已做</span>'+
+  (size>0&&(r.number||0)>size?'<span class="tag pink">學號超出已設定人數</span>':"")+
   '<span class="t-meta">'+esc(r.charName||"未選擇")+' · 職級 '+esc(r.rank||"E")+' · 等級 '+(r.level||1)+
   ' · 已完成 '+(r.stationsCleared||0)+'/5 站'+(r.inProgressStation>=0?"（第 "+(r.inProgressStation+1)+" 站進行中，答對 "+(r.inProgressCorrect||0)+"/8）":"")+
   ' · 首領勝場 '+(r.bossWins||0)+' 場<br>逐次紀錄 '+ss.length+' 次 · 總遊玩時間 '+fmtDur(totalTimeOf(r.studentId))+
@@ -532,34 +587,37 @@ function renderOverview(){
   $("overview").innerHTML='<p class="muted">搜尋格式不正確：請輸入班別加學號（學號 1–50），例如 5B30。</p>';
   return;
  }
- var vis=visibleClasses(),sid=searchId();
- var byId={};saves.forEach(function(r){byId[r.studentId]=r});
+ var vis=visibleClasses(),sid=searchId(),v=statusFilterValue();
+ if(sid&&vis.indexOf(sid.slice(0,2))<0){
+  $("overview").innerHTML='<p class="muted">搜尋的學生不在目前篩選班別內，請把班別篩選改為「全部班別」或 '+sid.slice(0,2)+'。</p>';
+  return;
+ }
+ var all=rosterEntries(vis),shown=filteredEntries();
  var h="";
  vis.forEach(function(c){
   var size=classSizes[c]||0;
-  var classSaves=saves.filter(function(r){return r.classId===c});
-  h+="<h3>"+c+"（已玩 "+classSaves.length+(size?"/"+size:"")+" 人）</h3>";
-  if(sid){
-   if(sid.slice(0,2)===c){
-    h+=byId[sid]?playedRow(byId[sid]):'<div class="t-row notplayed"><strong class="t-id">'+sid+'</strong><span class="tag grey">未玩</span><span class="t-meta">尚無存檔。</span></div>';
-   }
+  var classAll=all.filter(function(e){return e.classId===c});
+  var classShown=shown.filter(function(e){return e.classId===c});
+  var doneN=classAll.filter(function(e){return e.done}).length;
+  h+="<h3>"+c+"（已做 "+doneN+" 人"+(size?" · 未做 "+(classAll.filter(function(e){return !e.done}).length)+" 人":"")+
+   " · 目前顯示 "+classShown.length+" 人）</h3>";
+  if(!size&&!sid){
+   h+='<p class="muted">尚未設定 '+c+' 人數，只顯示已有存檔的學生；設定人數後才可列出未做名單。</p>';
+  }
+  if(!classShown.length){
+   h+='<p class="muted">'+(v==="notdone"&&!size
+     ?"未設定人數，未能列出未做學生。"
+     :"在此篩選下，"+c+" 沒有符合的學生。")+"</p>";
    return;
   }
-  if(size>0){
-   for(var n=1;n<=size;n++){
-    var id=c+pad2(n);
-    h+=byId[id]?playedRow(byId[id]):'<div class="t-row notplayed"><strong class="t-id">'+id+'</strong><span class="tag grey">未玩</span><span class="t-meta">尚無存檔。</span></div>';
-   }
-   var beyond=classSaves.filter(function(r){return (r.number||0)>size});
-   if(beyond.length){
-    h+='<p class="muted">以下學生學號超出已設定人數（'+size+'），請核對人數設定：</p>'+beyond.map(playedRow).join("");
-   }
-  }else{
-   h+='<p class="muted">尚未設定 '+c+' 人數，只顯示已有存檔的學生；設定人數後會列出未玩名單。</p>';
-   h+=classSaves.length?classSaves.map(playedRow).join(""):'<p class="muted">暫時尚無學生存檔。</p>';
-  }
+  h+=classShown.map(function(e){
+   return e.done?playedRow(e.record)
+    :'<div class="t-row notplayed"><strong class="t-id">'+e.id+'</strong><span class="tag grey">未做</span><span class="t-meta">尚無存檔。</span></div>';
+  }).join("");
  });
- if(sid&&vis.indexOf(sid.slice(0,2))<0)h='<p class="muted">搜尋的學生不在目前篩選班別內，請把班別篩選改為「全部班別」或 '+sid.slice(0,2)+'。</p>';
+ if(sid&&!shown.length){
+  h='<p class="muted">'+sid+" 不符合目前狀態篩選（"+statusLabel(v)+"）。請把狀態篩選改為「全部」再查看。</p>"+h;
+ }
  $("overview").innerHTML=h;
  Array.prototype.forEach.call($("overview").querySelectorAll("[data-del]"),function(b){
   b.onclick=function(){
@@ -623,30 +681,41 @@ function downloadCsv(name,lines){
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 }
+var ROSTER_HEADER=["學生","班別","學號","狀態","完成程度","職業","職級","等級","經驗","已完成站數","進行中站","進行中答對","首領勝場","分數","逐次紀錄次數","總遊玩時間（分鐘）","最後更新"];
+function rosterLine(e){
+ var r=e.record;
+ if(r){
+  return [e.id,e.classId,e.number,"已做",progressLabel(e),r.charName,r.rank,r.level,r.xp,r.stationsCleared,
+   r.inProgressStation>=0?r.inProgressStation+1:"",r.inProgressCorrect||0,r.bossWins||0,r.score||0,
+   sessionsOf(e.id).length,Math.round(totalTimeOf(e.id)/60*10)/10,
+   r.updatedAtMs?new Date(r.updatedAtMs).toLocaleString("zh-HK"):""];
+ }
+ return [e.id,e.classId,e.number,"未做","未開始","","","","","","","","",0,0,0,""];
+}
 function exportRoster(){
- var byId={};saves.forEach(function(r){byId[r.studentId]=r});
- var lines=[["學生","班別","學號","狀態","職業","職級","等級","經驗","已完成站數","進行中站","進行中答對","首領勝場","分數","逐次紀錄次數","總遊玩時間（分鐘）","最後更新"]];
- var count=0;
- CLASSES.forEach(function(c){
-  var size=classSizes[c]||0;
-  var nums={};
-  for(var n=1;n<=size;n++)nums[n]=1;
-  saves.forEach(function(r){if(r.classId===c)nums[r.number]=1});
-  Object.keys(nums).map(Number).sort(function(a,b){return a-b}).forEach(function(num){
-   var id=c+pad2(num),r=byId[id];count++;
-   if(r){
-    lines.push([id,c,num,"已玩",r.charName,r.rank,r.level,r.xp,r.stationsCleared,
-     r.inProgressStation>=0?r.inProgressStation+1:"",r.inProgressCorrect||0,r.bossWins||0,r.score||0,
-     sessionsOf(id).length,Math.round(totalTimeOf(id)/60*10)/10,
-     r.updatedAtMs?new Date(r.updatedAtMs).toLocaleString("zh-HK"):""]);
-   }else{
-    lines.push([id,c,num,"未玩","","","","","","","","","",0,0,""]);
-   }
-  });
- });
- if(count===0){say("尚無名單可匯出：請先設定各班人數，或等學生開始遊玩。");return}
+ var entries=rosterEntries(CLASSES);
+ if(!entries.length){say("尚無名單可匯出：請先設定各班人數，或等學生開始遊玩。");return}
+ var lines=[ROSTER_HEADER].concat(entries.map(rosterLine));
  downloadCsv("細菌與病毒-全級名單.csv",lines);
- say("已匯出全級名單（"+count+" 人，包括未玩學生；CSV，可用 Excel 開啟）。");
+ var doneN=entries.filter(function(e){return e.done}).length;
+ say("已匯出全級名單（"+entries.length+" 人：已做 "+doneN+" 人、未做 "+(entries.length-doneN)+" 人；CSV，可用 Excel 開啟）。");
+}
+function exportFiltered(){
+ if(searchInvalid()){say("搜尋格式不正確：請輸入班別加學號（學號 1–50），例如 5B30，再匯出。");return}
+ var v=statusFilterValue(),cls=$("classFilter").value,sid=searchId();
+ var entries=filteredEntries();
+ if(!entries.length){
+  var noSize=visibleClasses().some(function(c){return !(classSizes[c]>0)});
+  say("在此篩選下沒有學生可匯出（"+(cls==="ALL"?"全級":cls)+"＋"+statusLabel(v)+(sid?"＋"+sid:"")+"）。"
+   +((v==="notdone"||v==="all")&&noSize?"未做名單須先設定各班人數。":""));
+  return;
+ }
+ var lines=[ROSTER_HEADER].concat(entries.map(rosterLine));
+ var name="細菌與病毒-"+(cls==="ALL"?"全級":cls)+"-"+statusLabel(v)+"名單"+(sid?"-"+sid:"")+".csv";
+ downloadCsv(name,lines);
+ var doneN=entries.filter(function(e){return e.done}).length;
+ say("已匯出篩選名單「"+name+"」（"+entries.length+" 人：已做 "+doneN+" 人、未做 "+(entries.length-doneN)
+  +" 人；包括班別、學號、狀態、完成程度、分數等，CSV 可用 Excel 開啟）。");
 }
 function exportSessions(){
  if(!sessions.length){say("尚無逐次紀錄可匯出。");return}
@@ -676,9 +745,11 @@ $("teacherPw").addEventListener("keydown",function(e){if(e.key==="Enter")$("logi
 $("logoutBtn").onclick=function(){if(fbAuth)fbAuth.signOut().catch(function(){})};
 $("refreshBtn").onclick=loadAll;
 $("exportRosterBtn").onclick=exportRoster;
+$("exportFilteredBtn").onclick=exportFiltered;
 $("exportSessionsBtn").onclick=exportSessions;
 $("classFilter").onchange=renderAll;
-$("searchInput").addEventListener("input",function(){renderOverview();renderSessions()});
+$("statusFilter").onchange=function(){renderStats();renderOverview()};
+$("searchInput").addEventListener("input",function(){renderStats();renderOverview();renderSessions()});
 Array.prototype.forEach.call($("rangeRow").querySelectorAll("[data-range]"),function(b){
  b.onclick=function(){
   rangeDays=parseInt(b.dataset.range,10);
